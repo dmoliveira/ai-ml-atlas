@@ -20,6 +20,10 @@ How many bikes will students borrow tomorrow? [Start with three numbers](https:/
 
 **Free, self-paced and open source.** Follow the [eight-semester study guide](https://dmoliveira.github.io/ai-ml-atlas/#/guide) alongside a degree, or jump directly into a project. The lessons need no installation, account, GPU or API key.
 
+**[Read and print the chapters](https://dmoliveira.github.io/ai-ml-atlas/reader/index.html)** · **[Download the offline course (37 MB ZIP)](https://dmoliveira.github.io/ai-ml-atlas/ai-ml-atlas-offline.zip)**
+
+Unzip the entire folder and open `index.html`. The reading edition includes the 96 lessons, answer keys, worked lab calculations, 96 narrated introductions, 16 captioned videos, 32 notebooks, Python projects and eight semester worksheets. Reading and playback work offline without JavaScript. Install Jupyter and any project libraries before disconnecting if you plan to run code.
+
 ## 🧑‍💻 Write your first model
 
 [Complete the forecast function](https://dmoliveira.github.io/ai-ml-atlas/#/lesson/first-model?exercise=1). Can your function handle one observation, three observations and a fractional average? Run the tests, inspect any differences and open a hint if you get stuck.
@@ -35,7 +39,9 @@ For offline study, download a [practice notebook](public/notebooks/practice) for
 | [![Teal 3D objective with an orange starting point](public/video/2.webp)](https://dmoliveira.github.io/ai-ml-atlas/#/lab/2?v=0.65,8) | [![Token attention heatmap and the selected row](public/video/12.webp)](https://dmoliveira.github.io/ai-ml-atlas/#/lab/12?v=3,1,0) |
 | Keep eight steps. Increase the learning rate from 0.65 to 1.05. Which coordinate stops converging first? | Select “sees” and turn on the causal mask. Where does the weight assigned to future tokens go? |
 
-Each of the [16 labs](https://dmoliveira.github.io/ai-ml-atlas/#/labs) has live controls, a numerical table, a short narrated video with captions, four replayable settings and a way to save and compare runs. Take the chart as a PNG, analyze its CSV with pandas or send a classmate an exact settings link.
+Each of the [16 labs](https://dmoliveira.github.io/ai-ml-atlas/#/labs) has live controls, a numerical table, a short narrated video with captions, four replayable settings and a challenge. Three labs have rotatable 3D scenes.
+
+Try to get [gradient descent](https://dmoliveira.github.io/ai-ml-atlas/#/lab/2) below 0.001 loss in five steps. Open **Show the math** to follow the calculation for your settings. Save a successful run, double-check the CSV in pandas, or download the plot and a Markdown explanation including a link to reproduce your result.
 
 ## 🗺️ Choose a route
 
@@ -46,6 +52,14 @@ Each of the [16 labs](https://dmoliveira.github.io/ai-ml-atlas/#/labs) has live 
 | [3 · Deep learning](https://dmoliveira.github.io/ai-ml-atlas/#/curriculum?year=3) | Neural networks, computer vision, time series and sequences, transformers | [Train a tiny BERT model](https://dmoliveira.github.io/ai-ml-atlas/#/project/12). Remove the informative context and test it again. |
 | [4 · Advanced AI](https://dmoliveira.github.io/ai-ml-atlas/#/curriculum?year=4) | Retrieval and vector search, generative models, reinforcement learning, responsible ML systems | [Build a FAISS index](https://dmoliveira.github.io/ai-ml-atlas/#/project/13). Compare retrieval relevance with approximate search fidelity. |
 
+### 🎓 Finish a semester with a project
+
+Spend six weeks on each of two chapters. Use the next two weeks to test a prediction and review a classmate’s result. Each [semester worksheet](public/semesters) includes an experiment, a comparison, a reporting template, a peer-review question and a ten-point rubric. Negative results can earn full credit.
+
+- [Semester 1](https://dmoliveira.github.io/ai-ml-atlas/#/guide?semester=1) asks how a holiday changes a bike station’s forecast errors and interval coverage.
+- [Semester 4](https://dmoliveira.github.io/ai-ml-atlas/#/guide?semester=4) asks whether compressing a sensor array is worth the latency cost.
+- [Semester 8](https://dmoliveira.github.io/ai-ml-atlas/#/guide?semester=8) asks when an actuator fault should trigger a rollback in a simulated rover.
+
 ### 🧠 Make an idea stick
 
 1. **Predict.** Read or listen to a short explanation, trace the worked example and predict the output.
@@ -53,10 +67,10 @@ Each of the [16 labs](https://dmoliveira.github.io/ai-ml-atlas/#/labs) has live 
 3. **Revisit.** Solve a numerical problem to schedule a [review](https://dmoliveira.github.io/ai-ml-atlas/#/review). A missed or revealed answer stays due. Correct reviews gradually extend the interval.
 4. **Build.** Run a [chapter project](https://dmoliveira.github.io/ai-ml-atlas/#/projects), reproduce the reference plot and test a change. Each semester ends with an open challenge and a peer review.
 
-Use **⌘K / Ctrl+K** to search. Bookmark a chapter, lesson, experiment or project. [My learning](https://dmoliveira.github.io/ai-ml-atlas/#/learning) keeps completed lessons, passed exercises, solved checks, review dates, notes, project milestones and the last eight saved runs per lab in your browser.
+Use **⌘K / Ctrl+K** to search. Bookmark a chapter, lesson, experiment or project. [My learning](https://dmoliveira.github.io/ai-ml-atlas/#/learning) keeps completed lessons, passed exercises, solved checks, review dates, notes, project milestones, completed semester challenges and the last eight saved runs per lab in your browser.
 
 > [!TIP]
-> Export your JSON record before switching devices, browsers or sites, or clearing local data. Import previews the counts before replacing the current record. Keep that file private. Python drafts live in the current tab and are excluded from backups. Download your code to keep it. Offline notebook results stay in the notebook.
+> Export your JSON record before switching devices, browsers or sites, or clearing local data. Import previews the counts before replacing the current record. Keep that file private. Python drafts live in the current tab and are excluded from backups. Download your code to keep it. Offline notebook results stay in the notebook. When editing the same note in two tabs, the last edit wins.
 
 ## 🐍 Run a Python project
 
@@ -92,7 +106,7 @@ npm run dev
 
 The development server prints its local URL. `npm run build` creates the static `dist/` site and `npm run preview` serves it. GitHub Actions tests a production build and publishes that artifact to GitHub Pages on pushes to `main`.
 
-See the [contributor guide](CONTRIBUTING.md) for checks, authoring, audio and video generation.
+See the [contributor guide](CONTRIBUTING.md) for checks, authoring, audio and video generation. The [implementation guide](docs/implementation.md) groups the original commits by topic for review.
 
 ## 💬 Learn together
 
