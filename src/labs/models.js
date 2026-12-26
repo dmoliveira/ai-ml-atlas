@@ -167,6 +167,25 @@ export function vote(x, y, k) {
   const n = sum(nearest.map((p) => p[2]));
   return { nearest, n, winner: n > k / 2 ? 1 : 0 };
 }
+// The training set is fixed. A single distance sort per cell gives the number
+// of triangle votes for every k, in the same tie order as the query itself.
+export function neighborGrid(width, height) {
+  const counts = training.map(() => new Uint8Array(width * height));
+  for (let row = 0; row < height; row++) {
+    const y = 6 - (row + 0.5) / (height / 6);
+    for (let col = 0; col < width; col++) {
+      const x = (col + 0.5) / (width / 10);
+      const { nearest } = vote(x, y, training.length);
+      let positives = 0;
+      for (let i = 0; i < nearest.length; i++) {
+        positives += nearest[i][2];
+        counts[i][row * width + col] = positives;
+      }
+    }
+  }
+  return counts;
+}
+
 function neighbors([k, x, y]) {
   const { nearest, n, winner } = vote(x, y, k);
   return {

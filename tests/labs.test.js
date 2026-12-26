@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { targets } from "../src/labs/targets.js";
 import { validControls } from "../src/study.js";
 import { labs } from "../src/labs/catalog.js";
-import { simulate, network } from "../src/labs/models.js";
+import { simulate, network, neighborGrid, vote } from "../src/labs/models.js";
 const close = (a, b) =>
   assert.ok(Math.abs(a - b) < 1e-8, a + " differs from " + b);
 test("every preset is reproducible, reachable with the controls and finite", () => {
@@ -208,4 +208,20 @@ test("Calculations explain edge cases and align with the displayed experiment", 
   assert.match(describe(14, [1, 0.5]), /b\/a ≈ 0/);
   assert.match(describe(15, [0, 0.9]), /preview/);
   assert.match(describe(16, [0.2, 0.24]), /Pass/);
+});
+
+test("cached k-NN background matches live votes at every sample for every slider value", () => {
+  const width = 150,
+    height = 90;
+  const counts = neighborGrid(width, height);
+  const [, min, max, step] = labs[5].controls[0];
+  for (let k = min; k <= max; k += step) {
+    for (let row = 0; row < height; row++)
+      for (let col = 0; col < width; col++) {
+        const query = vote((col + 0.5) / 15, 6 - (row + 0.5) / 15, k);
+        const n = counts[k - 1][row * width + col];
+        assert.equal(n, query.n);
+        assert.equal(Number(n > k / 2), query.winner);
+      }
+  }
 });

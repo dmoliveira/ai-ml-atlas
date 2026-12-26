@@ -1,4 +1,4 @@
-import { fmt, network, gravel, walls, vote } from "./models.js";
+import { fmt, network, gravel, walls, neighborGrid } from "./models.js";
 
 // Logical dimensions stay the same on a phone, a Retina display and in video.
 const W = 960,
@@ -209,21 +209,59 @@ function sphere(p, v, color, r = 9) {
 }
 function bowl(p, d, angle, pitch) {
   const P = project(angle, Math.min(0.8, pitch), 65, 480, 373, 0.185);
+  // Camera changes invalidate the surface. Moving along the loss path does not.
+  const { canvas } = p.c;
+  let view = surfaces.get(canvas);
+  if (
+    !view ||
+    view.image.width !== canvas.width ||
+    view.image.height !== canvas.height
+  ) {
+    const image = document.createElement("canvas");
+    image.width = canvas.width;
+    image.height = canvas.height;
+    view = { image };
+    surfaces.set(canvas, view);
+  }
+  if (angle !== view.angle || pitch !== view.pitch) {
+    const layer = view.image.getContext("2d");
+    layer.setTransform(p.c.getTransform());
+    layer.lineJoin = layer.lineCap = "round";
+    layer.fillStyle = paper;
+    layer.fillRect(0, 0, W, H);
+    surface(painter(layer), P);
+    view.angle = angle;
+    view.pitch = pitch;
+  }
+  p.c.save();
+  p.c.resetTransform();
+  p.c.drawImage(view.image, 0, 0);
+  p.c.restore();
+  markers(p, P, d);
+}
+const surfaces = new WeakMap();
+function surface(p, P) {
   const f = (x, y) => P([x, y, (x * x) / 2 + y * y]);
   const faces = [];
-  const point = (r, a) => f(r * Math.cos(a), r * Math.sin(a));
+  // A vertex belongs to up to four faces. Project it once per view.
+  const vertices = Array.from({ length: 17 }, (_, i) =>
+    Array.from({ length: 49 }, (_, j) => {
+      const a = (j * tau) / 48;
+      return f((i / 4) * Math.cos(a), (i / 4) * Math.sin(a));
+    }),
+  );
   for (let i = 0; i < 16; i++)
     for (let j = 0; j < 48; j++) {
       const r = i / 4,
-        s = (i + 1) / 4,
-        a = (j * tau) / 48,
-        b = ((j + 1) * tau) / 48;
+        a = (j * tau) / 48;
+      const inside = vertices[i],
+        outside = vertices[i + 1];
       const pts = [
-        point(r, a),
-        point(s, a),
-        point(s, b),
-        point(r, b),
-        point(r, a),
+        inside[j],
+        outside[j],
+        outside[j + 1],
+        inside[j + 1],
+        inside[j],
       ];
       const h = clamp((((r * r) / 2) * (1 + Math.sin(a) ** 2)) / 16, 0, 1);
       faces.push({ pts, depth: pts.reduce((sum, a) => sum + a[2], 0), h });
@@ -252,6 +290,8 @@ function bowl(p, d, angle, pitch) {
     const [x, y] = f(a, b);
     p.txt(label, x + 16, y + 1, 24);
   }
+}
+function markers(p, P, d) {
   const shown = d.path.filter(([x, y]) => x * x + y * y <= 16).map(P);
   sphere(p, P([0, 0, 0]), ink, 8);
   p.path(shown, "#fff", 9);
@@ -393,6 +433,7 @@ function regression(p, d) {
   p.txt("Input x", 484, 519, 18, muted);
 }
 const maps = new Map();
+let voteCounts;
 function neighbors(p, d) {
   const X = (x) => 103 + x * 75,
     Y = (y) => 488 - y * 75;
@@ -403,13 +444,14 @@ function neighbors(p, d) {
     img.width = 150;
     img.height = 90;
     const ctx = img.getContext("2d");
-    for (let a = 0; a < 150; a++)
-      for (let b = 0; b < 90; b++) {
-        ctx.fillStyle = vote((a + 0.5) / 15, 6 - (b + 0.5) / 15, d.k).winner
-          ? "#ffdfca"
-          : "#c6eee9";
-        ctx.fillRect(a, b, 1, 1);
-      }
+    voteCounts ??= neighborGrid(img.width, img.height);
+    const pixels = ctx.createImageData(img.width, img.height);
+    const triangle = [255, 223, 202, 255],
+      circle = [198, 238, 233, 255];
+    voteCounts[d.k - 1].forEach((count, index) => {
+      pixels.data.set(count > d.k / 2 ? triangle : circle, index * 4);
+    });
+    ctx.putImageData(pixels, 0, 0);
     maps.set(d.k, img);
   }
   p.c.drawImage(maps.get(d.k), 103, 38, 750, 450);
