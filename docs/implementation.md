@@ -19,4 +19,15 @@ The [commit history](https://github.com/dmoliveira/ai-ml-atlas/commits/main/) re
 | [Worked mathematics](https://github.com/dmoliveira/ai-ml-atlas/compare/f7d02e1294ab4b2ebac8ff74aa6e9e89a7441ce6...7a3a0975be24ddacfc2c9b72f97d183252366bb2) | Trace the [live calculation](../src/labs/calculations.js) in a lab. Export the result, reopen its link and compare settings. |
 | [Print and offline edition](https://github.com/dmoliveira/ai-ml-atlas/compare/7a3a0975be24ddacfc2c9b72f97d183252366bb2...68311159471be43ebcb63033375d8213979347b1) | Review [the asset list](../scripts/assets.py), [reader generator](../scripts/reader.py) and [archive checks](../tests/reader.py). The ZIP includes raw inputs, worked examples, media and answer keys. |
 
+## Search, study resources and performance
+
+Start with the [discovery audit](search-review.md). These ranges separate URL and publication changes from the new teaching material.
+
+| Review scope | Where to start |
+| --- | --- |
+| [Direct lesson links, static HTML and the glossary](https://github.com/dmoliveira/ai-ml-atlas/compare/a1651abd4ed91a15d14c23a0c1d7377694257bc2...d5fa3b1c7d10ca89d40052a98153b1115db07b96) | Follow an old classroom link through [the route map](../src/urls.js). Compare the [authored concepts](../curriculum/concepts) with the [initial content](../scripts/static.js), [metadata](../src/metadata.js) and [HTML crawl](../tests/discovery.py). |
+| [Sixteen paired Python experiments](https://github.com/dmoliveira/ai-ml-atlas/compare/d5fa3b1c7d10ca89d40052a98153b1115db07b96...b9724eb509d9b42eda7293896a48f3f259a24b3e) | Compare the [cases](../curriculum/cases), [scenario tests](../tests/cases.py) and [live comparisons](../src/views/comparison.js). Check two drafts, a shared chart scale and the matching [case notebook](../public/notebooks/cases/12.ipynb). |
+| [Ten illustrated library tutorials](https://github.com/dmoliveira/ai-ml-atlas/compare/b9724eb509d9b42eda7293896a48f3f259a24b3e...e95026a726bde17d999cd00ccee8975b30497323) | Pick a [library](../curriculum/tutorials), trace its [program](../public/python/tutorials) and check the [figure](../scripts/tutorial_figures.py). [Notebook tests](../tests/tutorials.py) compare outputs with each published step. |
+| [Chapter discussions and lighter mobile pages](https://github.com/dmoliveira/ai-ml-atlas/compare/e95026a726bde17d999cd00ccee8975b30497323...4c1fc1fda7587d1cde18fbce91cfc349a9f99264) | Check [paired problems](../curriculum/discussion) and [answers](../tests/discussion.py). Inspect the [mobile layout checks](../tests/entry.js), [small image generator](../scripts/responsive-art.sh) and [diagram renderer](../src/labs/draw.js). |
+
 For the commands and expected outcomes, see [the contributor guide](../CONTRIBUTING.md) and [verification record](validation.md).

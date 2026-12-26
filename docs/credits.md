@@ -4,7 +4,7 @@ The original course materials are published by Diego Marinho under the [MIT lice
 
 ## Course materials
 
-- [Illustrations](art.md) includes the generation prompts. The banner and 16 chapter covers are original GPT Image generations, compressed to WebP. The icons for the Atlas itself were drawn as SVG.
+- [Illustrations](art.md) includes the generation prompts. The banner and 16 chapter covers are original GPT Image generations, compressed to WebP. The icons for the Atlas itself were drawn as SVG. The [smaller WebP files](../public/art/small) are resized encodings of the same originals for cards and small screens.
 - The Python projects generate the [reference plots](../public/plots). The digit experiments use a subset of the [UCI Optical Recognition of Handwritten Digits dataset](https://doi.org/10.24432/C50P49) by E. Alpaydin and C. Kaynak, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See the [data attribution and transformations](../public/plots/CREDITS.md).
 - The ten [illustrated Python tutorials](../public/plots/tutorials) use original diagrams drawn with [Matplotlib](../scripts/tutorial_figures.py). The examples and their calculated values come from [the tutorial scripts](../public/python/tutorials).
 - Lesson audio and video narration use synthetic English speech generated locally with [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M) and [kokoro-onnx](https://github.com/thewh1teagle/kokoro-onnx). The voice is `af_heart`. Model and voice weights are external build inputs. Each lesson’s first two paragraphs contain the narration text. Lab transcripts are available under the videos and as [WebVTT files](../public/video).

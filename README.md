@@ -22,7 +22,7 @@ How many bikes will students borrow tomorrow? [Start with three numbers](https:/
 
 **[Read and print the chapters](https://dmoliveira.github.io/ai-ml-atlas/reader/)** · **[Download the offline course (38.1 MB ZIP)](https://dmoliveira.github.io/ai-ml-atlas/ai-ml-atlas-offline.zip)**
 
-Unzip the entire folder and open `index.html`. The reading edition includes the 96 lessons, answer keys, worked lab calculations, 96 narrated introductions, 16 captioned videos, 16 case studies, ten library tutorials, 58 notebooks, Python projects and eight semester worksheets. Reading and playback work offline without JavaScript. Install Jupyter and any project libraries before disconnecting if you plan to run code.
+Unzip the entire folder and open `index.html`. The reading edition includes the 96 lessons, answer keys, worked lab calculations, 96 narrated introductions, 16 captioned videos, 16 case studies, 16 pair exercises, ten library tutorials, 58 notebooks, Python projects and eight semester worksheets. Reading and playback work offline without JavaScript. Install Jupyter and any project libraries before disconnecting if you plan to run code.
 
 ## 📖 Find a term and test your reasoning
 
@@ -141,6 +141,13 @@ The development server prints its local URL. `npm run build` creates the static 
 See the [contributor guide](CONTRIBUTING.md) for checks, authoring, audio and video generation. The [implementation guide](docs/implementation.md) groups commits by topic. The [search review](docs/search-review.md) explains the page structure and the checks for publishing.
 
 ## 💬 Learn together
+
+Pick one of [16 questions for a study group](https://dmoliveira.github.io/ai-ml-atlas/community/). Work independently for five minutes before comparing your calculations. Change one assumption and take turns defending the new result. The printable chapters keep both answers in the key.
+
+- [Did the bike rack have zero returns or a broken counter?](https://dmoliveira.github.io/ai-ml-atlas/chapters/python-for-data-science/#discussion)
+- [Can PCA keep 99% of the variance and erase a fault signal?](https://dmoliveira.github.io/ai-ml-atlas/chapters/unsupervised-learning/#discussion)
+- [When can you apply a mask after softmax?](https://dmoliveira.github.io/ai-ml-atlas/chapters/transformers-and-language/#discussion)
+- [Can better first-hit ranking leave an answer without enough evidence?](https://dmoliveira.github.io/ai-ml-atlas/chapters/vector-search-and-retrieval/#discussion)
 
 [Ask a question](https://github.com/dmoliveira/ai-ml-atlas/discussions/categories/q-a) · [Share a replication](https://github.com/dmoliveira/ai-ml-atlas/discussions/categories/show-and-tell) · [Find a study group](https://github.com/dmoliveira/ai-ml-atlas/discussions/categories/general) · [Report a correction](https://github.com/dmoliveira/ai-ml-atlas/issues/new/choose)
 

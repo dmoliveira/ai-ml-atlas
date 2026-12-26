@@ -36,6 +36,10 @@ The prebuild steps compile the Python-authored course and copy the pinned Pyodid
 - Draw the result in [tutorial_figures.py](scripts/tutorial_figures.py). Describe the comparison in words in [the figure metadata](curriculum/tutorials/bank.py). The same figure appears in the article, reading edition and link preview. Run `python scripts/tutorial_figures.py` in the project environment and inspect small and large renderings.
 - Run `npm run notebooks` to update the four notebook series. The normal checks compare notebook cells with their sources. Run `npm run test:tutorials` with the full Python environment active to execute the three examples and the follow-up cell for each library and compare stdout with the displayed answers.
 
+## Add a chapter discussion
+
+Write a learning goal and two connected problems in [the discussion bank](curriculum/discussion). Give the reader enough information to calculate a number and defend a decision. Change one assumption, show the new answer and identify a limitation. Link a lesson in the chapter. [The checks](tests/discussion.py) recompute key values. Open both disclosures and verify the direct `#discussion` link from the community directory. Check the separate answer key in the [print edition](https://dmoliveira.github.io/ai-ml-atlas/reader/).
+
 ## Maintain the worksheets and reading edition
 
 - Edit [the investigation briefs](curriculum/capstones.py) and run `npm run briefs` to regenerate the Markdown worksheets. Each one pairs two chapters. Keep the examples compatible with the corresponding Python projects.
@@ -77,10 +81,16 @@ python tests/tutorials.py --execute
 python scripts/narrate.py "$KOKORO_DIR" --chapters 2 --force
 python scripts/narrate.py "$KOKORO_DIR" --videos --chapters 2 --force
 npm run videos -- 2
-npm run test:media
+npm run test:media -- --write-durations
 ```
 
+The media check verifies every file. Use `--write-durations` after changing any lesson audio and include [the updated durations](src/data/durations.json). This lets the player display the length before loading an MP3. Run `npm run test:media` without the flag to check the committed values.
+
 The narrator skips existing recordings unless `--force` is given. The video command reads local cue WAVs in `.work/speech`, then writes an MP4, a VTT file and a WebP poster. Watch the changed clip with captions on and check mathematical labels against the live diagram. See [credits and licenses](docs/credits.md).
+
+### Responsive artwork
+
+Use `bash scripts/responsive-art.sh` after replacing a chapter illustration or the wide banner. This optional step needs `dwebp` and `cwebp`. Commit both sizes and check the subject at phone and desktop widths. The reading edition and large chapter views use the original images. New public assets need an entry in [the distribution list](scripts/assets.py).
 
 ## Review and publication
 
