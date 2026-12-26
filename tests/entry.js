@@ -126,6 +126,42 @@ try {
     "templates and curriculum → lesson → lab passed",
   );
   const page = await tab(true);
+  await read.locator(".initial-menu summary").click();
+  await read.locator('#menu [href="./tutorials/"]').click();
+  await check(read, "tutorials");
+  for (const width of [320, 412, 768, 1200]) {
+    const positions = [];
+    for (const p of [read, page]) {
+      await p.setViewportSize({ width, height: 860 });
+      await p.goto(new URL(href("lesson/attention"), base).href);
+      if (p === page)
+        await p
+          .locator('html[data-ready="lesson/attention"]')
+          .waitFor({ state: "attached" });
+      await p.evaluate(() => document.fonts.ready);
+      positions.push((await p.locator("#read .lead").boundingBox()).y);
+      assert.equal(
+        await p.evaluate(() =>
+          performance
+            .getEntriesByType("resource")
+            .some((r) => r.name.endsWith(".mp3")),
+        ),
+        false,
+      );
+    }
+    assert(
+      Math.abs(positions[0] - positions[1]) < 4,
+      "Intro moved at " + width + " · " + positions,
+    );
+  }
+  for (const p of [read, page])
+    await p.setViewportSize({ width: 320, height: 800 });
+  await read.locator(".jumps a").nth(1).click();
+  assert(read.url().endsWith("#code"));
+  assert((await read.locator("#code").boundingBox()).y < 170);
+  console.log(
+    "Initial lesson layout, deferred audio and mobile navigation passed",
+  );
   for (const key of [
     "lesson/attention?exercise=1",
     "lab/2?v=0.5,1",
