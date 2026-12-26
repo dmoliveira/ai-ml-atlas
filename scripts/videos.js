@@ -227,11 +227,33 @@ try {
     }
     encode.stdin.end();
     if ((await done)[0] !== 0) throw Error("Video encoding failed for " + id);
-    const poster = execFileSync("ffmpeg", [
-      "-v", "error", "-y", "-ss", "2", "-i", dest + "/" + id + ".mp4", "-frames:v", "1",
-      "-vf", "scale=800:-2", "-f", "image2pipe", "-vcodec", "png", "-"
-    ], {maxBuffer: 8 * 1024 * 1024})
-    execFileSync("cwebp", ["-quiet", "-q", "85", "-o", dest + "/" + id + ".webp","--","-"], {input:poster})
+    const poster = execFileSync(
+      "ffmpeg",
+      [
+        "-v",
+        "error",
+        "-y",
+        "-ss",
+        "2",
+        "-i",
+        dest + "/" + id + ".mp4",
+        "-frames:v",
+        "1",
+        "-vf",
+        "scale=800:-2",
+        "-f",
+        "image2pipe",
+        "-vcodec",
+        "png",
+        "-",
+      ],
+      { maxBuffer: 8 * 1024 * 1024 },
+    );
+    execFileSync(
+      "cwebp",
+      ["-quiet", "-q", "85", "-o", dest + "/" + id + ".webp", "--", "-"],
+      { input: poster },
+    );
     console.log(id, lab.name, Math.round(length) + " seconds");
   }
 } finally {
