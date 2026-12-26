@@ -453,6 +453,7 @@ export function shell(route) {
     ext("https://github.com/dmoliveira", "Diego Marinho") +
     '.</p></div><nav aria-label="Footer">' +
     link("guide", "Study guide") +
+    '<a href="./reader/index.html">Read &amp; print</a>' +
     link("community", "Community") +
     ext(repo, "GitHub " + i("ArrowUpRight", 15)) +
     ext(donate, i("Heart", 16) + " Support the project", "support") +

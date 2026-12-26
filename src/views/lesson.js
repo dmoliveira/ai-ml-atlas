@@ -392,6 +392,13 @@ export function lesson(l, params) {
     '<div class="inline">' +
     ext(discussion, i("MessagesSquare", 18) + " Ask the community", "more") +
     link("chapter/" + c.id, i("Library", 18) + " Chapter resources", "more") +
+    '<a class="more" href="./reader/' +
+    pad(c.id) +
+    ".html#" +
+    l.slug +
+    '">' +
+    i("BookText", 18) +
+    " Print chapter</a>" +
     "</div></div></article></div></div>";
   const voice = setupVoice(),
     editorCleanup = setupEditor(l, params.get("exercise") === "1");

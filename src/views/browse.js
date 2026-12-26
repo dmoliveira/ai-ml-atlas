@@ -428,6 +428,11 @@ export function showChapter(c) {
     pre +
     "</p></section>" +
     reading(c) +
+    '<a class="btn outline" href="./reader/' +
+    pad(c.id) +
+    '.html">' +
+    i("BookText", 17) +
+    " Printable chapter</a>" +
     file("./notebooks/" + pad(c.id) + ".ipynb", "Chapter notebook") +
     file("./notebooks/practice/" + pad(c.id) + ".ipynb", "Coding practice") +
     "</aside></div>" +
@@ -482,6 +487,11 @@ export function guide(params) {
       )
       .join("") +
     "</div>" +
+    '<section class="panel offline-kit"><h2>Take the course offline</h2><p>Unzip the folder and open index.html. Read or print every chapter, play the recordings and check your answers. The practice notebooks need a Python 3 kernel. Install project libraries before disconnecting. Offline reading does not update your progress.</p><div class="inline">' +
+    file("./ai-ml-atlas-offline.zip", "Offline ZIP · 37 MB") +
+    '<a class="more" href="./reader/index.html">Read and print ' +
+    i("ArrowRight", 16) +
+    "</a></div></section>" +
     '<section class="panel prose"><h2>How to spend a semester</h2><p>Use six weeks per chapter, one lesson per week. Try the numerical checks before opening the explanation. Use the lab to record two different settings, then run the notebook on the same week’s topic. Allow two extra weeks for the semester challenge and a peer review.</p>' +
     "<p><strong>Assess a project out of 10.</strong> Award up to two points each for a testable question, a reproducible baseline, a controlled comparison, interpretation of a plot and an honest limitation with a follow-up test. A negative result can earn full marks.</p>" +
     semesterProgress() +

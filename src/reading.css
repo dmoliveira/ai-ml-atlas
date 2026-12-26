@@ -1810,3 +1810,10 @@ dialog textarea {
   padding-inline: 12px;
   font-size: 14px;
 }
+
+.guide .offline-kit .inline {
+  gap: 18px;
+}
+.guide .offline-kit .more {
+  margin-top: 0;
+}
