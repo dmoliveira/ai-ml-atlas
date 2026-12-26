@@ -201,5 +201,5 @@ export function showCase(c) {
           ? "Your run is shown beside the reference. Both use the same scale."
           : "The chart shows only the reference. To compare, print up to 12 unique labels, each followed by a tab and a number, one pair per line.";
   };
-  return setupEditor(c.caseStudy, false, report);
+  return setupEditor(c.caseStudy, null, report);
 }

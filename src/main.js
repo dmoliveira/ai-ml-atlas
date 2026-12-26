@@ -1,3 +1,4 @@
+import { withSession } from "./sessions.js";
 import { showTutorials } from "./views/tutorials.js";
 import { cases, showCase } from "./views/cases.js";
 import { glossary } from "./views/concepts.js";
@@ -9,6 +10,7 @@ import "./cases.css";
 import "./tutorials.css";
 import {
   items,
+  pad,
   semesters,
   byKey,
   chapter,
@@ -225,9 +227,25 @@ export async function render(keepPosition = false) {
   else if (path === "learning") learning(params, () => render(true));
   else if (path === "review") review(params);
   else if (byKey.has(path) && kind === "chapter") showChapter(chapter(id));
-  else if (byKey.has(path) && kind === "lesson")
-    cleanup = lesson(lessonById.get(id), params);
-  else if (byKey.has(path) && kind === "project") project(chapter(id));
+  else if (byKey.has(path) && kind === "lesson") {
+    const initial =
+      main.querySelector(".lesson.initial")?.dataset.lesson === id;
+    if (!initial)
+      main.innerHTML = '<p class="empty" role="status">Opening lesson…</p>';
+    try {
+      const full = await withSession(lessonById.get(id));
+      if (token !== serial) return;
+      cleanup = lesson(full, params);
+    } catch (error) {
+      if (token !== serial) return;
+      console.error(error);
+      if (!initial)
+        main.innerHTML = `<section class="empty"><h1>${esc(lessonById.get(id).title)}</h1>
+          <p>Reload to read the lesson or open <a class="text-link" href="./reader/${pad(lessonById.get(id).chapter)}.html#${id}">the printable edition</a>.</p></section>`;
+    }
+    if (["#problem", "#practice", "#read", "#code"].includes(location.hash))
+      $(location.hash)?.scrollIntoView({ block: "start" });
+  } else if (byKey.has(path) && kind === "project") project(chapter(id));
   else if (byKey.has(path) && kind === "lab") {
     if (!main.querySelector(".initial.lab-page"))
       main.innerHTML = '<p class="empty" role="status">Opening experiment…</p>';
@@ -367,7 +385,9 @@ window.addEventListener("keydown", (e) => {
 window.addEventListener("popstate", () => {
   // Native fragment scrolling should preserve open answers and in-progress checks.
   if (
-    (route?.startsWith("tutorial/") || route?.startsWith("chapter/")) &&
+    (route?.startsWith("tutorial/") ||
+      route?.startsWith("chapter/") ||
+      route?.startsWith("lesson/")) &&
     route === routeOf(new URL(location.href), root) &&
     !location.hash.startsWith("#/")
   )

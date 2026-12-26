@@ -2172,3 +2172,156 @@ dialog textarea {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* Lesson explanations, worked reasoning and questions. */
+.study-reading,
+.study-problem,
+.study-program {
+  overflow-wrap: anywhere;
+}
+.study-reading .study-goal {
+  display: flex;
+  gap: 12px;
+  margin: 32px 0;
+  padding-block: 20px;
+  border-block: 1px solid var(--line);
+  color: var(--accent2);
+  font-weight: 600;
+  line-height: 1.6;
+}
+.study-goal svg {
+  margin-top: 3px;
+  flex: none;
+}
+.study-reading h2 {
+  margin: 34px 0 14px;
+  text-wrap: balance;
+}
+.study-reading p + p,
+.study-answer p + p {
+  margin-top: 14px;
+}
+.study-reading ol {
+  margin: 21px 0;
+  padding-inline-start: 1.6em;
+  color: var(--body);
+  font-size: 17px;
+  line-height: 1.75;
+}
+.study-reading li {
+  padding-inline-start: 8px;
+}
+.study-reading li::marker {
+  color: var(--accent);
+  font-weight: 750;
+}
+.study-reading li + li {
+  margin-top: 15px;
+}
+.study-links {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+  margin-top: 26px;
+}
+.study-links > div {
+  padding: 18px 20px;
+  background: var(--soft);
+  border-radius: 14px;
+}
+.study-links .more {
+  align-items: center;
+  gap: 8px;
+}
+.study-links p {
+  margin-top: 5px;
+  font-size: 15px;
+  line-height: 1.55;
+}
+#experiment h3 {
+  font-size: 20px;
+  margin: 22px 0 9px;
+}
+#experiment p {
+  font-size: 16px;
+}
+.study-answer {
+  margin: 18px 0 0;
+  border-top: 1px solid var(--line);
+}
+.study-answer summary {
+  cursor: pointer;
+  padding: 16px 0 0;
+  font-weight: 700;
+  color: var(--accent);
+}
+.study-answer[open] summary {
+  margin-bottom: 14px;
+}
+.study-answer .data-grid {
+  max-height: none;
+}
+.study-answer .data-grid th,
+.study-answer .data-grid td {
+  position: static;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  vertical-align: top;
+}
+.study-answer .data-grid tbody th {
+  background: var(--panel);
+  font-weight: 600;
+}
+.study-answer .data-grid table {
+  color: var(--ink);
+  background: var(--panel);
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.study-program {
+  margin: 25px 0;
+  border-block: 1px solid var(--line);
+  padding: 2px 0 20px;
+}
+.study-program > p:last-child {
+  margin-top: 15px;
+}
+.study-problem h2 {
+  align-items: flex-start;
+}
+.study-problem h2 svg {
+  flex: none;
+  margin-top: 4px;
+}
+@media (max-width: 740px) {
+  .study-reading ol {
+    font-size: 16px;
+    line-height: 1.68;
+  }
+  .study-answer .data-grid table {
+    table-layout: fixed;
+  }
+  .study-answer .data-grid th,
+  .study-answer .data-grid td {
+    padding: 9px 6px;
+    font-size: 13px;
+  }
+}
+@media (max-width: 520px) {
+  .study-links {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+  .study-links > div {
+    padding: 14px 17px;
+  }
+  .code-modes .tabs:has([data-act="experiment"]) {
+    width: 100%;
+    justify-content: space-around;
+    gap: 0;
+  }
+  .code-modes .tabs:has([data-act="experiment"]) button {
+    font-size: 13px;
+    padding-inline: 5px;
+  }
+}

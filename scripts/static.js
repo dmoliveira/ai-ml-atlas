@@ -1,3 +1,9 @@
+import { withSession } from "../src/sessions.js";
+import {
+  experimentIntro,
+  observations,
+  transferProblem,
+} from "../src/views/session.js";
 import { href } from "../src/urls.js";
 import { lessonTutorials, tutorialsMarkup } from "../src/views/tutorials.js";
 import { tutorialMarkup } from "../src/views/tutorial.js";
@@ -42,7 +48,7 @@ function lessonText(l) {
     <div class="lesson-layout"><aside class="chapter-side">
       ${link("chapter/" + c.id, "Chapter lessons", "btn outline")}${chapterNav(l)}
     </aside>
-    <article class="lesson initial">
+    <article class="lesson initial" data-lesson="${esc(l.slug)}">
     <div class="topline">${eyebrow("Lesson " + pad(l.no) + " of 06 · Year " + c.year)}</div>
     <h1>${esc(l.title)}</h1>
     <nav class="jumps" aria-label="In this lesson">
@@ -50,12 +56,22 @@ function lessonText(l) {
       <a href="./reader/${pad(c.id)}.html#${l.slug}">Print</a>
     </nav>
     <section id="read">
-      <div class="listen"><audio controls preload="none" aria-label="Listen to the explanation" src="./audio/${l.slug}.mp3"></audio></div>
+      <div class="listen"><audio controls preload="none" aria-label="Listen to the introduction" src="./audio/${l.slug}.mp3"></audio></div>
       ${explanation(l)}
     </section>
     <section id="code" class="lesson-section">
       <h2>Try it in Python</h2>
       ${code(l.code)}<p>${esc(l.tryIt)}</p>
+      ${
+        l.session
+          ? `<section id="experiment" class="study-program">
+        ${experimentIntro(l.session.experiment)}
+        ${code(l.session.experiment.code)}
+        ${observations(l.session.experiment)}
+        <p>${esc(l.session.experiment.change)}</p>
+        </section>`
+          : ""
+      }
       <h3>Coding exercise</h3><p>${esc(t.goal)}</p>${code(t.starter)}
       <details><summary>See the test cases and a hint</summary>
       ${code(t.cases.map((x) => x.call + " → " + x.display).join("\n"))}<p>${esc(t.hint)}</p></details>
@@ -69,6 +85,7 @@ function lessonText(l) {
       <details><summary>Show solution</summary><p>${esc(why)} Answer = ${esc(answer)}.</p></details>
     ${diagnosis(l)}
     </section>
+    ${transferProblem(l)}
     <section class="related panel"><h2>Keep exploring</h2>
       ${l.no !== 6 ? related("lesson/" + next.slug) : ""}
       ${related("lab/" + c.id)}${related("project/" + c.id)}${related("case/" + c.id)}
@@ -104,7 +121,7 @@ function labText(c) {
     <div class="pair panel">${related("lesson/" + lab.concept)}${related("project/" + id)}</div></div>`;
 }
 
-export function content(key) {
+export async function content(key) {
   const [kind, id] = key.split("/");
   switch (kind) {
     case "":
@@ -132,7 +149,7 @@ export function content(key) {
     case "project":
       return projectMarkup(chapter(id));
     case "lesson":
-      return lessonText(lessonById.get(id));
+      return lessonText(await withSession(lessonById.get(id)));
     case "lab":
       return labText(chapter(id));
     case "learning":

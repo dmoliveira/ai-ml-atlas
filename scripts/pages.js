@@ -23,7 +23,7 @@ for (const [key, path] of routes) {
   html = fill(html, 'href="#main"', `href="./${path}#main"`);
   for (const [tag, attrs, body] of [
     ["header", "", headerMarkup(key)],
-    ["main", ' tabindex="-1"', content(key)],
+    ["main", ' tabindex="-1"', await content(key)],
     ["footer", "", footerMarkup()],
   ]) {
     const opening = `<${tag} id="${tag}"${attrs}>`;

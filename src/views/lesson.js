@@ -1,3 +1,4 @@
+import { studyReading, transferProblem } from "./session.js";
 import durations from "../data/durations.json" with { type: "json" };
 import { lessonTutorials } from "./tutorials.js";
 import { diagnosis, definition, setupDiagnosis } from "./concepts.js";
@@ -30,7 +31,7 @@ const displayTime = (t) =>
     : "0:00";
 function audioPlayer(l) {
   return (
-    '<section class="listen" aria-label="Listen to the explanation"><audio id="voice" preload="none" src="./audio/' +
+    '<section class="listen" aria-label="Listen to the introduction"><audio id="voice" preload="none" src="./audio/' +
     l.slug +
     '.mp3"></audio>' +
     '<button class="play-btn" type="button" aria-label="Play audio" id="speech-toggle">' +
@@ -38,7 +39,7 @@ function audioPlayer(l) {
     "</button>" +
     '<div class="track"><div><strong>' +
     i("Headphones", 16) +
-    ' Listen to the explanation</strong><span id="audio-time">0:00</span></div><input id="seek" type="range" min="0" max="1000" value="0" aria-label="Audio position"></div>' +
+    ' Listen to the introduction</strong><span id="audio-time">0:00</span></div><input id="seek" type="range" min="0" max="1000" value="0" aria-label="Audio position"></div>' +
     '<label class="speed"><span class="sr">Playback speed</span><select id="speed">' +
     [0.75, 1, 1.25, 1.5, 2]
       .map(
@@ -321,7 +322,8 @@ export function explanation(l) {
     " Worked example</h2><p>" +
     esc(l.worked) +
     "</p></div>" +
-    definition(l)
+    definition(l) +
+    studyReading(l)
   );
 }
 export function lesson(l, params) {
@@ -391,6 +393,7 @@ export function lesson(l, params) {
     '<div id="drill" class="question panel"></div>' +
     diagnosis(l) +
     "</section>" +
+    transferProblem(l) +
     '<section id="notes" class="lesson-section"><div class="section-head"><h2>' +
     i("NotebookPen", 22) +
     ' My notes</h2><span id="saved-note" class="muted">Saved in this browser</span></div>' +
@@ -423,7 +426,7 @@ export function lesson(l, params) {
     " Print chapter</a>" +
     "</div></div></article></div></div>";
   const voice = setupVoice(l),
-    editorCleanup = setupEditor(l, params.get("exercise") === "1");
+    editorCleanup = setupEditor(l, params);
   setupQuiz(l);
   setupDrill(l);
   setupDiagnosis(l, params);
