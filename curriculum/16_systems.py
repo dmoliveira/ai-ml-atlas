@@ -7,6 +7,9 @@ requires = [3, 7, 9]
 reading = [
     ["Google · Rules of ML", "https://developers.google.com/machine-learning/guides/rules-of-ml"],
     ["Fairlearn · Assessing fairness", "https://fairlearn.org/main/user_guide/assessment/common_fairness_metrics.html"],
+    ["NIST · Confidence intervals for proportions", "https://www.itl.nist.gov/div898/handbook/prc/section2/prc241.htm"],
+    ["Hernán & Robins · Causal inference", "https://miguelhernan.org/whatifbook"],
+    ["PyTorch · Reproducibility", "https://docs.pytorch.org/docs/stable/notes/randomness.html"],
     ["Mitchell et al. · Model Cards for Model Reporting", "https://arxiv.org/abs/1810.03993"],
     ["Google · Monitoring ML pipelines", "https://developers.google.com/machine-learning/crash-course/production-ml-systems/monitoring"],
 ]
