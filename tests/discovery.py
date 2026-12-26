@@ -165,6 +165,15 @@ def audit():
             assert pages["lessons/" + l["slug"] + "/"].meta["description"] == l["concept"]["definition"]
             for key in ("lead", "worked", "code", "question"):
                 assert " ".join(l[key].split()) in content, (l["slug"], key)
+        case = c["caseStudy"]
+        case_path = c["paths"]["case"]
+        case_text = pages[case_path].data["main"]
+        assert case_path in graph["case-studies/"] and case_path in graph[c["paths"]["chapter"]]
+        assert pages[case_path].meta["description"] == case["summary"]
+        for key in ("question", "context", "method", "code", "result", "decision", "change", "answer"):
+            assert " ".join(case[key].split()) in case_text, (case_path, key)
+        for slug in case["lessons"]:
+            assert f"lessons/{slug}/" in graph[case_path]
         assert c["observed"] in pages[c["paths"]["project"]].data["main"], c["id"]
         assert "Show the math" in pages[c["paths"]["lab"]].data["main"]
     print(f"Verified {len(public)} discoverable pages, {len(pages)-len(public)} private views and {checked} internal references without JavaScript.")

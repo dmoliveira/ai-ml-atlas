@@ -409,6 +409,119 @@ try {
   assert.deepEqual(await record(), JSON.parse(exportFile));
   console.log("Milestones, notebook, report and backup round trip passed");
 
+  await visit("case-studies", "Python case studies");
+  assert.equal(await $(".case-card:visible").count(), chapters.length);
+  await click('[data-year="3"]');
+  assert.equal(await $(".case-card:visible").count(), 4);
+  await page.reload();
+  await entered(".case-progress");
+  assert.equal(await $(".case-card:visible").count(), 4);
+  const cache = chapters[11].caseStudy;
+  await click('.case-card h3 [href="./case-studies/kv-cache-memory/"]');
+  await entered(".case-side");
+  assert.equal(await $("#python").inputValue(), cache.code);
+  assert.match(await run(), /32 KV heads\s+2048/);
+  const values = () => $(".measures dd:not(.tracks) .trial").allTextContents();
+  assert.deepEqual(await values(), [
+    "Your run 2,048",
+    "Your run 512",
+    "Your run 64",
+  ]);
+  await act("variant");
+  assert.deepEqual(await values(), []);
+  assert.equal(
+    await $("#python").inputValue(),
+    cache.code.replace(cache.edit.before, cache.edit.after),
+  );
+  assert.match(await run(), /8 KV heads\s+3072/);
+  assert.deepEqual(await values(), [
+    "Your run 12,288",
+    "Your run 3,072",
+    "Your run 384",
+  ]);
+  const data = JSON.parse(
+    await getFile(
+      () => click(".case-files [href$=ipynb]"),
+      /^kv-cache-memory\.ipynb$/,
+    ),
+  );
+  assert.equal(
+    data.cells.find((cell) => cell.cell_type === "code").source.join(""),
+    cache.code.trim(),
+  );
+  assert(
+    (await getFile(() => act("download-code"), /^kv-cache-memory-changed\.py$/))
+      .toString()
+      .includes("batch = 4"),
+  );
+  await run('print("Unstructured output")');
+  assert.equal((await values()).length, 0);
+  assert.match(await $(".case-status").textContent(), /up to 12/);
+  await run('print("<b>label</b>\\t-1")');
+  assert.equal(await $(".measures dt b").count(), 0);
+  assert.match(await $(".measures dt").last().textContent(), /<b>label/);
+  await run("1/0");
+  assert.equal((await values()).length, 0);
+  await act("baseline");
+  assert.equal(await $("#python").inputValue(), cache.code);
+  await act("variant");
+  assert.equal(await $("#python").inputValue(), "1/0");
+  page.once("dialog", (dlg) => dlg.accept());
+  await act("reset-code");
+  assert.match(await $("#python").inputValue(), /batch = 4/);
+  await act("baseline");
+
+  // Run every published case and intervention in WebAssembly. A Python
+  // namespace per script keeps variables from passing between experiments.
+  const cases = chapters.map(({ caseStudy: d }) => [
+    d.code,
+    d.code.replace(d.edit.before, d.edit.after),
+    d.rows,
+  ]);
+  const checkCases = `from io import StringIO
+from contextlib import redirect_stdout
+from math import isclose, isfinite
+for a, b, expected in ${JSON.stringify(cases)}:
+    for source in [a, b]:
+        ns = {}
+        with redirect_stdout(StringIO()) as out:
+            exec(source, ns)
+        rows = ns["rows"]
+        assert len(out.getvalue().splitlines()) == len(rows)
+        assert all(isfinite(v) for k,v in rows)
+        if source == a:
+            assert len(rows) == len(expected)
+            assert all(k == name and isclose(v,x,rel_tol=1e-8) for (k,v),(name,x) in zip(rows,expected))
+print("ALL CASES OK")`;
+  assert.equal(await run(checkCases), "ALL CASES OK");
+  page.once("dialog", (dlg) => dlg.accept());
+  await act("reset-code");
+  await act("finish-case");
+  await act("bookmark");
+  await visit("learning", "My learning");
+  assert.match(await $(".case-overview").textContent(), /1 of 16/);
+  const caseFile = await getFile(() => act("export"), /^ai-ml-atlas-.*json$/);
+  assert.deepEqual(JSON.parse(caseFile).cases, [12]);
+  await upload(exportFile);
+  await act("restore");
+  assert.deepEqual((await record()).cases, []);
+  await upload(caseFile);
+  await act("restore");
+  await click('a[href="./learning/?tab=saved"]');
+  await click('.learning-card [href="./case-studies/kv-cache-memory/"]');
+  await entered(".case-side");
+  assert.equal(
+    await $('[data-act="finish-case"]').getAttribute("aria-pressed"),
+    "true",
+  );
+  assert.equal(
+    await $('[data-act="bookmark"]').getAttribute("aria-pressed"),
+    "true",
+  );
+  console.log(
+    "All 32 case runs, tab drafts, chart updates, downloads and case backups passed",
+  );
+
   for (const [width, height] of [
     [990, 840],
     [1120, 875],
@@ -486,6 +599,18 @@ try {
     for (const c of chapters) {
       await inspect("chapter/" + c.id);
       assert.equal(await $(".lesson-link").count(), 6);
+      await inspect("case/" + c.id);
+      const d = c.caseStudy;
+      assert.equal(await $(".measures dt").count(), d.rows.length);
+      assert.equal(await $("#python").inputValue(), d.code);
+      await act("variant");
+      assert.equal(
+        await $("#python").inputValue(),
+        d.code.replace(d.edit.before, d.edit.after),
+      );
+      await click(".case-answer summary");
+      assert((await $(".case-answer").textContent()).includes(d.answer));
+      await checkWidth("Case " + c.id);
       await inspect("project/" + c.id);
       assert.equal(await $("[data-step]").count(), 3);
       await inspect("lab/" + c.id);
@@ -516,7 +641,7 @@ try {
     }
     assert.deepEqual([...broken], []);
     console.log(
-      "All 144 chapter, lesson, lab and project pages and internal links passed at 320px",
+      "All 160 chapter, lesson, lab, project and case pages and internal links passed at 320px",
     );
   }
   // A student can jump between a lesson, experiment and dashboard without

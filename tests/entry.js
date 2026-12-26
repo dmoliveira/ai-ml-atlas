@@ -69,6 +69,8 @@ try {
     "",
     "curriculum",
     "glossary",
+    "case-studies",
+    "case/12",
     "labs",
     "projects",
     "community",
@@ -88,6 +90,13 @@ try {
       0,
       key,
     );
+    if (key === "case/12") {
+      assert.equal(
+        (await read.locator("#code pre").textContent()).trim(),
+        chapters[11].caseStudy.code.trim(),
+      );
+      assert.equal(await read.locator(".measures dt").count(), 3);
+    }
     if (key === "lesson/attention") {
       const l = chapters[11].lessons[2];
       assert.ok((await read.locator("main").innerText()).includes(l.worked));

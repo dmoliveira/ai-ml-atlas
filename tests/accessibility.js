@@ -18,6 +18,8 @@ try {
     "",
     "curriculum",
     "glossary",
+    "case-studies",
+    "case/12",
     "lesson/rag?practice=diagnosis",
     "chapter/11",
     "lesson/attention",
@@ -37,6 +39,15 @@ try {
     for (const path of paths) {
       await page.goto(new URL(href(path), server.resolvedUrls.local[0]).href);
       await page.locator("html[data-ready] #main h1").waitFor();
+      if (path === "case/12") {
+        await page.click(".case-answer summary");
+        await page.click("[data-act=variant]");
+        await page.click("#run-code");
+        await page
+          .locator("#case-plot .trial")
+          .first()
+          .waitFor({ timeout: 106000 });
+      }
       if (path.includes("?practice")) await page.click('[data-repair="1"]');
       if (path.includes("?exercise")) {
         await page.locator("#exercise-intro").waitFor();
