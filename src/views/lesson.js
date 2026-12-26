@@ -1,3 +1,4 @@
+import { lessonTutorials } from "./tutorials.js";
 import { diagnosis, definition, setupDiagnosis } from "./concepts.js";
 import { editor, setupEditor } from "./editor.js";
 import { lessons, chapter, lessonById, byKey, pad, repo } from "../data.js";
@@ -400,6 +401,7 @@ export function lesson(l, params) {
     learningCard(byKey.get("lab/" + c.id), i("ChevronRight", 18)) +
     learningCard(byKey.get("project/" + c.id), i("ChevronRight", 18)) +
     learningCard(byKey.get("case/" + c.id), i("ChevronRight", 18)) +
+    lessonTutorials(l.slug) +
     '<div class="inline">' +
     ext(discussion, i("MessagesSquare", 18) + " Ask the community", "more") +
     link("chapter/" + c.id, i("Library", 18) + " Chapter resources", "more") +

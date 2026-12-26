@@ -1,5 +1,5 @@
 // The index and these lesson links are small. Load the full programs on first use.
-import { tutorials } from "../data.js";
+import { byKey, tutorials } from "../data.js";
 import { state } from "../study.js";
 import {
   $,
@@ -8,6 +8,7 @@ import {
   esc,
   eyebrow,
   i,
+  learningCard,
   link,
   pageHead,
   progress,
@@ -18,6 +19,13 @@ import {
 export function libraryLinks(list = tutorials) {
   return `<div class="library-links">${list.map((t) => link(t.key, esc(t.library) + i("ArrowUpRight", 14), "topic-link")).join("")}</div>`;
 }
+export function lessonTutorials(slug) {
+  return tutorials
+    .filter((t) => t.lessons.includes(slug))
+    .map((t) => learningCard(byKey.get(t.key), i("ChevronRight", 18)))
+    .join("");
+}
+
 export function projectTutorials(c) {
   const list = tutorials.filter((t) => c.libraries.includes(t.library));
   return !list.length

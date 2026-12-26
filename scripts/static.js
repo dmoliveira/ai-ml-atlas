@@ -1,4 +1,4 @@
-import { tutorialsMarkup } from "../src/views/tutorials.js";
+import { lessonTutorials, tutorialsMarkup } from "../src/views/tutorials.js";
 import { tutorialMarkup } from "../src/views/tutorial.js";
 import { casesMarkup, caseMarkup } from "../src/views/cases.js";
 // Unenhanced versions of the interactive workspaces. Build from the same models,
@@ -65,6 +65,7 @@ function lessonText(l) {
     <section class="related panel"><h2>Keep exploring</h2>
       ${l.no !== 6 ? related("lesson/" + next.slug) : ""}
       ${related("lab/" + c.id)}${related("project/" + c.id)}${related("case/" + c.id)}
+      ${lessonTutorials(l.slug)}
       <a class="more" href="./reader/${pad(c.id)}.html#${l.slug}">Print chapter and check all answers</a>
     </section>
     </article></div></div>`;

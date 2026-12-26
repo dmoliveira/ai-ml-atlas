@@ -3,6 +3,7 @@
 The site must also resolve on a non-root host where '/ai-ml-atlas/' is not
 the preview base. Inspect the head separately from the human-readable body.
 """
+from collections import deque
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urljoin, urlsplit
@@ -148,14 +149,14 @@ def audit():
             else:
                 assert (BUILD / dest).is_file(), (path, link)
     # Private dashboards must never be the only path to a course page.
-    reachable, queue = set(), [""]
+    depth, queue = {"": 0}, deque([""])
     while queue:
-        src = queue.pop()
-        if src in reachable:
-            continue
-        reachable.add(src)
-        queue += list(graph[src] & public - reachable)
-    assert reachable == public, sorted(public - reachable)
+        src = queue.popleft()
+        for dest in (graph[src] & public) - depth.keys():
+            depth[dest] = depth[src] + 1
+            queue.append(dest)
+    assert depth.keys() == public, sorted(public - depth.keys())
+    assert max(depth.values()) <= 2, {p: d for p, d in depth.items() if d > 2}
     units = json.loads((ROOT / "src/data/course.json").read_text())
     tutorials = json.loads((ROOT / "src/data/tutorials.json").read_text())
     for t in tutorials:
@@ -164,6 +165,9 @@ def audit():
         content = page.data["main"]
         assert path in graph["tutorials/"] and path in graph[""]
         assert path in graph[units[t["chapter"]-1]["paths"]["project"]]
+        for slug in t["lessons"]:
+            lesson_path = f"lessons/{slug}/"
+            assert lesson_path in graph[path] and path in graph[lesson_path], (slug, path)
         assert page.meta["description"] == t["summary"]
         assert page.meta["og:image"] == SITE + "plots/tutorials/" + t["slug"] + ".png"
         assert page.meta["og:image:alt"] == t["alt"]
@@ -192,6 +196,7 @@ def audit():
         assert c["observed"] in pages[c["paths"]["project"]].data["main"], c["id"]
         assert "Show the math" in pages[c["paths"]["lab"]].data["main"]
     print(f"Verified {len(public)} discoverable pages, {len(pages)-len(public)} private views and {checked} internal references without JavaScript.")
+    print(f"Every public page is reachable in {max(depth.values())} links or fewer from home.")
 
 
 if __name__ == "__main__":
