@@ -3,6 +3,7 @@ import { byKey, chapters, pad, semesters } from "../data.js";
 import { state, toggle } from "../study.js";
 import {
   $,
+  staticPage,
   $$,
   button,
   copy,
@@ -95,11 +96,13 @@ export function semesterCard(study) {
       'data-brief="' + id + '"',
     ) +
     "</div>" +
-    '<label class="task"><input type="checkbox" data-semester="' +
-    id +
-    '"' +
-    (done ? " checked" : "") +
-    "><span><b>Mark challenge complete</b>I recorded my results and reviewed the evidence.</span></label>" +
+    (staticPage
+      ? ""
+      : '<label class="task"><input type="checkbox" data-semester="' +
+        id +
+        '"' +
+        (done ? " checked" : "") +
+        "><span><b>Mark challenge complete</b>I recorded my results and reviewed the evidence.</span></label>") +
     "</div></details></section>"
   );
 }

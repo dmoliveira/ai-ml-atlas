@@ -1817,3 +1817,78 @@ dialog textarea {
 .guide .offline-kit .more {
   margin-top: 0;
 }
+
+/* The first response is a complete reading surface, including without JS. */
+.plot-mini img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.initial audio {
+  display: block;
+  width: 100%;
+  margin: 26px 0;
+}
+.initial pre {
+  white-space: pre;
+  max-width: 100%;
+  overflow-x: auto;
+  padding: 18px;
+  margin: 12px 0 18px;
+  border-radius: 12px;
+  font: 14px/1.7 var(--mono);
+  background: #102733;
+  color: #ecfcf7;
+}
+.initial h3 {
+  margin: 20px 0 10px;
+}
+.initial details {
+  margin: 12px 0;
+}
+.initial summary {
+  font-weight: 700;
+  color: var(--accent);
+  cursor: pointer;
+}
+.initial .watch video {
+  aspect-ratio: 16/9;
+}
+.initial .cue b {
+  white-space: nowrap;
+  color: var(--accent);
+}
+.initial :is(details, .panel) p {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 1000px) {
+  .unhydrated .tools {
+    display: none;
+  }
+  .unhydrated .topbar {
+    min-height: 64px;
+    height: auto;
+  }
+  .unhydrated .wide-nav {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .unhydrated .wide-nav a {
+    padding: 5px 0;
+  }
+}
+@media (max-width: 670px) {
+  .unhydrated .topbar {
+    flex-wrap: wrap;
+    padding: 12px 0;
+    gap: 8px;
+  }
+  .unhydrated .wide-nav {
+    gap: 4px 14px;
+    width: 100%;
+  }
+  .unhydrated .wide-nav a {
+    font-size: 14px;
+  }
+}

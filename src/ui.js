@@ -1,6 +1,5 @@
 import { href } from "./urls.js";
 import {
-  createElement,
   ArrowRight,
   ArrowLeft,
   ArrowUpRight,
@@ -181,20 +180,24 @@ export const esc = (s) =>
       ],
   );
 const cache = new Map();
+// Render the same licensed Lucide paths in the static document and the UI.
+export const staticPage = typeof document === "undefined";
 export function i(name, size = 19) {
   const k = name + size;
-  if (!cache.has(k))
+  if (!cache.has(k)) {
+    const shapes = icons[name]
+      .map(([tag, attrs]) => {
+        const list = Object.entries(attrs)
+          .map(([attr, value]) => attr + '="' + esc(value) + '"')
+          .join(" ");
+        return "<" + tag + " " + list + "/>";
+      })
+      .join("");
     cache.set(
       k,
-      createElement(icons[name], {
-        width: size,
-        height: size,
-        "stroke-width": 1.9,
-        "aria-hidden": true,
-        focusable: "false",
-        class: "icon " + name,
-      }).outerHTML,
+      `<svg xmlns="http://www.w3.org/2000/svg" class="icon ${name}" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${shapes}</svg>`,
     );
+  }
   return cache.get(k);
 }
 export const link = (path, label, cls = "") =>
@@ -208,15 +211,17 @@ export const ext = (url, label, cls = "") =>
   label +
   "</a>";
 export const button = (act, label, cls = "", extra = "") =>
-  '<button type="button" class="' +
-  cls +
-  '" data-act="' +
-  act +
-  '" ' +
-  extra +
-  ">" +
-  label +
-  "</button>";
+  staticPage
+    ? ""
+    : '<button type="button" class="' +
+      cls +
+      '" data-act="' +
+      act +
+      '" ' +
+      extra +
+      ">" +
+      label +
+      "</button>";
 export const iconbtn = (act, icon, title, extra = "", size = 20) =>
   button(
     act,
@@ -371,7 +376,7 @@ export function learningCard(item, right = "") {
     "</div>"
   );
 }
-export function shell(route) {
+export function headerMarkup(route) {
   const root = route.split("/")[0],
     active =
       {
@@ -401,8 +406,9 @@ export function shell(route) {
         "</a>",
     )
     .join("");
-  const dark = document.documentElement.dataset.theme === "dark";
-  const shortcut = navigator.platform?.includes("Mac") ? "⌘K" : "Ctrl K";
+  const dark = !staticPage && document.documentElement.dataset.theme === "dark";
+  const shortcut =
+    !staticPage && navigator.platform?.includes("Mac") ? "⌘K" : "Ctrl K";
   const mine = link(
     "learning",
     i("Bookmark", 18) +
@@ -412,7 +418,7 @@ export function shell(route) {
         : ""),
     "btn study-link " + (active === "learning" ? "selected" : ""),
   );
-  $("#header").innerHTML =
+  return (
     '<div class="frame topbar">' +
     brand() +
     '<nav class="wide-nav" aria-label="Primary">' +
@@ -448,8 +454,11 @@ export function shell(route) {
     (isTemporary() ? "" : "hidden") +
     ">Progress is temporary in this tab. " +
     link("learning", "Export a backup before leaving.") +
-    "</div>";
-  $("#footer").innerHTML =
+    "</div>"
+  );
+}
+export function footerMarkup() {
+  return (
     '<div class="frame footer-main"><div>' +
     brand() +
     "<p>Open education by " +
@@ -458,9 +467,15 @@ export function shell(route) {
     link("guide", "Study guide") +
     '<a href="./reader/">Read &amp; print</a>' +
     link("community", "Community") +
+    '<a href="./sitemap.xml">Sitemap</a>' +
     ext(repo, "GitHub " + i("ArrowUpRight", 15)) +
     ext(donate, i("Heart", 16) + " Support the project", "support") +
-    "</nav></div>";
+    "</nav></div>"
+  );
+}
+export function shell(route) {
+  $("#header").innerHTML = headerMarkup(route);
+  $("#footer").innerHTML = footerMarkup();
 }
 let popup;
 export function notify(message) {

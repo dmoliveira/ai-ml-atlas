@@ -11,6 +11,7 @@ import {
 import { state, due, parseRecord, restore, toggle, refresh } from "../study.js";
 import {
   $,
+  staticPage,
   $$,
   i,
   esc,
@@ -78,7 +79,7 @@ const colab = (id, folder = "") =>
   folder +
   pad(id) +
   ".ipynb";
-export function project(c) {
+export function projectMarkup(c) {
   const id = pad(c.id);
   const material =
     '<div class="inline downloads">' +
@@ -88,6 +89,14 @@ export function project(c) {
     "</div>";
   const tasks = c.milestones
     .map((task, n) => {
+      if (staticPage)
+        return (
+          '<p class="task"><span><b>' +
+          ["Reproduce", "Compare", "Investigate"][n] +
+          "</b>" +
+          esc(task) +
+          "</span></p>"
+        );
       const key = c.id + ":" + n;
       return (
         '<label class="task"><input type="checkbox" data-step="' +
@@ -102,27 +111,7 @@ export function project(c) {
       );
     })
     .join("");
-  const report = [
-    c.project,
-    "",
-    absolute("project/" + c.id),
-    "",
-    c.brief,
-    "",
-    "## Question and hypothesis",
-    "",
-    "## Dataset, split and environment",
-    "",
-    "## Baseline, metrics and controlled change",
-    "",
-    "## Results and error analysis",
-    "",
-    "## Limits and the next test",
-    "",
-    "## Checklist",
-    ...c.milestones.map((t) => "- [ ] " + t),
-  ].join("\n");
-  $("#main").innerHTML =
+  return (
     '<div class="frame inner project">' +
     crumb(["projects", "Projects"], [null, "Project " + id]) +
     pageHead(
@@ -187,7 +176,32 @@ export function project(c) {
           "Continue to " + chapter(c.id + 1).title,
         )
       : stepLink("guide", "Choose a semester challenge")) +
-    "</div></div>";
+    "</div></div>"
+  );
+}
+export function project(c) {
+  const id = pad(c.id);
+  $("#main").innerHTML = projectMarkup(c);
+  const report = [
+    c.project,
+    "",
+    absolute("project/" + c.id),
+    "",
+    c.brief,
+    "",
+    "## Question and hypothesis",
+    "",
+    "## Dataset, split and environment",
+    "",
+    "## Baseline, metrics and controlled change",
+    "",
+    "## Results and error analysis",
+    "",
+    "## Limits and the next test",
+    "",
+    "## Checklist",
+    ...c.milestones.map((t) => "- [ ] " + t),
+  ].join("\n");
   function sync() {
     $("#step-count").textContent = completedSteps(c) + " of 3";
     $("#step-progress").innerHTML = progress(

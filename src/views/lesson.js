@@ -280,7 +280,7 @@ export function review(params) {
   setupDrill(l, true);
   updateReviewNav(l);
 }
-function chapterNav(l) {
+export function chapterNav(l) {
   const c = chapter(l.chapter);
   return (
     '<nav id="chapter-nav" class="panel" aria-label="Chapter lessons"><div class="section-head">' +
@@ -294,6 +294,22 @@ function chapterNav(l) {
     c.lessons.map((a) => lessonLink(a, l.slug === a.slug)).join("") +
     link("lab/" + c.id, i("FlaskConical", 17) + " Open chapter lab", "more") +
     "</nav>"
+  );
+}
+export function explanation(l) {
+  return (
+    '<p class="lead">' +
+    esc(l.lead) +
+    "</p><p>" +
+    esc(l.why) +
+    '</p><div class="rule">' +
+    esc(l.rule) +
+    "</div>" +
+    '<div class="worked"><h2>' +
+    i("PenLine", 21) +
+    " Worked example</h2><p>" +
+    esc(l.worked) +
+    "</p></div>"
   );
 }
 export function lesson(l, params) {
@@ -353,18 +369,8 @@ export function lesson(l, params) {
     "</div>" +
     '<section id="read">' +
     audioPlayer(l) +
-    '<p class="lead">' +
-    esc(l.lead) +
-    "</p><p>" +
-    esc(l.why) +
-    '</p><div class="rule">' +
-    esc(l.rule) +
-    "</div>" +
-    '<div class="worked"><h2>' +
-    i("PenLine", 21) +
-    " Worked example</h2><p>" +
-    esc(l.worked) +
-    "</p></div></section>" +
+    explanation(l) +
+    "</section>" +
     editor(l) +
     '<section id="practice" class="lesson-section"><h2>' +
     i("ClipboardCheck", 23) +

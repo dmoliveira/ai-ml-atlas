@@ -14,6 +14,7 @@ import { state } from "../study.js";
 import { simulate } from "../labs/models.js";
 import {
   i,
+  staticPage,
   $,
   $$,
   esc,
@@ -67,6 +68,7 @@ export function chapterCard(c) {
   );
 }
 function yearTabs(year, extra = false) {
+  if (staticPage) return "";
   return (
     '<div class="tabs" role="group" aria-label="Study year">' +
     (extra
@@ -98,9 +100,11 @@ function yearTabs(year, extra = false) {
 }
 function preview(c, h = "h3") {
   return (
-    '<article class="lab-card tile"><div class="plot-mini"><canvas data-thumb="' +
-    c.id +
-    '" width="768" height="432" aria-hidden="true"></canvas></div><div class="tile-body">' +
+    '<article class="lab-card tile"><div class="plot-mini">' +
+    (staticPage
+      ? `<img loading="lazy" alt="" src="./video/${c.id}.webp" width="768" height="432">`
+      : `<canvas data-thumb="${c.id}" width="768" height="432" aria-hidden="true"></canvas>`) +
+    '</div><div class="tile-body">' +
     eyebrow(
       (c.lab.spatial ? "3D" : "2D") + " experiment",
       c.lab.spatial ? "Box" : "FlaskConical",
@@ -148,7 +152,7 @@ async function paintThumbs(elements) {
 }
 const heading = (title, extra) =>
   '<div class="section-head"><h2>' + title + "</h2>" + extra + "</div>";
-export function home() {
+export function homeMarkup() {
   const next = resume(),
     visited = state.recent.length > 0 || state.done.length > 0;
   const year = visited ? byKey.get(next).year : 1;
@@ -186,7 +190,7 @@ export function home() {
       link("learning", i("Bookmark", 17) + " My learning", "btn outline") +
       "</div>"
     : "";
-  $("#main").innerHTML =
+  return (
     '<div class="frame home">' +
     hero +
     returning +
@@ -199,7 +203,9 @@ export function home() {
         stepLink("curriculum", "View all") +
         "</div>",
     ) +
-    '<div class="grid four" id="chapters" aria-live="polite"></div></section>' +
+    '<div class="grid four" id="chapters" aria-live="polite">' +
+    yearCards(year) +
+    "</div></section>" +
     summary +
     '<section class="collection">' +
     heading("Inside the labs", stepLink("labs", "All 16 labs")) +
@@ -208,17 +214,23 @@ export function home() {
     "</div></section>" +
     '<section class="strip"><div><h2>Plan your studies</h2><p>Follow eight semesters, choose a starting point or bring a project to the community.</p></div>' +
     link("guide", "Open study guide " + i("ArrowRight", 18), "btn primary") +
-    "</section></div>";
+    "</section></div>"
+  );
+}
+function yearCards(year) {
+  return chapters
+    .filter((c) => c.year === year)
+    .map(chapterCard)
+    .join("");
+}
+export function home() {
+  $("#main").innerHTML = homeMarkup();
   const select = (n) => {
     $$("[data-year]").forEach((el) =>
       el.setAttribute("aria-pressed", String(+el.dataset.year === n)),
     );
-    $("#chapters").innerHTML = chapters
-      .filter((c) => c.year === n)
-      .map(chapterCard)
-      .join("");
+    $("#chapters").innerHTML = yearCards(n);
   };
-  select(year);
   $$("[data-year]").forEach(
     (el) => (el.onclick = () => select(+el.dataset.year)),
   );
@@ -254,9 +266,9 @@ function projectCard(c) {
     bookmark("project/" + c.id) +
     '</div><div class="tile-body">' +
     eyebrow("Project " + pad(c.id) + " · Year " + c.year) +
-    "<h2>" +
+    "<h3>" +
     link("project/" + c.id, esc(c.project), "stretched") +
-    "</h2><p>" +
+    "</h3><p>" +
     esc(c.brief) +
     "</p>" +
     tags(c.libraries) +
@@ -264,7 +276,7 @@ function projectCard(c) {
     "</div></article>"
   );
 }
-export function browse(type, params) {
+export function browseMarkup(type, year = 0) {
   const info = {
     curriculum: [
       "All 96 lessons",
@@ -283,16 +295,13 @@ export function browse(type, params) {
     ],
   }[type];
   const [caption, title, description] = info;
-  let year = [1, 2, 3, 4].includes(+params.get("year"))
-    ? +params.get("year")
-    : 0;
   const options =
     type === "labs"
       ? ["All dimensions", "2D", "3D"]
       : type === "projects"
         ? ["All libraries", ...new Set(chapters.flatMap((c) => c.libraries))]
         : [];
-  $("#main").innerHTML =
+  return (
     '<div class="frame browse">' +
     pageHead(
       eyebrow(caption),
@@ -300,20 +309,63 @@ export function browse(type, params) {
       description,
       link("guide", i("Compass") + " Study guide", "btn outline"),
     ) +
-    '<div class="filters">' +
-    yearTabs(year, true) +
-    (options.length
-      ? '<label class="select-control"><span class="sr">Filter by ' +
-        (type === "labs" ? "dimension" : "library") +
-        "</span>" +
-        i("ListFilter", 18) +
-        '<select id="filter-kind">' +
-        options.map((t) => "<option>" + esc(t) + "</option>").join("") +
-        "</select></label>"
-      : '<label class="filter-search">' +
-        i("Search", 18) +
-        '<input id="filter-query" type="search" aria-label="Filter curriculum" placeholder="Filter by topic or library"></label>') +
-    '</div><div id="results" aria-live="polite"></div></div>';
+    (staticPage
+      ? browseRows(type, chapters, null)
+      : '<div class="filters">' +
+        yearTabs(year, true) +
+        (options.length
+          ? '<label class="select-control"><span class="sr">Filter by ' +
+            (type === "labs" ? "dimension" : "library") +
+            "</span>" +
+            i("ListFilter", 18) +
+            '<select id="filter-kind">' +
+            options.map((t) => "<option>" + esc(t) + "</option>").join("") +
+            "</select></label>"
+          : '<label class="filter-search">' +
+            i("Search", 18) +
+            '<input id="filter-query" type="search" aria-label="Filter curriculum" placeholder="Filter by topic or library"></label>') +
+        '</div><div id="results" aria-live="polite"></div>') +
+    "</div>"
+  );
+}
+function browseRows(type, rows, matched) {
+  return years
+    .map((name, j) => {
+      const units = rows.filter((c) => c.year === j + 1);
+      if (!units.length) return "";
+      const cards = units.map((c) => {
+        if (type === "labs") return preview(c);
+        if (type === "projects") return projectCard(c);
+        const found = matched
+          ? c.lessons.filter((l) =>
+              matched.some((m) => m.key === "lesson/" + l.slug),
+            )
+          : null;
+        return contents(c, found?.length ? found : null);
+      });
+      return (
+        '<section><div class="year-title"><h2>Year ' +
+        (j + 1) +
+        " · " +
+        name +
+        "</h2><span>Semesters " +
+        (j * 2 + 1) +
+        "–" +
+        (j * 2 + 2) +
+        '</span></div><div class="grid ' +
+        (type === "curriculum" ? "two" : "four") +
+        '">' +
+        cards.join("") +
+        "</div></section>"
+      );
+    })
+    .join("");
+}
+export function browse(type, params) {
+  let year = [1, 2, 3, 4].includes(+params.get("year"))
+    ? +params.get("year")
+    : 0;
+  $("#main").innerHTML = browseMarkup(type, year);
   const refresh = () => {
     const query = $("#filter-query")?.value.trim();
     const matched = query ? findItems(query) : null;
@@ -329,37 +381,7 @@ export function browse(type, params) {
     $$("[data-year]").forEach((el) =>
       el.setAttribute("aria-pressed", String(+el.dataset.year === year)),
     );
-    const html = years
-      .map((name, j) => {
-        const units = rows.filter((c) => c.year === j + 1);
-        if (!units.length) return "";
-        const cards = units.map((c) => {
-          if (type === "labs") return preview(c);
-          if (type === "projects") return projectCard(c);
-          const found = matched
-            ? c.lessons.filter((l) =>
-                matched.some((m) => m.key === "lesson/" + l.slug),
-              )
-            : null;
-          return contents(c, found?.length ? found : null);
-        });
-        return (
-          '<section><div class="year-title"><h2>Year ' +
-          (j + 1) +
-          " · " +
-          name +
-          "</h2><span>Semesters " +
-          (j * 2 + 1) +
-          "–" +
-          (j * 2 + 2) +
-          '</span></div><div class="grid ' +
-          (type === "curriculum" ? "two" : "four") +
-          '">' +
-          cards.join("") +
-          "</div></section>"
-        );
-      })
-      .join("");
+    const html = browseRows(type, rows, matched);
     $("#results").innerHTML =
       html ||
       '<div class="panel empty">No matches. Try a different year or filter.</div>';
@@ -378,6 +400,9 @@ export function browse(type, params) {
   return () => thumbnails?.disconnect();
 }
 export function showChapter(c) {
+  $("#main").innerHTML = chapterMarkup(c);
+}
+export function chapterMarkup(c) {
   const completed = count(c),
     next = c.lessons.find((l) => !state.done.includes(l.slug)) || c.lessons[0];
   const meta = eyebrow(
@@ -388,7 +413,7 @@ export function showChapter(c) {
         .map((id) => link("chapter/" + id, esc(chapter(id).title)))
         .join(" · ")
     : "No prerequisites. You can run Python here in the browser.";
-  $("#main").innerHTML =
+  return (
     '<div class="frame inner">' +
     crumb(["curriculum", "Curriculum"], [null, c.title]) +
     '<section class="chapter-hero panel"><div>' +
@@ -444,10 +469,15 @@ export function showChapter(c) {
         ) +
         "</div>"
       : "") +
-    "</div>";
+    "</div>"
+  );
 }
 export function guide(params) {
-  $("#main").innerHTML =
+  $("#main").innerHTML = guideMarkup();
+  setupSemesters(params);
+}
+export function guideMarkup() {
+  return (
     '<div class="frame guide">' +
     pageHead(
       eyebrow("Eight semesters", "Compass"),
@@ -499,12 +529,15 @@ export function guide(params) {
     semesters.map(semesterCard).join("") +
     '<div class="next-row">' +
     stepLink("community", "Find a study partner") +
-    "</div></div>";
-  setupSemesters(params);
+    "</div></div>"
+  );
 }
 export function community() {
+  $("#main").innerHTML = communityMarkup();
+}
+export function communityMarkup() {
   const discussions = repo + "/discussions";
-  $("#main").innerHTML =
+  return (
     '<div class="frame guide">' +
     pageHead(
       eyebrow("GitHub Discussions", "MessagesSquare"),
@@ -570,5 +603,6 @@ export function community() {
     "</div></section>" +
     '<section class="strip"><div><h2>Keep the course free</h2><p>Optional contributions help fund new lessons, accessible media and maintenance.</p></div>' +
     ext(donate, i("Heart", 18) + " Donate via Stripe", "btn primary") +
-    "</section></div>";
+    "</section></div>"
+  );
 }

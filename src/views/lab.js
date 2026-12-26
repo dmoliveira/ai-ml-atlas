@@ -8,6 +8,7 @@ import { readings, dataCSV } from "../labs/tables.js";
 import { simulate, fmt } from "../labs/models.js";
 import {
   $,
+  staticPage,
   $$,
   i,
   esc,
@@ -54,7 +55,7 @@ function controls(lab) {
     )
     .join("");
 }
-function walkthrough(c) {
+export function walkthrough(c) {
   return (
     '<section class="panel watch"><h2>' +
     i("Video", 22) +
@@ -68,17 +69,22 @@ function walkthrough(c) {
     '.mp4">' +
     '<track default kind="captions" srclang="en" label="English" src="./video/' +
     c.id +
-    '.vtt"></video><details><summary>Transcript and presets</summary><p>Choose a step to load its settings in the lab.</p>' +
+    '.vtt"></video><details><summary>Transcript and presets</summary>' +
+    (staticPage
+      ? ""
+      : "<p>Choose a step to load its settings in the lab.</p>") +
     c.lab.shots
       .map(
         ([, text], j) =>
           '<div class="cue">' +
-          button(
-            "preset",
-            "Step " + (j + 1),
-            "btn soft small",
-            'data-shot="' + j + '"',
-          ) +
+          (staticPage
+            ? "<b>Step " + (j + 1) + "</b>"
+            : button(
+                "preset",
+                "Step " + (j + 1),
+                "btn soft small",
+                'data-shot="' + j + '"',
+              )) +
           "<p>" +
           esc(text) +
           "</p></div>",
@@ -102,7 +108,10 @@ function calculationView() {
   );
 }
 function fillCalculation(id, model, values) {
-  $(".calculation-steps").innerHTML = calculate(id, model, values)
+  $(".calculation-steps").innerHTML = calculationSteps(id, model, values);
+}
+export function calculationSteps(id, model, values) {
+  return calculate(id, model, values)
     .map(
       ([label, expression, why]) =>
         "<li><b>" +
