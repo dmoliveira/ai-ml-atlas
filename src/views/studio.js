@@ -166,6 +166,7 @@ export function projectMarkup(c) {
     ) +
     learningCard(byKey.get("chapter/" + c.id), i("ChevronRight", 17)) +
     learningCard(byKey.get("lab/" + c.id), i("ChevronRight", 17)) +
+    learningCard(byKey.get("case/" + c.id), i("ChevronRight", 17)) +
     "</section>" +
     reading(c) +
     "</aside></div>" +
@@ -402,6 +403,16 @@ function summaryList() {
   return (
     panels +
     codeSummary() +
+    '<section class="panel coding-overview case-overview"><div><h2>' +
+    i("ChartSpline", 21) +
+    state.cases.length +
+    " of " +
+    chapters.length +
+    " case studies complete</h2>" +
+    progress(state.cases.length, chapters.length, "Case studies complete") +
+    "</div>" +
+    link("case-studies", "Case studies " + i("ArrowRight", 17), "btn outline") +
+    "</section>" +
     '<section class="panel coding-overview semester-overview">' +
     semesterProgress() +
     link("guide", "Study guide " + i("ArrowRight", 17), "btn outline") +
@@ -520,6 +531,8 @@ async function importData(file, redraw) {
         " passed coding exercises, " +
         data.diagnosed.length +
         " diagnoses, " +
+        data.cases.length +
+        " completed case studies, " +
         data.capstones.length +
         " semester challenges and " +
         Object.keys(data.notes).length +

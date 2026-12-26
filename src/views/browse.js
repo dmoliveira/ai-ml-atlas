@@ -1,3 +1,4 @@
+import { caseCard } from "./cases.js";
 import {
   chapters,
   semesters,
@@ -23,6 +24,7 @@ import {
   file,
   button,
   stepLink,
+  yearTabs,
   crumb,
   progress,
   eyebrow,
@@ -65,37 +67,6 @@ export function chapterCard(c) {
         i("FolderCode", 16) +
         " Project</span>") +
     "</div></div></article>"
-  );
-}
-function yearTabs(year, extra = false) {
-  if (staticPage) return "";
-  return (
-    '<div class="tabs" role="group" aria-label="Study year">' +
-    (extra
-      ? button(
-          "year",
-          "All years",
-          "",
-          "data-year=0 aria-pressed=" + (year === 0),
-        )
-      : "") +
-    years
-      .map((n, j) =>
-        button(
-          "year",
-          "Year " + (j + 1),
-          "",
-          'data-year="' +
-            (j + 1) +
-            '" aria-pressed="' +
-            (year === j + 1) +
-            '" title="' +
-            n +
-            '"',
-        ),
-      )
-      .join("") +
-    "</div>"
   );
 }
 function preview(c, h = "h3") {
@@ -212,6 +183,11 @@ export function homeMarkup() {
     '<div class="grid three">' +
     [2, 6, 12].map((id) => preview(chapter(id))).join("") +
     "</div></section>" +
+    '<section class="collection home-cases">' +
+    heading("Python case studies", stepLink("case-studies", "All 16 cases")) +
+    '<div class="grid three">' +
+    [1, 6, 12].map((id) => caseCard(chapter(id), true)).join("") +
+    "</div></section>" +
     '<section class="strip"><div><h2>Plan your studies</h2><p>Follow eight semesters, choose a starting point or bring a project to the community.</p></div>' +
     link("guide", "Open study guide " + i("ArrowRight", 18), "btn primary") +
     "</section></div>"
@@ -255,6 +231,7 @@ function contents(c, found) {
     '</div><div class="unit-tail">' +
     link("lab/" + c.id, i("FlaskConical", 16) + esc(c.lab.name)) +
     link("project/" + c.id, i("FolderCode", 16) + esc(c.project)) +
+    link("case/" + c.id, i("ChartSpline", 16) + esc(c.caseStudy.topic)) +
     "</div></article>"
   );
 }
@@ -310,7 +287,13 @@ export function browseMarkup(type, year = 0) {
       '<div class="inline catalog-actions">' +
         (type === "curriculum"
           ? link("glossary", i("BookText") + " Glossary", "btn outline")
-          : "") +
+          : type === "projects"
+            ? link(
+                "case-studies",
+                i("ChartSpline") + " Case studies",
+                "btn outline",
+              )
+            : "") +
         link("guide", i("Compass") + " Study guide", "btn outline") +
         "</div>",
     ) +
@@ -448,7 +431,7 @@ export function chapterMarkup(c) {
     progress(completed, 6) +
     c.lessons.map((l) => lessonLink(l)).join("") +
     '</section><section class="panel"><h2>Apply what you learned</h2>' +
-    ["lab", "project"]
+    ["lab", "project", "case"]
       .map((k) => learningCard(byKey.get(k + "/" + c.id), i("ChevronRight")))
       .join("") +
     "</section></div>" +
@@ -523,7 +506,7 @@ export function guideMarkup() {
       .join("") +
     "</div>" +
     '<section class="panel offline-kit"><h2>Take the course offline</h2><p>Unzip the folder and open index.html. Read or print every chapter, play the recordings and check your answers. The practice notebooks need a Python 3 kernel. Install project libraries before disconnecting. Offline reading does not update your progress.</p><div class="inline">' +
-    file("./ai-ml-atlas-offline.zip", "Offline ZIP · 37 MB") +
+    file("./ai-ml-atlas-offline.zip", "Offline ZIP · 37.5 MB") +
     '<a class="more" href="./reader/">Read and print ' +
     i("ArrowRight", 16) +
     "</a></div></section>" +

@@ -1,3 +1,4 @@
+import { casesMarkup, caseMarkup } from "../src/views/cases.js";
 // Unenhanced versions of the interactive workspaces. Build from the same models,
 // worked steps, exercises and transcripts as the live views. No browser at build time.
 import { byKey, chapter, lessonById, lessons, pad } from "../src/data.js";
@@ -61,7 +62,7 @@ function lessonText(l) {
     </section>
     <section class="related panel"><h2>Keep exploring</h2>
       ${l.no !== 6 ? related("lesson/" + next.slug) : ""}
-      ${related("lab/" + c.id)}${related("project/" + c.id)}
+      ${related("lab/" + c.id)}${related("project/" + c.id)}${related("case/" + c.id)}
       <a class="more" href="./reader/${pad(c.id)}.html#${l.slug}">Print chapter and check all answers</a>
     </section>
     </article></div></div>`;
@@ -104,6 +105,10 @@ export function content(key) {
       return browseMarkup(kind);
     case "guide":
       return guideMarkup();
+    case "case-studies":
+      return casesMarkup();
+    case "case":
+      return caseMarkup(chapter(id));
     case "glossary":
       return glossaryMarkup();
     case "community":

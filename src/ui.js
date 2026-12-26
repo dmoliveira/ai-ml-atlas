@@ -83,7 +83,7 @@ import {
   Target,
   Trophy,
 } from "lucide";
-import { chapter, byKey, pad, repo, donate } from "./data.js";
+import { chapter, byKey, pad, repo, donate, years } from "./data.js";
 import { state, due, save, isTemporary, nextLesson } from "./study.js";
 const icons = {
   ArrowRight,
@@ -284,11 +284,42 @@ export const date = (ts) =>
     day: "numeric",
     year: "numeric",
   });
-export const file = (url, label) =>
+export function yearTabs(year, extra = false) {
+  if (staticPage) return "";
+  return (
+    '<div class="tabs" role="group" aria-label="Study year">' +
+    (extra
+      ? button(
+          "year",
+          "All years",
+          "",
+          "data-year=0 aria-pressed=" + (year === 0),
+        )
+      : "") +
+    years
+      .map((n, j) =>
+        button(
+          "year",
+          "Year " + (j + 1),
+          "",
+          'data-year="' +
+            (j + 1) +
+            '" aria-pressed="' +
+            (year === j + 1) +
+            '" title="' +
+            n +
+            '"',
+        ),
+      )
+      .join("") +
+    "</div>"
+  );
+}
+export const file = (url, label, name = url.split("/").at(-1)) =>
   '<a class="btn outline" href="' +
   esc(url) +
   '" download="' +
-  esc(url.split("/").at(-1)) +
+  esc(name) +
   '">' +
   i("Download", 17) +
   label +
@@ -343,6 +374,7 @@ export const itemIcon = {
   Lesson: "BookOpen",
   Lab: "FlaskConical",
   Project: "FolderCode",
+  "Case study": "ChartSpline",
 };
 export function reading(c) {
   return (
@@ -384,6 +416,8 @@ export function headerMarkup(route) {
         lesson: "curriculum",
         lab: "labs",
         project: "projects",
+        case: "projects",
+        "case-studies": "projects",
         review: "learning",
         guide: "curriculum",
         glossary: "curriculum",
@@ -451,6 +485,7 @@ export function headerMarkup(route) {
     link("learning", "My learning") +
     link("guide", "Study guide") +
     link("glossary", "Glossary") +
+    link("case-studies", "Case studies") +
     "</nav>" +
     '<div id="storage-warning" role="status" ' +
     (isTemporary() ? "" : "hidden") +
@@ -468,6 +503,7 @@ export function footerMarkup() {
     '.</p></div><nav aria-label="Footer">' +
     link("guide", "Study guide") +
     link("glossary", "Glossary") +
+    link("case-studies", "Case studies") +
     '<a href="./reader/">Read &amp; print</a>' +
     link("community", "Community") +
     '<a href="./sitemap.xml">Sitemap</a>' +

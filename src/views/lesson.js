@@ -399,6 +399,7 @@ export function lesson(l, params) {
     '<div class="related panel"><h2>Keep exploring</h2>' +
     learningCard(byKey.get("lab/" + c.id), i("ChevronRight", 18)) +
     learningCard(byKey.get("project/" + c.id), i("ChevronRight", 18)) +
+    learningCard(byKey.get("case/" + c.id), i("ChevronRight", 18)) +
     '<div class="inline">' +
     ext(discussion, i("MessagesSquare", 18) + " Ask the community", "more") +
     link("chapter/" + c.id, i("Library", 18) + " Chapter resources", "more") +

@@ -1,8 +1,10 @@
+import { cases, showCase } from "./views/cases.js";
 import { glossary } from "./views/concepts.js";
 import { setHead } from "./metadata.js";
 import { readRoute, routeOf } from "./urls.js";
 import "./styles.css";
 import "./reading.css";
+import "./cases.css";
 import {
   items,
   semesters,
@@ -37,6 +39,12 @@ let cleanup,
   route,
   serial = 0;
 const searchPages = [
+  {
+    type: "Page",
+    title: "Python case studies",
+    description: "16 decisions to investigate with paired experiments",
+    key: "case-studies",
+  },
   {
     type: "Page",
     title: "AI and machine learning glossary",
@@ -181,6 +189,8 @@ export async function render(keepPosition = false) {
   else if (["curriculum", "labs", "projects"].includes(path))
     cleanup = browse(kind, params);
   else if (path === "glossary") glossary(params);
+  else if (path === "case-studies") cases(params);
+  else if (byKey.has(path) && kind === "case") cleanup = showCase(chapter(id));
   else if (path === "community") community();
   else if (path === "guide") guide(params);
   else if (path === "learning") learning(params, () => render(true));
