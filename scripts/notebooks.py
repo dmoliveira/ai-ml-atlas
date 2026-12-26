@@ -55,8 +55,9 @@ def notebook(c, practice=False, case=False):
         "Predict each result before running it. "
         "Use the cells in order for the project. Save a copy for your work.")
     for j, lesson in enumerate(c["lessons"], 1):
-        add(f"## {j}. {lesson['title']}\n\n{lesson['lead']}\n\n{lesson['why']}\n\n"
-            f"**Rule**\n\n{lesson['rule']}\n\n**Worked example**\n\n{lesson['worked']}")
+        add(f"## {j}. {lesson['title']}\n\n**{lesson['session']['goal']}**\n\n"
+            f"{lesson['lead']}\n\n{lesson['why']}\n\n"
+            f"**Rule**\n\n{lesson['rule']}\n\n**First example**\n\n{lesson['worked']}")
         add(lesson["code"], True)
         concept = lesson["concept"]
         choices = concept["repairs"][::-1] if concept["reverse"] else concept["repairs"]

@@ -45,11 +45,23 @@ try {
       () => document.querySelector("video").textTracks[0]?.cues?.length > 0,
     );
   }
-  await page.locator('#first-model [href="#answer-first-model"]').click();
+  await page
+    .locator('#first-model [href="#answer-first-model"]')
+    .last()
+    .click();
   assert.equal(
     await page.locator("#key-first-model .experiment-data tbody tr").count(),
     3,
   );
+  await page
+    .locator('#answer-first-model ~ p a[href="#experiment-first-model"]')
+    .click();
+  assert.ok(page.url().endsWith("#experiment-first-model"));
+  await page
+    .locator('#first-model [href="#answer-first-model"]')
+    .first()
+    .click();
+  assert.ok(page.url().endsWith("#answer-first-model"));
   await page.locator('#key-first-model [href="#problem-first-model"]').click();
   assert.ok(page.url().endsWith("#problem-first-model"));
   await page.locator('[href="#key-first-model"]').click();
@@ -81,6 +93,7 @@ try {
     assert.equal(await page.locator(".solutions article").count(), 6);
     assert.equal(await page.locator(".experiment-data").count(), 6);
     assert.equal(await page.locator('h3[id^="problem-"]').count(), 6);
+    assert.equal(await page.locator('a[href$="?experiment=1"]').count(), 6);
     assert.equal(await page.locator(".cases").count(), 6);
     assert.equal(await page.locator(".check").count(), 6);
     assert.ok((await page.locator("#case-study tr").count()) >= 2);

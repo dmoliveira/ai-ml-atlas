@@ -94,15 +94,15 @@ def index(units, root=False):
     return wrap("Course library", f"""
 <img class="banner" src="{media}art/atlas.webp" alt="A small field robot reads above an alpine lake">
 <p class="tag">Reading and print edition</p><h1>AI &amp; Machine Learning</h1>
-<p class="intro">Six lessons per chapter, from your first Python prediction to a release decision.
-Try the problems on paper, then check the answer key at the end of each chapter.</p>
+<p class="intro">Each lesson takes you from a worked calculation to a Python experiment and a new problem.
+Predict the results, try the problem on paper and compare your reasoning with the answer key at the end of the chapter.</p>
 <aside><strong>Studying offline</strong>
-<p>Read, print and play the local recordings in a browser. Open the case study and practice notebooks in Jupyter with a Python 3 kernel.
+<p>Read, print and play the local recordings in a browser. Run the examples, experiments and coding exercises in Jupyter with a Python 3 kernel.
 The larger experiments need their {a(media+'python/requirements-all.txt','Python packages')} installed in advance.
 The online course adds live controls, a Python editor, bookmarks and progress tracking.
 The reader does not change your online record.</p></aside>
 <nav aria-label="Guide"><a href="#chapters">16 chapters</a><a href="#tutorials">Python tutorials</a><a href="#semesters">8 semester challenges</a><a href="#glossary">Glossary</a>
-<a href="{URL}{PACK}">Download offline ZIP · 38.1 MB ↗</a>
+<a href="{URL}{PACK}">Download offline ZIP · 39.2 MB ↗</a>
 <a href="{URL}guide/">Interactive study guide ↗</a></nav>
 <div id="chapters" class="chapters">{''.join(cards)}</div>
 <section id="tutorials" class="unit"><h2>Python library tutorials</h2>
@@ -130,12 +130,13 @@ def study_session(item):
         + "".join(f"<td>{esc(cell)}</td>" for cell in row[1:]) + "</tr>"
         for row in activity["rows"]
     )
-    study = f"""<p><b>{esc(session['goal'])}</b></p>
-<h3>{esc(theory['title'])}</h3>{paragraphs}
+    study = f"""<h3>{esc(theory['title'])}</h3>{paragraphs}
 <h3>{esc(example['title'])}</h3><p>{esc(example['setup'])}</p>
 {ordered(map(esc, example["steps"]))}<p>{esc(example['insight'])}</p>"""
-    prompts = f"""<h3>{esc(activity['title'])}</h3><p>{esc(activity['predict'])}</p>
+    prompts = f"""<h3 id="experiment-{slug}">{esc(activity['title'])}</h3><p>{esc(activity['predict'])}</p>
 {pre(activity['code'])}<p>{esc(activity['change'])}</p>
+<p class="online">{a(URL+'lessons/'+slug+'/?experiment=1','Run this experiment online ↗')}
+· {a('#answer-'+slug,'Check the results')}</p>
 <h3 id="problem-{slug}">{esc(task['title'])}</h3><p>{esc(task['prompt'])}</p>
 <p><b>Hint</b> {esc(task['hint'])}</p>
 <p class="online">{a('#answer-'+slug, 'Compare your results and check the solution')}</p>"""
@@ -143,6 +144,7 @@ def study_session(item):
 <table class="experiment-data"><caption>Reference run</caption>
 <thead><tr>{headings}</tr></thead><tbody>{rows}</tbody></table>
 <p>{esc(activity['interpretation'])}</p>
+<p class="online">{a('#experiment-'+slug,'Back to this experiment')}</p>
 <h4>{esc(task['title'])}</h4>{solutions}
 <p class="online">{a('#problem-'+slug, 'Back to this problem')}</p>"""
     return study, prompts, answers
@@ -162,10 +164,11 @@ def lesson(item, number, idx, references):
     content = f"""
 <article class="unit" id="{slug}">
 <p class="tag">Lesson {number} of 6</p><h2>{esc(item['title'])}</h2>
+<p><b>{esc(item['session']['goal'])}</b></p>
 <audio controls preload="none" aria-label="Listen to the introduction to {esc(item['title'])}" src="../audio/{slug}.mp3"></audio>
 <p class="intro">{esc(item['lead'])}</p><p>{esc(item['why'])}</p>
 {pre(item["rule"],"math")}
-<h3>Worked example</h3><p>{esc(item['worked'])}</p>
+<h3>First example</h3><p>{esc(item['worked'])}</p>
 <aside><strong>{esc(concept['term'])}</strong><p>{esc(concept['definition'])}</p>
 {a('index.html#glossary','Full glossary')}</aside>
 {study}
@@ -361,7 +364,7 @@ Extract the entire archive and open index.html in a browser. No server is requir
 Keep the directories together. Print a chapter to get the exercises and its answer key.
 The interactive editor, tracking and live labs are online at {URL}
 
-The case study and practice notebooks use the Python standard library in a Jupyter kernel.
+The chapter examples, lesson experiments, case studies and practice notebooks run with the Python standard library in a Jupyter kernel.
 For library tutorials and larger projects install the dependencies before going offline. Read Python code
 before running it. Scripts write their figures into runs/ in the working directory.
 

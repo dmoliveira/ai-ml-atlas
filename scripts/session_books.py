@@ -17,7 +17,7 @@ def study_session(lesson, add):
     paragraphs = "\n\n".join(theory["paragraphs"])
     steps = "\n".join(f"{i}. {text}" for i, text in enumerate(example["steps"], 1))
     add(
-        f"**{session['goal']}**\n\n### {theory['title']}\n\n{paragraphs}\n\n"
+        f"### {theory['title']}\n\n{paragraphs}\n\n"
         f"### {example['title']}\n\n{example['setup']}\n\n{steps}\n\n{example['insight']}\n\n"
         f"### {activity['title']}\n\n{activity['predict']}"
     )

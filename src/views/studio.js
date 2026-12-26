@@ -64,8 +64,8 @@ function setup(c) {
   return (
     '<section class="panel setup"><h2>' +
     i("SquareTerminal", 22) +
-    " Run the experiment</h2><ol><li>Open the notebook in Colab or download the script. The six warm-up examples need only standard Python.</li>" +
-    "<li>For the project, use Python 3.12 in a new virtual environment. Run these commands from the script’s folder.</li></ol>" +
+    " Run the experiment</h2><ol><li>Open the chapter notebook in Colab or download it. Its six examples and six experiments run with standard Python.</li>" +
+    "<li>For the project, continue in the notebook or download the script. To run the script locally, use Python 3.12 in a new virtual environment and run these commands from its folder.</li></ol>" +
     '<div class="snippet"><pre id="command" tabindex="0">' +
     esc(command) +
     "</pre>" +
