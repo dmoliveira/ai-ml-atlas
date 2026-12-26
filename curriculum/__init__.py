@@ -8,6 +8,7 @@ from .coding import exercises
 from .concepts.bank import lookup
 from .concepts.titles import PROJECTS
 from .capstones import CAPSTONES
+from .cases.bank import study
 
 
 def L(slug, title, lead, why, rule, worked, code, try_it, check, drills):
@@ -27,7 +28,11 @@ def chapters():
         for lesson in fields["lessons"]:
             lesson["exercise"] = coding[lesson["slug"]]
             lesson["concept"] = lookup(number, lesson["slug"])
-        yield dict(id=number, paths=paths(number), projectDescription=PROJECTS[number-1],
+        case = study(number)
+        addresses = paths(number)
+        addresses["case"] = f"case-studies/{case['slug']}/"
+        yield dict(id=number, paths=addresses, projectDescription=PROJECTS[number-1],
+                   caseStudy=case,
                    observed=observed, extension=extension, year=(number - 1) // 4 + 1,
                    semester=(number - 1) // 2 + 1,
                    capstone=CAPSTONES[number // 2 - 1] if number % 2 == 0 else None,

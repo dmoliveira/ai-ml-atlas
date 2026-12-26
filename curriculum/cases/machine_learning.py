@@ -35,7 +35,7 @@ rows = [("Target", 100 * coverage), ("Ordinary", covered(ordinary)),
     case(
         "roc-auc-at-a-fixed-budget", "The better ROC AUC misses the first alarm", "ROC AUC and operating points",
         "Compute ROC AUC from positive-negative pairs. Compare two rankings when an operator can tolerate no false alarms, then change the budget.",
-        ["thresholds", "confusion"],
+        ["macro-micro", "thresholds"],
         "Which detector should run when operators reject any threshold that produced a false alarm on validation?",
         "Two detectors score the same ten validation events. The rankings below run from highest to lowest score. P denotes a real fault and N a non-fault. There are no ties. Detector A puts a single negative first, then all four positives. Detector B puts two positives first but ranks the other two last. Predict which one wins on area under the ROC curve before counting pairs.",
         "With distinct scores, ROC AUC is the fraction of positive-negative pairs in which the positive ranks higher. There are 4 × 6 = 24 pairs. A different quantity answers the operator’s question. Sweep a threshold down the list, accepting a prefix, and keep the largest recall before crossing the false-positive budget. The empty prefix is allowed.",
@@ -71,7 +71,7 @@ rows = [("A AUC", auc(a)), ("B AUC", auc(b)),
     case(
         "target-encoding-leakage", "When a category reveals its own answer", "Cross-fitted target encoding",
         "Encode categories using label averages and expose a subtle training leak. Compare in-sample, cross-fitted and smoothed estimates in pure Python.",
-        ["pipeline", "tree-depth"],
+        ["tree-depth", "pipeline"],
         "A rare category predicts the label almost perfectly on training data. Is it useful information or a shortcut through the target column?",
         "Eight historical repairs belong to four equipment families. A binary label records whether each repair took more than an hour. A target encoder replaces each family ID with its observed proportion of long repairs. To isolate the encoding effect, use that proportion itself as a probability forecast. We will measure mean squared probability error, also called the binary Brier score.",
         "First compute each mean with the current label included. Then split the first observation from each family into one fold and the second into another. Encode each row using the opposite fold only. This is cross-fitting. In a third run add one prior observation with a fixed long-repair probability of 0.5. The prior is specified before examining the eight labels.",
@@ -122,10 +122,11 @@ def retain(scale):
     return overall, (100 if vt > vx else 0)
 
 m, tm = retain(1)
-cm, tc = retain(100)
+unit_scale = 100
+scaled, ts = retain(unit_scale)
 rows = [("Overall, meters", m), ("Temperature, m", tm),
-        ("Overall, cm", cm), ("Temperature, cm", tc)]""",
-        "Variance retained (%)", [("Overall, meters", 90), ("Temperature, m", 100), ("Overall, cm", 1000000/10009), ("Temperature, cm", 0)],
+        ("Overall, rescaled", scaled), ("Temp., rescaled", ts)]""",
+        "Variance retained (%)", [("Overall, meters", 90), ("Temperature, m", 100), ("Overall, rescaled", 1000000/10009), ("Temp., rescaled", 0)],
         "In meters the variances are 1 and 9. The first component preserves temperature exactly and explains 90% of the total. In centimeters the position variance is 10,000. The leading component now explains about 99.91% overall, yet reconstruction replaces all temperatures with zero. Their root mean squared error is 3 degrees.",
         "Specify a tolerated error in physical units for each signal before choosing a compression metric. Standardization can prevent a unit change from silently setting the priorities. It cannot decide which sensor matters more to the downstream task.",
         "The shortcut of comparing two variances works here because covariance is exactly zero. For correlated measurements a principal component can mix both coordinates. Explained percentages use different denominators after rescaling, so a larger number is not evidence of better physical reconstruction.",
