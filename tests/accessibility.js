@@ -18,6 +18,8 @@ try {
     "curriculum",
     "chapter/11",
     "lesson/attention",
+    "lesson/bellman?exercise=1",
+    "learning?tab=code",
     "lab/2",
     "projects",
     "project/12",
@@ -32,6 +34,10 @@ try {
     for (const path of paths) {
       await page.goto(server.resolvedUrls.local[0] + "#/" + path);
       await page.locator("#main h1").waitFor();
+      if (path.includes("?exercise")) {
+        await page.locator("#exercise-intro").waitFor();
+        await page.locator(".solution-tip summary").click();
+      }
       if (path === "lab/2") {
         await page.click("#live-data summary");
         await page.locator(".data-grid table").waitFor();
@@ -84,7 +90,7 @@ try {
       issues.push(...result.violations.map((v) => [platform, width, v.id]));
     }
     await context.close();
-    console.log(platform, 'search names and header checks passed');
+    console.log(platform, "search names and header checks passed");
   }
   assert.deepEqual(issues, []);
 } finally {

@@ -24,7 +24,7 @@ try {
   });
   const page = await context.newPage();
   console.log("Testing", base, "in", engine, browser.version());
-  page.setDefaultTimeout(25000);
+  page.setDefaultTimeout(45000);
   page.on("pageerror", (err) => errors.push(page.url() + " " + err.stack));
   page.on("response", (res) => {
     if (res.status() >= 400) errors.push(res.status() + " " + res.url());
@@ -151,6 +151,64 @@ try {
   assert.equal(source.toString(), lessons[0].code);
   console.log(
     "Narration, editable Python, cancellation, errors and all 96 examples passed",
+  );
+
+  const grade = await readFile("public/python/grader.py", "utf8");
+  const tasks = lessons.map(({ exercise: t }) => [
+    t.solution,
+    t.entry,
+    t.cases,
+  ]);
+  const suite =
+    grade +
+    "\ntasks = json.loads(" +
+    JSON.stringify(JSON.stringify(tasks)) +
+    ")\n" +
+    'for source, entry, cases in tasks:\n    assert all(r["passed"] for r in evaluate(source, entry, cases)), entry\nprint("ALL SOLUTIONS OK")';
+  const feedback = await run(suite);
+  assert.equal(feedback, "ALL SOLUTIONS OK");
+  page.once("dialog", (dlg) => dlg.accept());
+  await act("reset-code");
+  await act("exercise");
+  await entered("#exercise-intro");
+  assert.equal(await $("#python").inputValue(), lessons[0].exercise.starter);
+  await run("def forecast(history):\n    return 8\n");
+  assert.equal(await $(".case-list .failed").count(), 2);
+  assert.deepEqual((await record()).coding, []);
+  await page.reload();
+  await entered("#exercise-intro");
+  assert.match(await $("#python").inputValue(), /return 8/);
+  assert.match(await run(lessons[0].exercise.solution), /All 3 cases passed/);
+  assert.equal(await $(".case-list .passed").count(), 3);
+  await act("example");
+  assert.equal(await $("#python").inputValue(), lessons[0].code);
+  await act("exercise");
+  assert.equal(await $("#python").inputValue(), lessons[0].exercise.solution);
+  assert.deepEqual((await record()).coding, ["first-model"]);
+  await click('#exercise-checks [href="#/learning?tab=code"]');
+  await entered(".coding-overview");
+  assert.equal(await $(".coding-link").count(), 96);
+  const practice = await getFile(
+    () => click(".coding-chapter[open] a[download]"),
+    /^01\.ipynb$/,
+  );
+  const practiceBook = JSON.parse(practice);
+  assert.equal(practiceBook.nbformat, 4);
+  assert.equal(
+    practiceBook.cells.filter((c) => c.cell_type === "code").length,
+    7,
+  );
+  assert.match(practice.toString(), /def forecast/);
+  assert.match(
+    await $(".coding-chapter[open] .practice-links .more").getAttribute("href"),
+    /notebooks\/practice\/01\.ipynb$/,
+  );
+  await click('.coding-link[href="#/lesson/first-model?exercise=1"]');
+  await entered("#exercise-intro");
+  assert.match(await $("#code-credit").textContent(), /passed/);
+  await act("example");
+  console.log(
+    "All 96 reference solutions in WebAssembly, partial feedback, separate drafts and coding progress passed",
   );
 
   await click('[data-choice="1"]');
