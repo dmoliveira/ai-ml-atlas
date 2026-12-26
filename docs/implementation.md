@@ -30,4 +30,12 @@ Start with the [discovery audit](search-review.md). These ranges separate URL an
 | [Ten illustrated library tutorials](https://github.com/dmoliveira/ai-ml-atlas/compare/b9724eb509d9b42eda7293896a48f3f259a24b3e...e95026a726bde17d999cd00ccee8975b30497323) | Pick a [library](../curriculum/tutorials), trace its [program](../public/python/tutorials) and check the [figure](../scripts/tutorial_figures.py). [Notebook tests](../tests/tutorials.py) compare outputs with each published step. |
 | [Chapter discussions and lighter mobile pages](https://github.com/dmoliveira/ai-ml-atlas/compare/e95026a726bde17d999cd00ccee8975b30497323...4c1fc1fda7587d1cde18fbce91cfc349a9f99264) | Check [paired problems](../curriculum/discussion) and [answers](../tests/discussion.py). Inspect the [mobile layout checks](../tests/entry.js), [small image generator](../scripts/responsive-art.sh) and [diagram renderer](../src/labs/draw.js). |
 
+## Longer lessons and experiments
+
+| Review scope | Where to start |
+| --- | --- |
+| [Lesson format, editor and reading editions](https://github.com/dmoliveira/ai-ml-atlas/compare/bc2a771...7e55d8e) | Follow the first prediction from [the source](../curriculum/sessions/01_python.py) through [the lesson view](../src/views/session.js), [the notebook cells](../scripts/session_books.py) and [the answer key](../scripts/reader.py). |
+| [Chapters 2–16](https://github.com/dmoliveira/ai-ml-atlas/compare/7e55d8e...c746037) | Review one chapter per commit. Each adds six walkthroughs, experiments and problems with the corresponding notebook changes. |
+| [Navigation, checks and refinements](https://github.com/dmoliveira/ai-ml-atlas/compare/c746037...b9f4786) | Open [the attention experiment](https://dmoliveira.github.io/ai-ml-atlas/lessons/attention/?experiment=1). Change the temperature, open the problem and return to the editor. [The browser checks](../tests/browser.js) verify that the draft survives. |
+
 For the commands and expected outcomes, see [the contributor guide](../CONTRIBUTING.md) and [verification record](validation.md).
