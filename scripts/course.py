@@ -19,6 +19,17 @@ def write(name, items):
 
 def compile_course():
     items = list(chapters())
+    # Keep long-form lessons out of the homepage and the search index.
+    for chapter in items:
+        sessions = {}
+        for lesson in chapter["lessons"]:
+            if "session" not in lesson:
+                continue
+            session = lesson.pop("session")
+            lesson["goal"] = session["goal"]
+            lesson["activity"] = session["experiment"]["title"]
+            sessions[lesson["slug"]] = session
+        write(f"sessions/{chapter['id']}.json", sessions)
     write("course.json", items)
     # Keep code and explanations out of the initial load on other pages.
     fields = ("slug", "library", "chapter", "title", "summary", "alt", "lessons")

@@ -12,6 +12,7 @@ __pycache__/
 .ipynb_checkpoints/
 runs/
 src/data/course.json
+src/data/sessions/
 src/data/tutorials.json
 src/data/tutorial-index.json
 public/runtime/

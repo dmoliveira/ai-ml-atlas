@@ -11,6 +11,7 @@ from .concepts.titles import PROJECTS
 from .capstones import CAPSTONES
 from .cases.bank import study
 from .discussion.bank import QUESTIONS
+from .sessions import sessions_for
 
 
 def L(slug, title, lead, why, rule, worked, code, try_it, check, drills):
@@ -27,7 +28,10 @@ def chapters():
         fields = runpy.run_path(str(file))
         number = int(file.name[:2])
         observed, extension = OUTCOMES[number-1]
+        sessions = sessions_for(file.stem, fields["lessons"])
         for lesson in fields["lessons"]:
+            if sessions:
+                lesson["session"] = sessions[lesson["slug"]]
             lesson["exercise"] = coding[lesson["slug"]]
             lesson["concept"] = lookup(number, lesson["slug"])
         case = study(number)
