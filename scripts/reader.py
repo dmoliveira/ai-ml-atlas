@@ -18,7 +18,10 @@ PACK = "ai-ml-atlas-offline.zip"
 
 
 def a(path, label, css=""):
-    return f'<a href="{esc(path)}" class="{css}">{esc(label)}</a>'
+    download = ""
+    if not path.startswith("https:") and path.endswith((".ipynb", ".py", ".md")):
+        download = f' download="{esc(path.split("/")[-1])}"'
+    return f'<a href="{esc(path)}" class="{css}"{download}>{esc(label)}</a>'
 
 
 def pre(text, style=""):

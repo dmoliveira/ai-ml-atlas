@@ -280,8 +280,10 @@ export const date = (ts) =>
   });
 export const file = (url, label) =>
   '<a class="btn outline" href="' +
-  url +
-  '" download>' +
+  esc(url) +
+  '" download="' +
+  esc(url.split("/").at(-1)) +
+  '">' +
   i("Download", 17) +
   label +
   "</a>";

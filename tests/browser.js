@@ -355,7 +355,7 @@ try {
   );
   const nb = await getFile(
     () => click('.downloads [download][href$="ipynb"]'),
-    /07\.ipynb/,
+    /^07\.ipynb$/,
   );
   assert.equal(JSON.parse(nb.toString()).nbformat, 4);
   await visit("learning", "My learning");
