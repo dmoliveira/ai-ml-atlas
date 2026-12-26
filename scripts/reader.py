@@ -1,0 +1,230 @@
+"""Build a printable edition and an offline pack with no account or JS requirement."""
+from base64 import b64encode
+from html import escape as esc
+from pathlib import Path
+from zipfile import ZIP_STORED, ZipFile, ZipInfo
+import json
+import subprocess
+import sys
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from curriculum import chapters
+from scripts.assets import PUBLIC, OUTPUT, materials
+
+URL = "https://dmoliveira.github.io/ai-ml-atlas/"
+REPO = "https://github.com/dmoliveira/ai-ml-atlas"
+PACK = "ai-ml-atlas-offline.zip"
+
+
+def a(path, label, css=""):
+    return f'<a href="{esc(path)}" class="{css}">{esc(label)}</a>'
+
+
+def pre(text, style=""):
+    return f'<pre class="{style}"><code>{esc(text.rstrip())}</code></pre>'
+
+
+def ordered(strings, css=""):
+    return f'<ol class="{css}">' + "".join(f"<li>{s}</li>" for s in strings) + "</ol>"
+
+
+def wrap(title, content, root=False):
+    media, reading = ("", "reader/") if root else ("../", "")
+    return f"""<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{esc(title)} · AI/ML Atlas reader</title>
+<link rel="stylesheet" href="{reading}reader.css">
+<link rel="icon" href="{media}icon.svg" type="image/svg+xml"></head>
+<body><a class="skip" href="#main">Skip to main content</a>
+<header><a href="{reading}index.html" class="identity"><img src="{media}icon.svg" alt="">AI/ML Atlas</a>
+<nav aria-label="Reader"><a href="{reading}index.html">Chapters</a>
+<a class="pill" href="{URL}">Interactive course ↗</a></nav></header>
+<main id="main">{content}</main>
+<footer><span>AI/ML Atlas · Diego Marinho</span><nav aria-label="Resources">
+<a href="{REPO}/blob/main/docs/credits.md">Credits</a>
+<a href="{REPO}/blob/main/LICENSE">MIT license</a>
+<a href="{REPO}/discussions">Discuss online</a></nav></footer></body></html>
+"""
+
+
+def index(units, root=False):
+    media, reading = ("", "reader/") if root else ("../", "")
+    cards = []
+    for c in units:
+        n = c["id"]
+        cards.append(f"""<section class="entry">
+<img alt="" loading="lazy" src="{media}art/{n}.webp">
+<p class="tag">Year {c['year']} · Chapter {n:02}</p>
+<h2>{a(f'{reading}{n:02}.html', c['title'])}</h2><p>{esc(c['summary'])}</p>
+<p>{a(f'{reading}{n:02}.html#lab', 'Lab')} · {a(f'{reading}{n:02}.html#project','Project')} ·
+{a(f'{media}notebooks/practice/{n:02}.ipynb','Practice notebook')}</p>
+</section>""")
+    return wrap("Course library", f"""
+<img class="banner" src="{media}art/atlas.webp" alt="A small field robot reads above an alpine lake">
+<p class="tag">Reading and print edition</p><h1>AI &amp; Machine Learning</h1>
+<p class="intro">Six lessons per chapter, from your first Python prediction to a release decision.
+Try the problems on paper, then check the answer key at the end of each chapter.</p>
+<aside><strong>Studying offline</strong>
+<p>Read, print and play the local recordings in a browser. Open the practice notebooks in Jupyter with a Python 3 kernel.
+The larger experiments need their {a(media+'python/requirements-all.txt','Python packages')} installed in advance.
+The online course adds live controls, a Python editor, bookmarks and progress tracking.
+The reader does not change your online record.</p></aside>
+<nav aria-label="Guide"><a href="#chapters">16 chapters</a><a href="#semesters">8 semester challenges</a>
+<a href="{URL}{PACK}">Download offline ZIP · 37 MB ↗</a>
+<a href="{URL}#/guide">Interactive study guide ↗</a></nav>
+<div id="chapters" class="chapters">{''.join(cards)}</div>
+<section id="semesters" class="unit"><h2>Semester challenges</h2>
+<p>Work through two chapters over twelve weeks. Allow two more weeks to test one question and review the evidence.
+Open a Markdown worksheet with any text editor.</p>
+{ordered(a(media+f"semesters/atlas-semester-{c['semester']:02}.md",c["capstone"]["title"]) for c in units if c["capstone"])}
+</section>""", root)
+
+
+def lesson(item, number, idx):
+    slug = item["slug"]
+    task = item["exercise"]
+    correct = (idx * 7 + len(slug)) % 3
+    choices = item["choices"][1:]
+    choices.insert(correct, item["choices"][0])
+    cases = (f"<code>{esc(c['call'])} → {esc(c['display'])}</code>" for c in task["cases"])
+    content = f"""
+<article class="unit" id="{slug}">
+<p class="tag">Lesson {number} of 6</p><h2>{esc(item['title'])}</h2>
+<audio controls preload="none" aria-label="Listen to the introduction to {esc(item['title'])}" src="../audio/{slug}.mp3"></audio>
+<p class="intro">{esc(item['lead'])}</p><p>{esc(item['why'])}</p>
+{pre(item["rule"],"math")}
+<h3>Worked example</h3><p>{esc(item['worked'])}</p>
+<h3>Predict the output</h3>{pre(item["code"])}
+<p>{esc(item['tryIt'])}</p>
+<h3>Write a function</h3><p>{esc(task['goal'])}</p>{pre(task["starter"])}
+<strong>Test your return values</strong>{ordered(cases,"cases")}
+<p><strong>Hint</strong> {esc(task['hint'])}</p>
+<div class="check"><h3>Concept check</h3><p>{esc(item['question'])}</p>
+{ordered(esc(choice) for choice in choices)}
+<h3>Numerical practice</h3>
+{ordered(esc(prompt) for prompt, _, _ in item["drills"])}
+</div><div class="actions">{a('#key-'+slug,'Check answers')}
+{a(URL+'#/lesson/'+slug+'?exercise=1','Run tests online ↗')}{a('#contents','Chapter contents')}</div></article>"""
+    drills = (f"{esc(reason)} <b>Answer = {answer:g}</b>" for _, answer, reason in item["drills"])
+    answers = f"""<article id="key-{slug}">
+<h3>{number}. {esc(item['title'])}</h3>
+<p><strong>Choice {correct+1} · {esc(item['choices'][0])}.</strong> {esc(item['reason'])}</p>
+{ordered(drills)}
+<strong>One working implementation</strong>{pre(task['solution'])}
+<p class="online">{a('#'+slug,'Back to this lesson')}</p></article>"""
+    return content, answers
+
+
+def experiment(n, lab):
+    captions = b64encode((PUBLIC / f"video/{n}.vtt").read_bytes()).decode("ascii")
+    walkthrough = ordered(f"<b>{esc(settings)}</b><p>{esc(text)}</p>" for settings,text in lab["transcript"])
+    math = ordered(f"<b>{esc(label)}</b>{pre(expr,'math')}<p>{esc(why)}</p>" for label,expr,why in lab["steps"])
+    t = lab["task"]
+    return f"""<section class="unit" id="lab"><p class="tag">Visual experiment</p>
+<h2>{esc(lab['name'])}</h2><p class="intro">{esc(lab['question'])}</p>
+<p>{esc(lab['model'])}</p>
+<video aria-label="{esc(lab['name'])} demonstration" preload="none" controls playsinline poster="../video/{n}.webp" src="../video/{n}.mp4">
+<track kind="captions" srclang="en" label="English" default src="data:text/vtt;base64,{captions}"></video>
+<h3>Transcript and settings</h3>{walkthrough}
+<h3>Show the math</h3><p>{esc(lab['settings'])}. Displayed values are rounded.</p>{math}
+<aside><strong>Lab challenge</strong><p>{esc(t['goal'])}</p>
+<p><strong>Hint</strong> {esc(t['hint'])}</p><p>{esc(t['reflect'])}</p></aside>
+<div class="actions">{a(URL+f'#/lab/{n}','Open interactive lab ↗')}{a('#contents','Chapter contents')}</div></section>"""
+
+
+def project(c):
+    n = c["id"]
+    credit = ""
+    if n in (8,10):
+        credit = ('<p><small>Optical Recognition of Handwritten Digits by E. Alpaydin and C. Kaynak, UCI, 1998. '
+                  + a('../plots/CREDITS.md','Source, CC BY 4.0 license and transformations') + '</small></p>')
+    return f"""<section class="unit" id="project">
+<p class="tag">Python project</p><h2>{esc(c['project'])}</h2>
+<p>{esc(c['brief'])}</p><p><b>Libraries</b> · {esc(', '.join(c['libraries']))}</p>
+<div class="actions">{a(f'../python/{n:02}.py','Python script')}{a(f'../notebooks/{n:02}.ipynb','Project notebook')}{a(f'../notebooks/practice/{n:02}.ipynb','Practice notebook')}</div>
+<h3>Reproduce, compare and investigate</h3>{ordered(map(esc,c["milestones"]))}
+<p>Use Python 3.12 and a fresh environment. Install the dependencies while connected.
+From the unpacked course directory with the environment active, run</p>
+{pre('python -m pip install -r python/requirements-all.txt'+chr(10)+f'python python/{n:02}.py')}
+<figure><img src="../plots/{n:02}.png" alt="Reference experiment for {esc(c['project'])}. Results follow in the caption." loading="lazy">
+<figcaption><b>One reference run</b> · {esc(c["observed"])}</figcaption></figure>{credit}
+<h3>Go further</h3><p>{esc(c['extension'])}</p>
+<p>{a(f"../semesters/atlas-semester-{c['semester']:02}.md","Semester challenge worksheet")}</p>
+<h3>Further reading online</h3>{ordered(a(url,title) for title,url in c["reading"])}
+</section>"""
+
+
+def chapter(c, lab, count):
+    n = c["id"]
+    items = c["lessons"]
+    sections, keys = zip(*(lesson(item, i+1, (n-1)*6+i) for i,item in enumerate(items)))
+    neighbors = []
+    if n > 1:
+        neighbors.append(a(f"{n-1:02}.html", "← Previous chapter"))
+    neighbors.append(a("index.html", "All chapters"))
+    if n < count:
+        neighbors.append(a(f"{n+1:02}.html", "Next chapter →"))
+    return wrap(c["title"], f"""<div class="hero"><div>
+<p class="tag">Year {c['year']} · Chapter {n:02}</p><h1>{esc(c['title'])}</h1>
+<p class="intro">{esc(c['summary'])}</p></div><img src="../art/{n}.webp" alt=""></div>
+<nav id="contents" aria-label="Chapter contents"><div><h2>In this chapter</h2>
+{ordered((a('#'+item['slug'],item['title']) for item in items),'grid')}
+<div class="actions">{a('#lab','Visual lab')}{a('#project','Project')}{a('#answers','Answer key')}
+{a(URL+f'#/chapter/{n}','Interactive chapter ↗')}</div></div></nav>
+{''.join(sections)}
+{experiment(n,lab)}
+{project(c)}
+<section class="unit solutions" id="answers"><h2>Answer key</h2>
+<p>Compare your reasoning as well as your results. Try a new input that would expose a mistake in a plausible implementation.</p>
+{''.join(keys)}</section>
+<nav class="last" aria-label="Other chapters">{''.join(neighbors)}</nav>""")
+
+
+def add(z, name, data):
+    # Identical bytes across checkouts and platforms. Never store local paths or timestamps.
+    info = ZipInfo(name, date_time=(1980, 1, 1, 0, 0, 0))
+    info.create_system = 3
+    info.external_attr = 0o100644 << 16
+    z.writestr(info, data, compress_type=ZIP_STORED)
+
+
+def build(output):
+    units = list(chapters())
+    models = json.loads(subprocess.check_output(["node", "scripts/reader-data.js"], cwd=ROOT))
+    assert len(units) == len(models)
+    pages = {"index.html": index(units), "reader.css": (ROOT / "src/reader.css").read_text()}
+    for c, model in zip(units, models):
+        pages[f"{c['id']:02}.html"] = chapter(c, model, len(units))
+    reading = output / "reader"
+    reading.mkdir(exist_ok=True, parents=True)
+    for name, text in pages.items():
+        (reading / name).write_bytes(text.encode("utf-8"))
+    instructions = f"""AI/ML Atlas · Offline edition
+Extract the entire archive and open index.html in a browser. No server is required.
+Keep the directories together. Print a chapter to get the exercises and its answer key.
+The interactive editor, tracking and live labs are online at {URL}
+
+The practice notebooks use the Python standard library in a Jupyter kernel.
+For larger projects install the dependencies before going offline. Read Python code
+before running it. Scripts write their figures into runs/ in the working directory.
+
+Course by Diego Marinho. See LICENSE. Artwork created with GPT Image.
+Narration generated locally with Kokoro (af_heart). Plots 08 and 10 use the UCI
+digits data. See plots/CREDITS.md for attribution and license information.
+Sources and detailed credits at {REPO}/blob/main/docs/credits.md
+"""
+    with ZipFile(output / PACK, "w") as z:
+        add(z, "index.html", index(units, root=True))
+        add(z, "README.txt", instructions)
+        add(z, "LICENSE", (ROOT / "LICENSE").read_bytes())
+        for name, text in pages.items():
+            add(z, "reader/" + name, text)
+        for name in materials(units):
+            add(z, name, (PUBLIC / name).read_bytes())
+    print(f"Built {len(units)} printable chapters and an offline study pack of {(output/PACK).stat().st_size/1e6:.1f} MB.")
+
+
+if __name__ == "__main__":
+    build(PUBLIC if "--dev" in sys.argv else OUTPUT)

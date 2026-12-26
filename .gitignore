@@ -13,3 +13,6 @@ __pycache__/
 runs/
 src/data/course.json
 public/runtime/
+
+public/reader/
+public/ai-ml-atlas-offline.zip
