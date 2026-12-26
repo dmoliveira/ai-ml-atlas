@@ -1,0 +1,156 @@
+import assert from "node:assert/strict";
+import { chromium } from "playwright";
+import { preview } from "vite";
+import { href, absolute } from "../src/urls.js";
+import { metadata } from "../src/metadata.js";
+import { chapters, byKey } from "../src/data.js";
+const server = process.env.ATLAS_URL
+  ? null
+  : await preview({
+      base: "/test/ai-atlas/",
+      preview: { host: "127.0.0.1", port: 4673 },
+    });
+const base = process.env.ATLAS_URL || server.resolvedUrls.local[0];
+const browser = await chromium.launch();
+const errors = [];
+async function tab(js) {
+  const page = await browser.newPage({
+    javaScriptEnabled: js,
+    viewport: { width: 320, height: 800 },
+    reducedMotion: "reduce",
+  });
+  page.on("pageerror", (e) => errors.push(e.message));
+  page.on("response", (res) => {
+    if (res.status() >= 400) errors.push([res.status(), res.url()]);
+  });
+  return page;
+}
+async function check(page, key) {
+  if (page.url().includes("#/"))
+    await page.waitForURL((url) => !url.hash.startsWith("#/"));
+  const m = metadata(key);
+  if (byKey.has(key))
+    await page
+      .getByRole("heading", {
+        level: 1,
+        name: byKey.get(key).title,
+        exact: true,
+      })
+      .waitFor();
+  assert.equal(await page.title(), m.title, key);
+  assert.equal(
+    await page.locator("link[rel=canonical]").getAttribute("href"),
+    absolute(key),
+    key,
+  );
+  assert.equal(
+    await page.locator('[property="og:url"]').getAttribute("content"),
+    absolute(key),
+    key,
+  );
+  assert.equal(
+    await page.locator("[name=description]").getAttribute("content"),
+    m.description,
+    key,
+  );
+  assert.equal(await page.locator("h1").count(), 1, key);
+  const data = JSON.parse(
+    await page.locator("script[type='application/ld+json']").textContent(),
+  );
+  assert.equal((data["@graph"]?.[0] || data).url, absolute(key));
+  const over = await page.evaluate(
+    () => document.documentElement.scrollWidth - innerWidth,
+  );
+  assert(over <= 1, key + " overflow " + over);
+}
+try {
+  const read = await tab(false);
+  const samples = [
+    "",
+    "curriculum",
+    "labs",
+    "projects",
+    "community",
+    "guide",
+    "lesson/attention",
+    "lab/2",
+    "chapter/13",
+    "project/12",
+  ];
+  for (const key of samples) {
+    const url = new URL(href(key), base).href;
+    const r = await read.goto(url, { waitUntil: "load" });
+    assert.equal(r.status(), 200, url);
+    await check(read, key);
+    assert.equal(
+      await read.locator("button,canvas,input,textarea").count(),
+      0,
+      key,
+    );
+    if (key === "lesson/attention") {
+      const l = chapters[11].lessons[2];
+      assert.ok((await read.locator("main").innerText()).includes(l.worked));
+      assert.equal(
+        (await read.locator("#code pre").first().textContent()).trim(),
+        l.code.trim(),
+      );
+    }
+    if (key === "lab/2")
+      assert((await read.locator(".calculation-steps li").count()) > 1);
+  }
+  await read.goto(new URL("curriculum/", base).href);
+  await read.locator('[href="./lessons/attention/"]').first().click();
+  await check(read, "lesson/attention");
+  await read.locator('main [href="./labs/attention-mask/"]').last().click();
+  await check(read, "lab/12");
+  console.log(
+    "Mobile HTML without JavaScript",
+    samples.length,
+    "templates and curriculum → lesson → lab passed",
+  );
+  const page = await tab(true);
+  for (const key of [
+    "lesson/attention?exercise=1",
+    "lab/2?v=0.5,1",
+    "guide?semester=6",
+    "chapter/10",
+    "project/13",
+  ]) {
+    await page.goto(base + "#/" + key, { waitUntil: "domcontentloaded" });
+    const route = key.split("?")[0];
+    await page
+      .locator('html[data-ready="' + route + '"]')
+      .waitFor({ state: "attached" });
+    assert.equal(page.url(), new URL(href(key), base).href);
+    await check(page, route);
+    if (key.includes("?exercise"))
+      await page.locator("#exercise-intro").waitFor();
+    if (key.includes("?v="))
+      assert.equal(await page.locator("#out-0").textContent(), "0.5");
+    if (key.includes("?semester"))
+      assert.equal(
+        await page.locator("#semester-6 details").getAttribute("open"),
+        "",
+      );
+    await page.reload();
+    await check(page, route);
+  }
+  await page.goto(new URL(href("lesson/attention"), base).href);
+  await page.locator('main [href="./labs/attention-mask/"]').last().click();
+  await page.waitForURL(new URL(href("lab/12"), base).href);
+  await check(page, "lab/12");
+  await page.goBack();
+  await check(page, "lesson/attention");
+  await page.goForward();
+  await check(page, "lab/12");
+  await page.reload();
+  await page.locator("#scene").waitFor();
+  await check(page, "lab/12");
+  console.log(
+    "Upgraded classroom links, page metadata, back, forward and reload passed",
+  );
+  assert.deepEqual(errors, []);
+} finally {
+  await browser.close();
+  await server?.close();
+}

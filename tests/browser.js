@@ -462,6 +462,12 @@ try {
 
   if (!process.env.ATLAS_URL || process.env.FULL_COURSE) {
     const broken = new Set();
+    const map = await page.request.get(new URL("sitemap.xml", base).href);
+    assert.equal(map.status(), 200);
+    assert.match(
+      await map.text(),
+      /<loc>https:\/\/dmoliveira.github.io\/ai-ml-atlas\/lessons\/first-model\/<\/loc>/,
+    );
     async function inspect(path) {
       await visit(path);
       const links = await page
@@ -470,6 +476,7 @@ try {
       for (const link of links) {
         if (!link.startsWith(base)) continue;
         const relative = link.slice(base.length);
+        if (relative === "sitemap.xml") continue;
         if (/^(reader\/|plots\/|notebooks\/|python\/)/.test(relative)) continue;
         const u = new URL(link);
         if (routeOf(u, new URL(base)) === undefined || u.hash.startsWith("#/"))
