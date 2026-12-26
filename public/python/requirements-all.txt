@@ -1,0 +1,5 @@
+-r requirements.txt
+xgboost>=3,<4
+torch>=2.5,<3
+transformers>=4.48,<5
+faiss-cpu>=1.10,<2

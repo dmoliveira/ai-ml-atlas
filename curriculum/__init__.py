@@ -2,6 +2,8 @@
 from pathlib import Path
 import runpy
 
+from .outcomes import OUTCOMES
+
 
 def L(slug, title, lead, why, rule, worked, code, try_it, check, drills):
     """The first choice is correct. The client permutes choices before display."""
@@ -15,7 +17,8 @@ def chapters():
     for file in sorted(Path(__file__).parent.glob("[0-9][0-9]_*.py")):
         fields = runpy.run_path(str(file))
         number = int(file.name[:2])
-        yield dict(id=number, year=(number - 1) // 4 + 1,
+        observed, extension = OUTCOMES[number-1]
+        yield dict(id=number, observed=observed, extension=extension, year=(number - 1) // 4 + 1,
                    semester=(number - 1) // 2 + 1,
                    **{k: fields[k] for k in (
                        "title", "summary", "libraries", "requires", "reading",
