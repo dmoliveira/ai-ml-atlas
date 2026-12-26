@@ -24,6 +24,12 @@ How many bikes will students borrow tomorrow? [Start with three numbers](https:/
 
 Unzip the entire folder and open `index.html`. The reading edition includes the 96 lessons, answer keys, worked lab calculations, 96 narrated introductions, 16 captioned videos, 32 notebooks, Python projects and eight semester worksheets. Reading and playback work offline without JavaScript. Install Jupyter and any project libraries before disconnecting if you plan to run code.
 
+## 📖 Find a term and test your reasoning
+
+Look up [96 definitions in the glossary](https://dmoliveira.github.io/ai-ml-atlas/glossary/). Each entry leads to a worked example and a decision with two possible corrections. Try the [base rate problem](https://dmoliveira.github.io/ai-ml-atlas/lessons/conditional-probability/?practice=diagnosis), [attention weights](https://dmoliveira.github.io/ai-ml-atlas/lessons/attention/?practice=diagnosis) or [FAISS distance units](https://dmoliveira.github.io/ai-ml-atlas/lessons/flat-index/?practice=diagnosis). Use **Unsolved only** to return to open questions.
+
+Every lesson, chapter, project and lab has a direct URL that you can bookmark or share. You can read the lesson and check answers before JavaScript loads. Enable JavaScript to run Python, manipulate experiments and save progress.
+
 ## 🧑‍💻 Write your first model
 
 [Complete the forecast function](https://dmoliveira.github.io/ai-ml-atlas/lessons/first-model/?exercise=1). Can your function handle one observation, three observations and a fractional average? Run the tests, inspect any differences and open a hint if you get stuck.

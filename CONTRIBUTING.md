@@ -71,3 +71,11 @@ The narrator skips existing recordings unless `--force` is given. The video comm
 Describe the learning goal, your change, the commands you ran and any limits. Include a narrow and wide screenshot for visible changes. Leave out tokens, model weights, personal directories, student notes and backup files. For a new dataset, document permission, attribution, transformations and reproducible access.
 
 The [Pages workflow](.github/workflows/pages.yml) tests changes on pull requests. Only a successful build of the default branch can publish to the configured Pages environment.
+
+## Public pages and study links
+
+Use stable lesson IDs. The identifiers in [the route map](src/urls.js) also identify study records and old classroom links. Keep them independent of headlines. [Public addresses](curriculum/addresses.py) set permanent paths for chapters, labs and projects. Set the explanatory title and project description in [titles.py](curriculum/concepts/titles.py).
+
+Write one [glossary entry](curriculum/concepts) per lesson with a short definition, searchable aliases, a realistic mistake, two possible repairs, a worked explanation and a different lesson to follow. Supply the effective repair first. The renderer varies the displayed order in all editions. Regenerate notebooks after editing a lesson or glossary entry.
+
+Run `npm run build` followed by `npm run test:discovery` to check the built HTML, project-relative asset paths, structured data, sitemap, old fragment links, browser history and no-script navigation. The [search review](docs/search-review.md) describes the baseline. A title or summary should help someone choosing between lessons. Avoid promises about grades, rankings or measured performance without evidence.
