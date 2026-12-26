@@ -7,6 +7,8 @@ from pathlib import Path
 root = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(root))
 from curriculum import chapters
+from curriculum.tutorials.bank import TUTORIALS
+from scripts.tutorial_books import tutorial_book
 from scripts.casebooks import case_book, script
 from scripts.practice import practice_book, verify_practice
 
@@ -16,12 +18,12 @@ extras = {7: "xgboost>=3,<4", 9: "torch>=2.5,<3", 10: "torch>=2.5,<3",
           13: "faiss-cpu>=1.10,<2", 14: "torch>=2.5,<3"}
 
 
-def notebook(c, practice=False, case=False):
+def new_book(prefix):
     cells = []
 
     def add(source, code=False):
         cell = dict(cell_type="code" if code else "markdown", metadata={},
-                    id=f"atlas-{c['id']:02}-{len(cells):03}",
+                    id=f"atlas-{prefix}-{len(cells):03}",
                     source=source.strip().splitlines(keepends=True))
         if code:
             cell.update(execution_count=None, outputs=[])
@@ -30,12 +32,17 @@ def notebook(c, practice=False, case=False):
     book = dict(nbformat=4, nbformat_minor=5, cells=cells, metadata={
         "kernelspec": {"name": "python3", "display_name": "Python 3", "language": "python"},
         "language_info": {"name": "python"}})
+    return book, add
+
+
+def notebook(c, practice=False, case=False):
+    book, add = new_book(f"{c['id']:02}")
     if case:
         case_book(c, add, site)
         return book
     if practice:
         practice_book(c, add)
-        verify_practice(c, cells)
+        verify_practice(c, book["cells"])
         return book
 
     i = c["id"]
@@ -105,4 +112,8 @@ if __name__ == "__main__":
         write(root/"public/notebooks/practice"/name, notebook(c, practice=True))
         write(root/"public/notebooks/cases"/name, notebook(c, case=True))
         write_text(root/"public/python/cases"/f"{c['id']:02}.py", script(c))
-    print("Verified project, practice and case notebooks, their code cells and the standalone cases.")
+    for tutorial in TUTORIALS:
+        book, add = new_book(tutorial["slug"])
+        tutorial_book(tutorial, add, site)
+        write(root/"public/notebooks/tutorials"/(tutorial["slug"]+".ipynb"), book)
+    print("Verified project, practice, case and tutorial notebooks, their code cells and standalone cases.")
