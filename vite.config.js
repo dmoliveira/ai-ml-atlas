@@ -4,6 +4,8 @@ export default defineConfig({
   server: { host: "127.0.0.1" },
   preview: { host: "127.0.0.1" },
   build: {
+    // scripts/assets.py copies only declared files. Ignore local Python caches, drafts and hidden files.
+    copyPublicDir: false,
     target: "es2022",
     rollupOptions: {
       output: {
