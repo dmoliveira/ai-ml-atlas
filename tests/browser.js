@@ -1,3 +1,4 @@
+import { href, routeOf } from "../src/urls.js";
 // Run after npm run build. ATLAS_URL can point the same tests at the Pages site.
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
@@ -42,7 +43,10 @@ try {
     assert.ok(diff <= 1, tag + " overflowed by " + diff + "px");
   }
   async function visit(path, heading = byKey.get(path)?.title) {
-    await page.goto(base + "#/" + path, { waitUntil: "domcontentloaded" });
+    const target =
+      path === "unknown" ? base + "#/unknown" : new URL(href(path), base).href;
+    await page.goto(target, { waitUntil: "domcontentloaded" });
+    await page.locator("html[data-ready]").waitFor({ state: "attached" });
     if (heading)
       await page
         .getByRole("heading", { level: 1, name: heading, exact: true })
@@ -82,20 +86,20 @@ try {
   await page.reload();
   assert.equal(await $("html").getAttribute("data-theme"), "dark");
   await act("theme");
-  await click('.wide-nav a[href="#/curriculum"]');
+  await click('.wide-nav a[href="./curriculum/"]');
   await entered("#filter-query");
   assert.equal(await $(".lesson-link").count(), 96);
   await click('[data-year="2"]');
   assert.equal(await $(".lesson-link").count(), 24);
   await $("#filter-query").fill("xgboost");
-  await entered('.unit-head a[href="#/chapter/7"]');
+  await entered('.unit-head a[href="./chapters/trees-and-gradient-boosting/"]');
   assert.ok((await $(".unit-row").count()) < 4);
   await page.keyboard.press("Control+k");
   await $("#course-query").fill("attention");
   await page.keyboard.press("ArrowDown");
   assert.equal(
-    await page.evaluate(() => document.activeElement.hash),
-    "#/lesson/attention",
+    await page.evaluate(() => document.activeElement.getAttribute("href")),
+    "./lessons/attention/",
   );
   await page.keyboard.press("Enter");
   await entered("#python");
@@ -185,7 +189,7 @@ try {
   await act("exercise");
   assert.equal(await $("#python").inputValue(), lessons[0].exercise.solution);
   assert.deepEqual((await record()).coding, ["first-model"]);
-  await click('#exercise-checks [href="#/learning?tab=code"]');
+  await click('#exercise-checks [href="./learning/?tab=code"]');
   await entered(".coding-overview");
   assert.equal(await $(".coding-link").count(), 96);
   const practice = await getFile(
@@ -203,7 +207,7 @@ try {
     await $(".coding-chapter[open] .practice-links .more").getAttribute("href"),
     /notebooks\/practice\/01\.ipynb$/,
   );
-  await click('.coding-link[href="#/lesson/first-model?exercise=1"]');
+  await click('.coding-link[href="./lessons/first-model/?exercise=1"]');
   await entered("#exercise-intro");
   assert.match(await $("#code-credit").textContent(), /passed/);
   await act("example");
@@ -247,7 +251,7 @@ try {
   await visit("", "AI & Machine Learning");
   assert.equal(
     await $(".hero .primary").getAttribute("href"),
-    "#/lesson/python-loops",
+    "./lessons/python-loops/",
   );
   console.log(
     "Quiz, numerical practice, notes, schedule, resume and reload passed",
@@ -266,7 +270,10 @@ try {
     () => act("download-math"),
     /atlas-lab-02-math\.md/,
   );
-  assert.match(derivation.toString(), /#\/lab\/2\?v=0\.5,1/);
+  assert.match(
+    derivation.toString(),
+    /\/labs\/gradient-descent-3d\/\?v=0\.5,1/,
+  );
   assert.match(derivation.toString(), /L = x²\/2 \+ y² ≈ 1\.125/);
   await act("back-controls");
   assert.equal(await page.evaluate(() => document.activeElement.id), "value-0");
@@ -367,17 +374,17 @@ try {
   );
   const exportFile = await getFile(() => act("export"), /^ai-ml-atlas-.*json$/);
   assert.deepEqual(JSON.parse(exportFile), await record());
-  await click('a[href="#/learning?tab=notes"]');
+  await click('a[href="./learning/?tab=notes"]');
   assert.equal(await $(".study-note p").textContent(), note);
   assert.equal(await $(".study-note p b").count(), 0);
-  await click('a[href="#/learning?tab=log"]');
-  await entered('a[aria-current="page"][href="#/learning?tab=log"]');
+  await click('a[href="./learning/?tab=log"]');
+  await entered('a[aria-current="page"][href="./learning/?tab=log"]');
   assert.equal(await $(".study-note").count(), 3);
   assert.equal(
     await $(".study-note").filter({ hasText: "Target reached" }).count(),
     1,
   );
-  await click('a[href="#/learning?tab=saved"]');
+  await click('a[href="./learning/?tab=saved"]');
   await entered('[data-key="chapter/13"]');
   await click('[data-key="chapter/13"]');
   assert.equal((await record()).saved.length, 1);
@@ -414,7 +421,7 @@ try {
     await checkWidth("Home at " + width);
   }
   await act("menu");
-  await click('#menu [href="#/guide"]');
+  await click('#menu [href="./guide/"]');
   await entered(".guide > h1, .guide .page-head h1");
   assert.equal(await $(".semester").count(), 8);
   await click("#semester-1 summary");
@@ -432,7 +439,9 @@ try {
   await entered("#semester-8 .brief-body");
   assert.ok(await $('[data-semester="1"]').isChecked());
   assert.deepEqual((await record()).capstones, [1]);
-  await click('#semester-8 .starting-projects a[href="#/project/15"]');
+  await click(
+    '#semester-8 .starting-projects a[href="./projects/rover-q-learning/"]',
+  );
   await entered('[data-step="15:0"]');
   await visit("learning", "My learning");
   assert.match(await $(".semester-progress").textContent(), /1 of 8/);
@@ -442,7 +451,7 @@ try {
   await visit("lesson/attention");
   await act("chapter-menu");
   await entered("#chapter-nav");
-  await click('.chapter-side a[href="#/lab/12"]');
+  await click('.chapter-side a[href="./labs/attention-mask/"]');
   await entered("#scene");
   await checkWidth("Phone lab");
   await visit("project/12");
@@ -455,25 +464,16 @@ try {
     const broken = new Set();
     async function inspect(path) {
       await visit(path);
-      for (const href of await page
-        .locator('a[href^="#/"]')
-        .evaluateAll((list) =>
-          list.map((el) => el.hash.slice(2).split("?")[0]),
-        )) {
-        if (
-          !byKey.has(href) &&
-          ![
-            "",
-            "curriculum",
-            "labs",
-            "projects",
-            "learning",
-            "review",
-            "guide",
-            "community",
-          ].includes(href)
-        )
-          broken.add(href);
+      const links = await page
+        .locator("a[href]:not([download])")
+        .evaluateAll((list) => list.map((el) => el.href));
+      for (const link of links) {
+        if (!link.startsWith(base)) continue;
+        const relative = link.slice(base.length);
+        if (/^(reader\/|plots\/|notebooks\/|python\/)/.test(relative)) continue;
+        const u = new URL(link);
+        if (routeOf(u, new URL(base)) === undefined || u.hash.startsWith("#/"))
+          broken.add(link);
       }
     }
     for (const c of chapters) {

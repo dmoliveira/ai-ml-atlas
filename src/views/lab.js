@@ -1,3 +1,4 @@
+import { href } from "../urls.js";
 import { byKey, pad } from "../data.js";
 import { state, validControls } from "../study.js";
 import { calculate } from "../labs/calculations.js";
@@ -296,8 +297,10 @@ export function lab(c, params) {
   };
   $('[data-act="back-controls"]').onclick = () => update(values, true);
   const settingsURL = () => {
-    const url = new URL(location.href);
-    url.hash = "/lab/" + id + "?v=" + values.join(",");
+    const url = new URL(
+      href("lab/" + id + "?v=" + values.join(",")),
+      document.baseURI,
+    );
     return url.href;
   };
   $('[data-act="download-math"]').onclick = () => {

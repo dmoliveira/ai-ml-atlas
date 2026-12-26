@@ -1,3 +1,4 @@
+import { href } from "../src/urls.js";
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
 import { preview } from "vite";
@@ -32,8 +33,8 @@ try {
   for (const theme of ["light", "dark"]) {
     if (theme === "dark") await page.click("[data-act=theme]");
     for (const path of paths) {
-      await page.goto(server.resolvedUrls.local[0] + "#/" + path);
-      await page.locator("#main h1").waitFor();
+      await page.goto(new URL(href(path), server.resolvedUrls.local[0]).href);
+      await page.locator("html[data-ready] #main h1").waitFor();
       if (path.includes("?exercise")) {
         await page.locator("#exercise-intro").waitFor();
         await page.locator(".solution-tip summary").click();

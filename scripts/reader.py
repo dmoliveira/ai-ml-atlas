@@ -10,6 +10,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from curriculum import chapters
+from curriculum.addresses import paths
 from scripts.assets import PUBLIC, OUTPUT, materials
 
 URL = "https://dmoliveira.github.io/ai-ml-atlas/"
@@ -76,7 +77,7 @@ The online course adds live controls, a Python editor, bookmarks and progress tr
 The reader does not change your online record.</p></aside>
 <nav aria-label="Guide"><a href="#chapters">16 chapters</a><a href="#semesters">8 semester challenges</a>
 <a href="{URL}{PACK}">Download offline ZIP · 37 MB ↗</a>
-<a href="{URL}#/guide">Interactive study guide ↗</a></nav>
+<a href="{URL}guide/">Interactive study guide ↗</a></nav>
 <div id="chapters" class="chapters">{''.join(cards)}</div>
 <section id="semesters" class="unit"><h2>Semester challenges</h2>
 <p>Work through two chapters over twelve weeks. Allow two more weeks to test one question and review the evidence.
@@ -109,7 +110,7 @@ def lesson(item, number, idx):
 <h3>Numerical practice</h3>
 {ordered(esc(prompt) for prompt, _, _ in item["drills"])}
 </div><div class="actions">{a('#key-'+slug,'Check answers')}
-{a(URL+'#/lesson/'+slug+'?exercise=1','Run tests online ↗')}{a('#contents','Chapter contents')}</div></article>"""
+{a(URL+'lessons/'+slug+'/?exercise=1','Run tests online ↗')}{a('#contents','Chapter contents')}</div></article>"""
     drills = (f"{esc(reason)} <b>Answer = {answer:g}</b>" for _, answer, reason in item["drills"])
     answers = f"""<article id="key-{slug}">
 <h3>{number}. {esc(item['title'])}</h3>
@@ -134,7 +135,7 @@ def experiment(n, lab):
 <h3>Show the math</h3><p>{esc(lab['settings'])}. Displayed values are rounded.</p>{math}
 <aside><strong>Lab challenge</strong><p>{esc(t['goal'])}</p>
 <p><strong>Hint</strong> {esc(t['hint'])}</p><p>{esc(t['reflect'])}</p></aside>
-<div class="actions">{a(URL+f'#/lab/{n}','Open interactive lab ↗')}{a('#contents','Chapter contents')}</div></section>"""
+<div class="actions">{a(URL+paths(n)['lab'],'Open interactive lab ↗')}{a('#contents','Chapter contents')}</div></section>"""
 
 
 def project(c):
@@ -175,7 +176,7 @@ def chapter(c, lab, count):
 <nav id="contents" aria-label="Chapter contents"><div><h2>In this chapter</h2>
 {ordered((a('#'+item['slug'],item['title']) for item in items),'grid')}
 <div class="actions">{a('#lab','Visual lab')}{a('#project','Project')}{a('#answers','Answer key')}
-{a(URL+f'#/chapter/{n}','Interactive chapter ↗')}</div></div></nav>
+{a(URL+paths(n)['chapter'],'Interactive chapter ↗')}</div></div></nav>
 {''.join(sections)}
 {experiment(n,lab)}
 {project(c)}

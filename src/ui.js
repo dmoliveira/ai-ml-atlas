@@ -1,3 +1,4 @@
+import { href } from "./urls.js";
 import {
   createElement,
   ArrowRight,
@@ -197,7 +198,7 @@ export function i(name, size = 19) {
   return cache.get(k);
 }
 export const link = (path, label, cls = "") =>
-  '<a href="#/' + path + '" class="' + cls + '">' + label + "</a>";
+  '<a href="' + esc(href(path)) + '" class="' + cls + '">' + label + "</a>";
 export const ext = (url, label, cls = "") =>
   '<a href="' +
   esc(url) +
@@ -315,8 +316,8 @@ export function lessonLink(l, active = false) {
   return (
     '<a class="lesson-link ' +
     (active ? "active" : "") +
-    '" href="#/lesson/' +
-    l.slug +
+    '" href="' +
+    href("lesson/" + l.slug) +
     '" ' +
     (active ? 'aria-current="page"' : "") +
     '><span class="seq ' +
@@ -391,8 +392,8 @@ export function shell(route) {
   const navLinks = links
     .map(
       ([k, l]) =>
-        '<a href="#/' +
-        k +
+        '<a href="' +
+        href(k) +
         '"' +
         (active === k ? ' aria-current="page"' : "") +
         ">" +
@@ -455,7 +456,7 @@ export function shell(route) {
     ext("https://github.com/dmoliveira", "Diego Marinho") +
     '.</p></div><nav aria-label="Footer">' +
     link("guide", "Study guide") +
-    '<a href="./reader/index.html">Read &amp; print</a>' +
+    '<a href="./reader/">Read &amp; print</a>' +
     link("community", "Community") +
     ext(repo, "GitHub " + i("ArrowUpRight", 15)) +
     ext(donate, i("Heart", 16) + " Support the project", "support") +

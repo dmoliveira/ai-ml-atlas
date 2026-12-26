@@ -1,3 +1,4 @@
+import { href } from "../urls.js";
 import { state } from "../study.js";
 import {
   $,
@@ -214,7 +215,7 @@ export function setupEditor(l, openExercise) {
     hydrate();
     credit();
     if (writeURL) {
-      const route = "#/lesson/" + l.slug + (mode ? "?exercise=1" : "");
+      const route = href("lesson/" + l.slug + (mode ? "?exercise=1" : ""));
       history.replaceState(null, "", route);
     }
   }

@@ -1,3 +1,4 @@
+import { href } from "../urls.js";
 import { byKey, chapters, pad, semesters } from "../data.js";
 import { state, toggle } from "../study.js";
 import {
@@ -115,8 +116,10 @@ export function setupSemesters(params) {
   });
   $$("[data-brief]").forEach((el) => {
     el.onclick = () => {
-      const url = new URL(location.href);
-      url.hash = "/guide?semester=" + el.dataset.brief;
+      const url = new URL(
+        href("guide?semester=" + el.dataset.brief),
+        document.baseURI,
+      );
       copy(url.href, "Semester link copied");
     };
   });

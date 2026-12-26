@@ -1,3 +1,4 @@
+import { readRoute, routeOf } from "./urls.js";
 import "./styles.css";
 import "./reading.css";
 import {
@@ -27,6 +28,9 @@ import { home, browse, showChapter, community, guide } from "./views/browse.js";
 import { lesson, review } from "./views/lesson.js";
 import { project, learning } from "./views/studio.js";
 
+// Freeze the document base before history changes the current directory.
+const root = new URL(document.baseURI);
+document.querySelector("base").href = root.href;
 let cleanup,
   route,
   serial = 0;
@@ -160,16 +164,18 @@ function titleFor(path) {
   );
 }
 export async function render(keepPosition = false) {
+  delete document.documentElement.dataset.ready;
   cleanup?.();
   cleanup = null;
   refresh();
   const token = ++serial;
   $("#dialog").close();
-  const [path, query] = location.hash.replace(/^#\/?/, "").split("?");
+  const { key, params, redirect } = readRoute(new URL(location.href), root);
+  if (redirect) history.replaceState(null, "", redirect);
+  const path = key ?? "missing";
   const [kind, id] = path.split("/");
   route = path;
-  const main = $("#main"),
-    params = new URLSearchParams(query);
+  const main = $("#main");
   shell(path);
   const title = titleFor(path);
   document.title =
@@ -209,6 +215,7 @@ export async function render(keepPosition = false) {
       '<section class="frame empty"><h1>Page not found</h1><p>This link does not match a chapter or activity.</p>' +
       link("curriculum", "Browse the curriculum", "btn primary") +
       "</section>";
+  document.documentElement.dataset.ready = path;
 }
 document.addEventListener("click", (e) => {
   const b = e.target.closest("[data-act]"),
@@ -220,13 +227,30 @@ document.addEventListener("click", (e) => {
   }
   if (anchor && $("#dialog").open && anchor.closest("#dialog"))
     $("#dialog").close();
+  // The href itself always opens a complete document. Enhance plain clicks
+  // only, leaving downloads, new tabs, external sites and in-page links alone.
   if (
-    anchor?.hash &&
-    anchor.getAttribute("href")?.startsWith("#/") &&
-    anchor.hash === location.hash
+    anchor?.hasAttribute("href") &&
+    !anchor.target &&
+    !anchor.hasAttribute("download") &&
+    !e.defaultPrevented &&
+    e.button === 0 &&
+    !e.metaKey &&
+    !e.ctrlKey &&
+    !e.altKey &&
+    !e.shiftKey
   ) {
-    closeMenu();
-    if (!e.ctrlKey && !e.metaKey) window.scrollTo(0, 0);
+    const url = new URL(anchor.href);
+    if (!url.hash && routeOf(url, root) !== undefined) {
+      e.preventDefault();
+      closeMenu();
+      if (url.href === location.href) window.scrollTo(0, 0);
+      else {
+        history.pushState(null, "", url.href);
+        render();
+      }
+      return;
+    }
   }
   if (!b) {
     if (!e.target.closest("#header")) closeMenu();
@@ -306,7 +330,10 @@ window.addEventListener("keydown", (e) => {
     search();
   }
 });
-window.addEventListener("hashchange", () => render());
+window.addEventListener("popstate", () => render());
+window.addEventListener("hashchange", () => {
+  if (location.hash.startsWith("#/")) render();
+});
 // Refresh the dashboard without interrupting a lesson, lab or import preview.
 window.addEventListener("storage", (event) => {
   if (

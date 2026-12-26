@@ -1,3 +1,4 @@
+import { href, absolute } from "../urls.js";
 import {
   chapters,
   chapter,
@@ -6,7 +7,6 @@ import {
   years,
   repo,
   pad,
-  site,
 } from "../data.js";
 import { state, due, parseRecord, restore, toggle, refresh } from "../study.js";
 import {
@@ -105,7 +105,7 @@ export function project(c) {
   const report = [
     c.project,
     "",
-    site + "#/project/" + c.id,
+    absolute("project/" + c.id),
     "",
     c.brief,
     "",
@@ -549,8 +549,8 @@ export function learning(params, redraw) {
     tabs
       .map(
         ([id, title]) =>
-          '<a href="#/learning?tab=' +
-          id +
+          '<a href="' +
+          href("learning?tab=" + id) +
           '" ' +
           (id === active[0] ? 'aria-current="page"' : "") +
           ">" +
