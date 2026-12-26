@@ -42,6 +42,9 @@ def materials(units):
 
 
 def browser_files():
+    yield "art/small/atlas.webp"
+    for n in range(1, 17):
+        yield f"art/small/{n}.webp"
     yield "python-worker.js"
     for name in ("cpython", "dm-sans", "jetbrains-mono", "lucide", "manrope", "pyodide"):
         yield f"licenses/{name}.txt"

@@ -57,6 +57,9 @@ class Page(HTMLParser):
             self.canonical.append(attrs["href"])
         elif tag == "link" and "href" in attrs:
             self.assets.append(urljoin(self.base, attrs["href"]))
+        if "srcset" in attrs:
+            for variant in attrs["srcset"].split(","):
+                self.assets.append(urljoin(self.base, variant.split()[0]))
         for attribute in ("src", "poster"):
             if attribute in attrs and not attrs[attribute].startswith("data:"):
                 self.assets.append(urljoin(self.base, attrs[attribute]))

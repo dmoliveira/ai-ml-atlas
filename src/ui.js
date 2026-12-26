@@ -251,14 +251,11 @@ export const progress = (n, total, label = "Completed") =>
   '"></progress>';
 export const eyebrow = (text, icon) =>
   '<div class="eyebrow">' + (icon ? i(icon, 18) : "") + text + "</div>";
-export const figure = (c, cls = "", loading = "lazy") =>
-  '<img alt="" src="./art/' +
-  c.id +
-  '.webp" width="882" height="438" loading="' +
-  loading +
-  '" class="' +
-  cls +
-  '">';
+export function figure(c, fullSize = false) {
+  if (fullSize)
+    return `<img alt="" src="./art/${c.id}.webp" width="882" height="438" fetchpriority="high">`;
+  return `<img alt="" src="./art/small/${c.id}.webp" width="576" height="287" loading="lazy" decoding="async" fetchpriority="low">`;
+}
 export const tags = (list) =>
   '<div class="tags">' +
   list.map((t) => "<span>" + esc(t) + "</span>").join("") +

@@ -48,7 +48,7 @@ export function chapterCard(c) {
   const completed = count(c);
   return (
     '<article class="chapter-card tile"><div class="cover">' +
-    figure(c, "", "eager") +
+    figure(c) +
     bookmark("chapter/" + c.id) +
     '</div><div class="tile-body">' +
     eyebrow("Chapter " + pad(c.id)) +
@@ -130,7 +130,7 @@ export function homeMarkup() {
     visited = state.recent.length > 0 || state.done.length > 0;
   const year = visited ? byKey.get(next).year : 1;
   const hero =
-    '<section class="hero"><img src="./art/atlas.webp" width="2172" height="724" fetchpriority="high" alt=""><div class="hero-copy">' +
+    '<section class="hero"><picture><source media="(max-width: 740px)" srcset="./art/small/atlas.webp"><img src="./art/atlas.webp" width="2172" height="724" fetchpriority="high" alt=""></picture><div class="hero-copy">' +
     eyebrow("An interactive course", "GraduationCap") +
     '<h1>AI &amp; Machine<br>Learning</h1><p>Learn the theory, write Python, and build models in a four-year course for CS and engineering students.</p><div class="hero-buttons">' +
     link(
@@ -432,7 +432,7 @@ export function chapterMarkup(c) {
     ) +
     actions("chapter/" + c.id) +
     "</div></div>" +
-    figure(c, "", "eager") +
+    figure(c, true) +
     "</section>" +
     '<div class="split chapter-body">' +
     '<section class="panel chapter-prep"><h2>' +

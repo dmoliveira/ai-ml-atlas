@@ -564,7 +564,10 @@ kbd {
   min-height: 386px;
   background: #d8f3e9;
 }
-.hero > img {
+.hero > picture {
+  display: contents;
+}
+.hero picture img {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -1553,7 +1556,7 @@ dialog textarea {
       transparent 76%
     );
   }
-  .hero > img {
+  .hero picture img {
     object-position: 74% 50%;
   }
   .hero p {
@@ -1666,7 +1669,7 @@ dialog textarea {
     min-height: 0;
     border-radius: 19px;
   }
-  .hero > img {
+  .hero picture img {
     top: auto;
     bottom: 0;
     width: 100%;
@@ -1902,7 +1905,7 @@ dialog textarea {
   .hero-copy {
     padding: 22px 21px 229px;
   }
-  .hero > img {
+  .hero picture img {
     height: 224px;
     object-position: 86% 50%;
   }

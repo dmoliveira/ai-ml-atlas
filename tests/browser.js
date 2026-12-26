@@ -589,6 +589,15 @@ print("ALL CASES OK")`;
     await page.setViewportSize({ width, height });
     await visit("", "AI & Machine Learning");
     await checkWidth("Home at " + width);
+    const art = await $(".hero img").evaluate(async (el) => {
+      await el.decode();
+      return el.currentSrc;
+    });
+    assert.equal(
+      art,
+      new URL("art/" + (width <= 740 ? "small/" : "") + "atlas.webp", base)
+        .href,
+    );
   }
   await act("menu");
   await click('#menu [href="./guide/"]');
