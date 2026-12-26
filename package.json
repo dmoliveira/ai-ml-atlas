@@ -1,0 +1,31 @@
+{
+  "name": "ai-ml-atlas",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "node --test tests/*.test.js && python3 tests/exercises.py",
+    "test:browser": "node tests/browser.js",
+    "notebooks": "python3 scripts/notebooks.py",
+    "videos": "node scripts/videos.js"
+  },
+  "dependencies": {
+    "@fontsource-variable/dm-sans": "^6.0.0",
+    "@fontsource-variable/jetbrains-mono": "^6.0.0",
+    "@fontsource-variable/manrope": "^6.0.0",
+    "lucide": "^1.96.0",
+    "pyodide": "^314.0.8"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "playwright": "^1.66.1",
+    "prettier": "^3.10.3",
+    "vite": "^8.4.6"
+  }
+}
