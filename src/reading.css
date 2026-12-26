@@ -1653,3 +1653,50 @@ dialog textarea {
     overflow-wrap: anywhere;
   }
 }
+
+.lab-target > div:first-child {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.lab-target details {
+  margin-top: 15px;
+}
+.lab-target summary {
+  color: var(--accent);
+  font-weight: 700;
+  cursor: pointer;
+}
+.lab-target .reflection {
+  margin-top: 18px;
+  padding: 15px 18px;
+  border-radius: 12px;
+  background: var(--aqua);
+}
+.lab-target .reflection p {
+  margin-top: 6px;
+}
+.goal-status,
+.saved-run .reached {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border-radius: 50px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 680;
+  padding: 5px 11px;
+  background: var(--soft);
+}
+.goal-status.reached,
+.saved-run .reached {
+  color: var(--accent2);
+  background: var(--aqua);
+}
+.saved-run .reached {
+  display: flex;
+  width: max-content;
+  margin-top: 6px;
+}

@@ -1,5 +1,6 @@
 import { byKey, pad } from "../data.js";
 import { state, validControls } from "../study.js";
+import { targets } from "../labs/targets.js";
 import { draw } from "../labs/draw.js";
 import { readings, dataCSV } from "../labs/tables.js";
 import { simulate, fmt } from "../labs/models.js";
@@ -113,6 +114,20 @@ function fillTable(id, model) {
       .join("") +
     "</tbody></table>";
 }
+function goalCard(target) {
+  return (
+    '<section class="panel lab-target"><div><h2>' +
+    i("Target", 21) +
+    ' Lab challenge</h2><span class="goal-status" role="status"></span></div><p>' +
+    esc(target.goal) +
+    "</p><details><summary>Get a hint</summary><p>" +
+    esc(target.hint) +
+    '</p></details><div class="reflection" hidden><b>Compare and explain</b><p>' +
+    esc(target.reflect) +
+    "</p></div></section>"
+  );
+}
+
 function runHistory(c) {
   const runs = state.runs[c.id] ?? [];
   const rows = runs
@@ -126,7 +141,13 @@ function runHistory(c) {
       return (
         '<div class="saved-run"><div><b>' +
         desc +
-        "</b><p>" +
+        "</b>" +
+        (targets[c.id - 1].reached(data, r.values)
+          ? '<span class="reached">' +
+            i("CircleCheck", 15) +
+            " Target reached</span>"
+          : "") +
+        "<p>" +
         Object.entries(data.metrics)
           .map(([k, v]) => esc(k) + " " + esc(fmt(v)))
           .join(" · ") +
@@ -160,6 +181,7 @@ function runHistory(c) {
 }
 export function lab(c, params) {
   const { id, lab: l } = c;
+  const target = targets[id - 1];
   const defaults = l.controls.map((t) => t[4]);
   const requested = params
     .get("v")
@@ -215,7 +237,9 @@ export function lab(c, params) {
     "</div>" +
     button("share-settings", i("Share2", 16) + " Copy settings link", "more") +
     "</div></div>" +
-    '<div class="readouts" role="status"></div></section><div class="lab-details"><div class="stack"><section class="panel"><h2>' +
+    '<div class="readouts" role="status"></div></section><div class="lab-details"><div class="stack">' +
+    goalCard(target) +
+    '<section class="panel"><h2>' +
     i("Compass", 21) +
     " How to read the lab</h2><p>" +
     esc(l.model) +
@@ -248,8 +272,21 @@ export function lab(c, params) {
       "text/csv;charset=utf-8",
     );
   };
+  const status = $(".goal-status"),
+    reflection = $(".reflection");
+  let met;
   function paint() {
     const model = simulate(id, values);
+    const achieved = target.reached(model, values);
+    if (achieved !== met) {
+      met = achieved;
+      status.innerHTML = met
+        ? i("CircleCheck", 16) + " Target reached"
+        : "In progress";
+      status.classList.toggle("reached", met);
+      // Keep the comparison visible while the student tries a second setting.
+      if (met) reflection.hidden = false;
+    }
     draw(canvas, id, model, angle, pitch);
     if (dataset.open && !drag) fillTable(id, model);
     const metrics = Object.entries(model.metrics);
@@ -285,6 +322,7 @@ export function lab(c, params) {
     play.innerHTML = i("Play", 16) + " Play";
     play.setAttribute("aria-pressed", "false");
     $(".readouts").setAttribute("aria-live", "polite");
+    status.setAttribute("aria-live", "polite");
   }
   function update(v, focus = false) {
     stop();
@@ -318,6 +356,7 @@ export function lab(c, params) {
     }
     started = 0;
     $(".readouts").setAttribute("aria-live", "off");
+    status.setAttribute("aria-live", "off");
     frame = requestAnimationFrame(animate);
     play.innerHTML = i("Pause", 16) + " Pause";
     play.setAttribute("aria-pressed", "true");
@@ -388,7 +427,13 @@ export function lab(c, params) {
     if (list.length > 8) list.pop();
     persist();
     $("#run-history").innerHTML = runHistory(c);
-    notify(repeated >= 0 ? "Saved run refreshed" : "Run saved in My learning");
+    notify(
+      met
+        ? "Target reached · Run saved"
+        : repeated >= 0
+          ? "Saved run refreshed"
+          : "Run saved in My learning",
+    );
   };
   $("#run-history").onclick = (e) => {
     const btn = e.target.closest("button");

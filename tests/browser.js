@@ -256,6 +256,9 @@ try {
   await visit("lab/2?v=0.5,1", labs[1].name);
   assert.equal(await $("#out-0").textContent(), "0.5");
   assert.equal(await $(".readouts strong").first().textContent(), "1.125");
+  assert.equal(await $(".goal-status").textContent(), "In progress");
+  await click(".lab-target summary");
+  await entered(".lab-target details p");
   const scene = () => $("#scene").evaluate((c) => c.toDataURL());
   const before = await scene();
   await $("#scene").press("ArrowRight");
@@ -274,6 +277,16 @@ try {
   await entered("#experiment.expanded");
   await page.keyboard.press("Escape");
   assert.equal(await $("#experiment.expanded").count(), 0);
+  await $("#value-0").press("ArrowRight");
+  await $("#value-0").press("ArrowRight");
+  for (let j = 0; j < 4; j++) await $("#value-1").press("ArrowRight");
+  await entered(".goal-status.reached");
+  await entered(".lab-target .reflection");
+  await act("save-run");
+  assert.equal(await $(".saved-run .reached").count(), 1);
+  await click('[data-load="2"]');
+  assert.equal(await $(".goal-status.reached").count(), 0);
+  await entered(".lab-target .reflection");
   const plot = await getFile(() => act("save-plot"), /atlas-lab-02\.png/);
   assert.ok(plot.length > 10000);
   await click("#live-data summary");
@@ -347,7 +360,11 @@ try {
   assert.equal(await $(".study-note p b").count(), 0);
   await click('a[href="#/learning?tab=log"]');
   await entered('a[aria-current="page"][href="#/learning?tab=log"]');
-  assert.equal(await $(".study-note").count(), 2);
+  assert.equal(await $(".study-note").count(), 3);
+  assert.equal(
+    await $(".study-note").filter({ hasText: "Target reached" }).count(),
+    1,
+  );
   await click('a[href="#/learning?tab=saved"]');
   await entered('[data-key="chapter/13"]');
   await click('[data-key="chapter/13"]');

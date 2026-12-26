@@ -39,6 +39,7 @@ import {
   tags,
   resume,
 } from "../ui.js";
+import { targets } from "../labs/targets.js";
 import { fmt, simulate } from "../labs/models.js";
 
 const opts = {
@@ -440,10 +441,18 @@ function labList() {
     runs
       .map(({ id, values, ts }) => {
         const c = chapter(id),
-          metrics = simulate(c.id, values).metrics;
+          model = simulate(c.id, values),
+          metrics = model.metrics,
+          reached = targets[c.id - 1].reached(model, values);
         return (
           '<article class="panel study-note">' +
-          eyebrow("Lab " + pad(c.id) + " · " + date(ts)) +
+          eyebrow(
+            "Lab " +
+              pad(c.id) +
+              " · " +
+              date(ts) +
+              (reached ? " · Target reached" : ""),
+          ) +
           "<h2>" +
           link(
             "lab/" + id + "?v=" + values.join(","),
