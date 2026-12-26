@@ -55,6 +55,37 @@ try {
       console.log(theme, path || "home", r.violations.length, "axe violations");
     }
   }
+  // Both accelerator strings must be readable, even when only the icon fits.
+  for (const platform of ["MacIntel", "Linux x86_64"]) {
+    const context = await browser.newContext({ reducedMotion: "reduce" });
+    const tab = await context.newPage();
+    await tab.addInitScript(
+      (value) => Object.defineProperty(navigator, "platform", { value }),
+      platform,
+    );
+    await tab.goto(server.resolvedUrls.local[0]);
+    await tab.locator(".search-btn").waitFor();
+    for (const width of [1280, 390]) {
+      await tab.setViewportSize({ width, height: 850 });
+      const label =
+        width === 390
+          ? "Search"
+          : platform === "MacIntel"
+            ? "Search ⌘K"
+            : "Search Ctrl K";
+      assert.equal(
+        await tab.getByRole("button", { name: label, exact: true }).count(),
+        1,
+        label,
+      );
+      const result = await new AxeBuilder({ page: tab })
+        .include("#header")
+        .analyze();
+      issues.push(...result.violations.map((v) => [platform, width, v.id]));
+    }
+    await context.close();
+    console.log(platform, 'search names and header checks passed');
+  }
   assert.deepEqual(issues, []);
 } finally {
   await browser.close();

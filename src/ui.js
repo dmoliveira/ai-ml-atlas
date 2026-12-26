@@ -417,11 +417,9 @@ export function shell(route) {
     '</nav><div class="tools">' +
     button(
       "search",
-      i("Search", 18) + "<span>Search</span><kbd>" + shortcut + "</kbd>",
+      i("Search", 18) + "<span>Search</span> <kbd>" + shortcut + "</kbd>",
       "search-btn",
-      'aria-label="Search ' +
-        shortcut +
-        '" title="Search the course" aria-keyshortcuts="Meta+k Control+k"',
+      'title="Search the course" aria-keyshortcuts="Meta+k Control+k"',
     ) +
     iconbtn(
       "theme",
