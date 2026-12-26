@@ -196,7 +196,7 @@ for probes in [1, 2, 3]:
         ),
         experiment(
             "When does a duplicate cost a useful slot?",
-            "Evaluate three rankings against {P, Q}. Count a relevant ID only at its first appearance. Compare reciprocal rank, recall at three and average precision.",
+            "Evaluate four rankings against {P, Q}. Count a relevant ID only at its first appearance. Compare reciprocal rank, recall at three and average precision.",
             """relevant = {"P", "Q"}
 for order in ["PXYQ", "XPQY", "PPXQ", "XYZZ"]:
     seen, precisions = set(), []
