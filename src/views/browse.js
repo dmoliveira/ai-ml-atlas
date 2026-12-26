@@ -434,7 +434,16 @@ export function chapterMarkup(c) {
     "</div></div>" +
     figure(c, "", "eager") +
     "</section>" +
-    '<div class="split"><div class="stack"><section class="panel lesson-list">' +
+    '<div class="split chapter-body">' +
+    '<section class="panel chapter-prep"><h2>' +
+    i("Route", 22) +
+    ' Before you start</h2><p class="prose">' +
+    pre +
+    '</p><div class="peer-start">' +
+    eyebrow("Chapter discussion", "Users") +
+    topicLink(c) +
+    "</div></section>" +
+    '<div class="stack chapter-work"><section class="panel lesson-list">' +
     heading(
       "Lessons",
       '<span class="muted">' + completed + " / 6 complete</span>",
@@ -448,14 +457,7 @@ export function chapterMarkup(c) {
     "</section>" +
     chapterDiscussion(c) +
     "</div>" +
-    '<aside class="stack"><section class="panel"><h2>' +
-    i("Route", 22) +
-    ' Before you start</h2><p class="prose">' +
-    pre +
-    '</p><div class="peer-start">' +
-    eyebrow("Chapter discussion", "Users") +
-    topicLink(c) +
-    "</div></section>" +
+    '<aside class="stack chapter-resources">' +
     reading(c) +
     '<a class="btn outline" href="./reader/' +
     pad(c.id) +

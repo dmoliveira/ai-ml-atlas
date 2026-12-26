@@ -2044,6 +2044,26 @@ dialog textarea {
   }
 }
 
+/* The preparation links precede the lesson list in the narrow layout. */
+@media (min-width: 966px) {
+  .chapter-body {
+    grid-template-areas:
+      "activities prep"
+      "activities resources"
+      "activities .";
+    grid-template-rows: auto auto 1fr;
+  }
+  .chapter-prep {
+    grid-area: prep;
+  }
+  .chapter-resources {
+    grid-area: resources;
+  }
+  .chapter-work {
+    grid-area: activities;
+  }
+}
+
 /* Questions for pairs, shared by the group directory and chapter pages. */
 .peer-directory h2,
 .peer-problem h2 {

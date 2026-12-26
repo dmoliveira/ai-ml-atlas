@@ -319,7 +319,7 @@ document.addEventListener("click", (e) => {
         localStorage.setItem("aiml-atlas-theme", root.dataset.theme);
       } catch {}
       shell(route);
-      $('[data-act="theme"]').focus();
+      $('[data-act="theme"]').focus({ preventScroll: true });
       break;
     }
     case "bookmark": {
@@ -335,7 +335,7 @@ document.addEventListener("click", (e) => {
       if (focussed)
         $$('[data-act="bookmark"]')
           .filter((n) => n.dataset.key === k)
-          [pos]?.focus();
+          [pos]?.focus({ preventScroll: true });
       if (route === "learning") render(true);
       notify(saved ? "Bookmarked in My learning" : "Bookmark removed");
       break;
