@@ -137,6 +137,13 @@ try {
   await click("#speech-toggle");
   assert.ok(await $("audio").evaluate((el) => el.paused));
   await act("bookmark");
+  const expanded = await Promise.all(lessons.map(withSession));
+  await click('.jumps [data-to="walkthrough"]');
+  assert.match(page.url(), /#walkthrough$/);
+  assert.equal(
+    await $("#walkthrough").textContent(),
+    expanded[0].session.example.title,
+  );
   await click('[data-to="code"]');
   async function run(source) {
     if (source !== undefined) await $("#python").fill(source);
@@ -167,7 +174,6 @@ try {
   );
 
   await act("open-experiment");
-  const expanded = await Promise.all(lessons.map(withSession));
   const e = expanded[0].session.experiment;
   assert.equal(await $("#python").inputValue(), e.code);
   assert.match(page.url(), /\?experiment=1$/);
@@ -176,6 +182,13 @@ try {
   assert.equal(await $("#experiment-results tbody tr").count(), e.rows.length);
   const edited = e.code.replace("16, 8", "16, 22");
   assert.match(await run(edited), /6 \| 22 \| 11.2 \| 6/);
+  await click('.jumps [data-to="problem"]');
+  assert.match(page.url(), /\?experiment=1#problem$/);
+  await $("#problem summary").first().click();
+  await page.goBack();
+  assert.match(page.url(), /\?experiment=1$/);
+  assert.equal(await $("#problem details[open]").count(), 1);
+  assert.equal(await $("#python").inputValue(), edited);
   await act("example");
   assert.equal(await $("#python").inputValue(), lessons[0].code);
   await act("experiment");

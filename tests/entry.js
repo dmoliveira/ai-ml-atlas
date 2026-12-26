@@ -156,7 +156,13 @@ try {
   }
   for (const p of [read, page])
     await p.setViewportSize({ width: 320, height: 800 });
-  await read.locator(".jumps a").nth(1).click();
+  await read.locator('.jumps a[href$="#walkthrough"]').click();
+  assert(read.url().endsWith("#walkthrough"));
+  assert((await read.locator("#walkthrough").boundingBox()).y < 170);
+  await read.locator('.jumps a[href$="#problem"]').click();
+  assert(read.url().endsWith("#problem"));
+  assert((await read.locator("#problem").boundingBox()).y < 170);
+  await read.locator('.jumps a[href$="#code"]').click();
   assert(read.url().endsWith("#code"));
   assert((await read.locator("#code").boundingBox()).y < 170);
   console.log(

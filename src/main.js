@@ -243,8 +243,10 @@ export async function render(keepPosition = false) {
         main.innerHTML = `<section class="empty"><h1>${esc(lessonById.get(id).title)}</h1>
           <p>Reload to read the lesson or open <a class="text-link" href="./reader/${pad(lessonById.get(id).chapter)}.html#${id}">the printable edition</a>.</p></section>`;
     }
-    if (["#problem", "#practice", "#read", "#code"].includes(location.hash))
-      $(location.hash)?.scrollIntoView({ block: "start" });
+    if (location.hash)
+      document
+        .getElementById(location.hash.slice(1))
+        ?.scrollIntoView({ block: "start" });
   } else if (byKey.has(path) && kind === "project") project(chapter(id));
   else if (byKey.has(path) && kind === "lab") {
     if (!main.querySelector(".initial.lab-page"))

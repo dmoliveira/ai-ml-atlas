@@ -5,7 +5,7 @@ const paragraphs = (items) =>
   items.map((text) => `<p>${esc(text)}</p>`).join("");
 
 export function studyReading(lesson) {
-  const { goal, theory, example, experiment, problem } = lesson.session;
+  const { theory, example, experiment, problem } = lesson.session;
   const open = staticPage
     ? `<a href="${href("lesson/" + lesson.slug)}#experiment" class="more">Read the experiment</a>`
     : button(
@@ -14,16 +14,15 @@ export function studyReading(lesson) {
         "more",
       );
   return `<div class="study-reading">
-    <p class="study-goal">${i("Target", 21)}<span>${esc(goal)}</span></p>
     <h2>${esc(theory.title)}</h2>
     ${paragraphs(theory.paragraphs)}
-    <h2>${esc(example.title)}</h2>
+    <h2 id="walkthrough">${esc(example.title)}</h2>
     <p>${esc(example.setup)}</p>
     <ol>${example.steps.map((step) => `<li>${esc(step)}</li>`).join("")}</ol>
     <p>${esc(example.insight)}</p>
     <nav class="study-links" aria-label="Apply this lesson">
       <div>${open}<p>${esc(experiment.title)}</p></div>
-      <div><a href="${href("lesson/" + lesson.slug)}#problem" class="more">Solve a problem ${i("ArrowRight", 17)}</a>
+      <div><a href="${href("lesson/" + lesson.slug)}#problem" data-to="problem" class="more">Solve a problem ${i("ArrowRight", 17)}</a>
         <p>${esc(problem.title)}</p></div>
     </nav>
   </div>`;

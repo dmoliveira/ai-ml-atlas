@@ -1,4 +1,5 @@
 import { studyReading, transferProblem } from "./session.js";
+import { href } from "../urls.js";
 import durations from "../data/durations.json" with { type: "json" };
 import { lessonTutorials } from "./tutorials.js";
 import { diagnosis, definition, setupDiagnosis } from "./concepts.js";
@@ -23,6 +24,7 @@ import {
   persist,
   date,
   learningCard,
+  staticPage,
 } from "../ui.js";
 
 const displayTime = (t) =>
@@ -308,6 +310,26 @@ export function chapterNav(l) {
     "</nav>"
   );
 }
+export function lessonNavigation(l) {
+  const path = href("lesson/" + l.slug);
+  const sections = [
+    ["read", "Read"],
+    ["walkthrough", "Walkthrough"],
+    ["code", "Code"],
+    ["practice", "Practice"],
+    ["problem", "Problem"],
+  ];
+  if (!staticPage) sections.push(["notes", "Notes"]);
+  const links = sections.map(
+    ([id, label]) => `<a href="${path}#${id}" data-to="${id}">${label}</a>`,
+  );
+  if (staticPage)
+    links.push(`<a href="./reader/${pad(l.chapter)}.html#${l.slug}">Print</a>`);
+  return `<nav class="jumps" aria-label="In this lesson">${links.join("")}</nav>`;
+}
+export function lessonGoal(l) {
+  return `<p class="study-goal">${i("Target", 21)}<span>${esc(l.session.goal)}</span></p>`;
+}
 export function explanation(l) {
   return (
     '<p class="lead">' +
@@ -319,7 +341,7 @@ export function explanation(l) {
     "</div>" +
     '<div class="worked"><h2>' +
     i("PenLine", 21) +
-    " Worked example</h2><p>" +
+    " First example</h2><p>" +
     esc(l.worked) +
     "</p></div>" +
     definition(l) +
@@ -371,17 +393,9 @@ export function lesson(l, params) {
     "</div><h1>" +
     esc(l.title) +
     "</h1>" +
-    '<div class="jumps">' +
-    [
-      ["read", "Read"],
-      ["code", "Code"],
-      ["practice", "Practice"],
-      ["notes", "Notes"],
-    ]
-      .map(([id, t]) => button("jump", t, "", 'data-to="' + id + '"'))
-      .join("") +
-    "</div>" +
-    '<section id="read">' +
+    lessonNavigation(l) +
+    '<section id="read" tabindex="-1">' +
+    lessonGoal(l) +
     audioPlayer(l) +
     explanation(l) +
     "</section>" +
@@ -430,15 +444,14 @@ export function lesson(l, params) {
   setupQuiz(l);
   setupDrill(l);
   setupDiagnosis(l, params);
-  $$("[data-to]").forEach(
-    (b) =>
-      (b.onclick = () => {
-        const target = $("#" + b.dataset.to);
-        target.setAttribute("tabindex", "-1");
-        target.focus({ preventScroll: true });
-        target.scrollIntoView({ block: "start" });
-      }),
-  );
+  // Same-document links should preserve the selected Python mode and open answers.
+  for (const anchor of $$("[data-to]")) {
+    const target = $("#" + anchor.dataset.to);
+    target.setAttribute("tabindex", "-1");
+    anchor.onclick = () => {
+      anchor.href = location.pathname + location.search + "#" + target.id;
+    };
+  }
   const menu = $('[data-act="chapter-menu"]');
   menu.onclick = () => {
     const open = $(".chapter-side").classList.toggle("open");

@@ -77,7 +77,7 @@ export function setupDiagnosis(l, params) {
         l.concept.explanation;
     };
   }
-  if (params.get("practice") === "diagnosis") {
+  if (params.get("practice") === "diagnosis" && !location.hash) {
     const section = $("#diagnosis");
     requestAnimationFrame(() => {
       if (!section.isConnected) return;

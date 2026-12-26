@@ -2179,15 +2179,14 @@ dialog textarea {
 .study-program {
   overflow-wrap: anywhere;
 }
-.study-reading .study-goal {
+.lesson .study-goal {
   display: flex;
   gap: 12px;
-  margin: 32px 0;
-  padding-block: 20px;
-  border-block: 1px solid var(--line);
+  margin-bottom: 22px;
   color: var(--accent2);
+  font-size: 16px;
   font-weight: 600;
-  line-height: 1.6;
+  line-height: 1.55;
 }
 .study-goal svg {
   margin-top: 3px;
@@ -2305,6 +2304,24 @@ dialog textarea {
   .study-answer .data-grid td {
     padding: 9px 6px;
     font-size: 13px;
+  }
+}
+@media (max-width: 560px) {
+  .jumps {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0 6px;
+    margin-top: 12px;
+  }
+  .jumps a {
+    text-align: center;
+    padding-block: 10px;
+    font-size: 14px;
+  }
+  .lesson .study-goal {
+    font-size: 15px;
+    gap: 9px;
+    margin-bottom: 18px;
   }
 }
 @media (max-width: 520px) {

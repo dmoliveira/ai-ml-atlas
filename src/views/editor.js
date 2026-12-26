@@ -423,7 +423,10 @@ export function setupEditor(l, params, onReport) {
     show();
   };
   select(mode, false);
-  if (openExercise || openExperiment)
+  if (
+    (openExercise || openExperiment) &&
+    (!location.hash || location.hash === "#experiment")
+  )
     requestAnimationFrame(() => {
       if (section.isConnected) show();
     });

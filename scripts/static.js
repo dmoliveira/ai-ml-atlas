@@ -4,7 +4,6 @@ import {
   observations,
   transferProblem,
 } from "../src/views/session.js";
-import { href } from "../src/urls.js";
 import { lessonTutorials, tutorialsMarkup } from "../src/views/tutorials.js";
 import { tutorialMarkup } from "../src/views/tutorial.js";
 import { casesMarkup, caseMarkup } from "../src/views/cases.js";
@@ -29,7 +28,12 @@ import {
 } from "../src/views/browse.js";
 import { diagnosis, glossaryMarkup } from "../src/views/concepts.js";
 import { projectMarkup } from "../src/views/studio.js";
-import { chapterNav, explanation } from "../src/views/lesson.js";
+import {
+  chapterNav,
+  explanation,
+  lessonGoal,
+  lessonNavigation,
+} from "../src/views/lesson.js";
 import { walkthrough, calculationSteps } from "../src/views/lab.js";
 import { targets } from "../src/labs/targets.js";
 import { simulate, fmt } from "../src/labs/models.js";
@@ -51,11 +55,9 @@ function lessonText(l) {
     <article class="lesson initial" data-lesson="${esc(l.slug)}">
     <div class="topline">${eyebrow("Lesson " + pad(l.no) + " of 06 · Year " + c.year)}</div>
     <h1>${esc(l.title)}</h1>
-    <nav class="jumps" aria-label="In this lesson">
-      ${["Read", "Code", "Practice"].map((label) => `<a href="${href("lesson/" + l.slug)}#${label.toLowerCase()}">${label}</a>`).join("")}
-      <a href="./reader/${pad(c.id)}.html#${l.slug}">Print</a>
-    </nav>
+    ${lessonNavigation(l)}
     <section id="read">
+      ${lessonGoal(l)}
       <div class="listen"><audio controls preload="none" aria-label="Listen to the introduction" src="./audio/${l.slug}.mp3"></audio></div>
       ${explanation(l)}
     </section>
