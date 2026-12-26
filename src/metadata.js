@@ -151,9 +151,10 @@ function describe(key) {
       lab + " · Interactive lab",
       c.lab.question + " Try the controls and follow the worked calculation.",
     ];
-  if (kind === "project") return [project + " · Python project", c.brief];
+  if (kind === "project")
+    return [project + " · Python project", c.projectDescription];
   const l = lessonById.get(slug);
-  return [l.concept.term + " · Python lesson", l.concept.definition];
+  return [l.concept.title, l.concept.definition];
 }
 function trail(key) {
   const item = byKey.get(key);

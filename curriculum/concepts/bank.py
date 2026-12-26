@@ -1,3 +1,4 @@
+from .titles import LESSONS
 from .foundations import DATA, MATH, EVALUATION, SEARCH
 from .machine_learning import REGRESSION, CLASSIFICATION, ENSEMBLES, UNSUPERVISED
 from .deep_learning import NETWORKS, VISION, SEQUENCES, LANGUAGE
@@ -24,5 +25,5 @@ SOURCES = {
 
 
 def lookup(number, slug):
-    return {**CHAPTERS[number - 1][slug], "source": SOURCES.get(slug),
+    return {**CHAPTERS[number - 1][slug], "source": SOURCES.get(slug), "title": LESSONS[slug],
             "reverse": bool(sum(ord(c) for c in slug) % 2)}

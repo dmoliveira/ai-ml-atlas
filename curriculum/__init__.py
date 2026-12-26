@@ -6,6 +6,7 @@ from .outcomes import OUTCOMES
 from .addresses import paths
 from .coding import exercises
 from .concepts.bank import lookup
+from .concepts.titles import PROJECTS
 from .capstones import CAPSTONES
 
 
@@ -26,7 +27,8 @@ def chapters():
         for lesson in fields["lessons"]:
             lesson["exercise"] = coding[lesson["slug"]]
             lesson["concept"] = lookup(number, lesson["slug"])
-        yield dict(id=number, paths=paths(number), observed=observed, extension=extension, year=(number - 1) // 4 + 1,
+        yield dict(id=number, paths=paths(number), projectDescription=PROJECTS[number-1],
+                   observed=observed, extension=extension, year=(number - 1) // 4 + 1,
                    semester=(number - 1) // 2 + 1,
                    capstone=CAPSTONES[number // 2 - 1] if number % 2 == 0 else None,
                    **{k: fields[k] for k in (
