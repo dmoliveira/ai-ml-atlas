@@ -1,0 +1,25 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.485
+Start with two device families. The longer row
+
+00:00:03.485 --> 00:00:06.971
+represents more examples, so it dominates combined recall.
+
+00:00:06.971 --> 00:00:10.285
+A sensor change lowers scores in the smaller family. More
+
+00:00:10.285 --> 00:00:13.600
+of its real faults now fall below the cutoff.
+
+00:00:13.600 --> 00:00:16.541
+Overall recall still looks far better than the
+
+00:00:16.541 --> 00:00:19.483
+smaller group’s rate. Check both gates before release.
+
+00:00:19.483 --> 00:00:23.512
+Lowering the threshold may recover recall. This batch contains
+
+00:00:23.512 --> 00:00:27.541
+no healthy devices, so measure false alarms before rollout.

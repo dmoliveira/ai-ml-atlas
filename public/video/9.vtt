@@ -1,0 +1,25 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.920
+Each hidden unit waits for its input to turn
+
+00:00:02.920 --> 00:00:05.840
+positive. At the far left all three are silent.
+
+00:00:05.840 --> 00:00:08.931
+The first unit switches on. Its output increases at
+
+00:00:08.931 --> 00:00:12.021
+a constant rate, forming one side of a peak.
+
+00:00:12.021 --> 00:00:15.069
+Past zero, the middle unit subtracts twice its
+
+00:00:15.069 --> 00:00:18.117
+activation. That turns the rising line downward.
+
+00:00:18.117 --> 00:00:21.464
+When the last unit switches on, the slopes
+
+00:00:21.464 --> 00:00:24.811
+cancel. Three simple bends produced a triangular response.

@@ -1,0 +1,25 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.093
+The rover begins at the bottom left. Values start at zero.
+
+00:00:04.093 --> 00:00:08.187
+The star rewards arrival and the cross ends a failed episode.
+
+00:00:08.187 --> 00:00:11.427
+Two sweeps send the reward information two steps backward.
+
+00:00:11.427 --> 00:00:14.667
+Distant states still cannot see the goal value.
+
+00:00:14.667 --> 00:00:17.981
+After eight sweeps the start reflects a complete route.
+
+00:00:17.981 --> 00:00:21.296
+The arrows choose moves using the current values.
+
+00:00:21.296 --> 00:00:24.696
+With a smaller discount, distant rewards count much less. Compare
+
+00:00:24.696 --> 00:00:28.096
+the start value with the value near the star.

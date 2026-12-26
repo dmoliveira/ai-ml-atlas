@@ -1,0 +1,25 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.325
+A thin line is our entire compressed representation.
+
+00:00:03.325 --> 00:00:06.651
+Each dot drops perpendicularly onto that line.
+
+00:00:06.651 --> 00:00:09.805
+Rotate the projection axis. The points spread along
+
+00:00:09.805 --> 00:00:12.960
+the line and the reconstruction distances shrink.
+
+00:00:12.960 --> 00:00:16.040
+Point along the long direction of the cloud. A
+
+00:00:16.040 --> 00:00:19.120
+single coordinate now retains most of its energy.
+
+00:00:19.120 --> 00:00:21.965
+Increase the scatter. A second component would now
+
+00:00:21.965 --> 00:00:24.811
+capture more of the variation left behind.

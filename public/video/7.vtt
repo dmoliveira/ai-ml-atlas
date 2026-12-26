@@ -1,0 +1,25 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.867
+Start from a constant predictor. The remaining vertical errors
+
+00:00:02.867 --> 00:00:05.733
+are the targets for the next small tree.
+
+00:00:05.733 --> 00:00:08.792
+One decision stump cuts the axis in two.
+
+00:00:08.792 --> 00:00:11.851
+Each side corrects half of its average residual.
+
+00:00:11.851 --> 00:00:14.717
+The sum of several simple splits creates a staircase.
+
+00:00:14.717 --> 00:00:17.584
+Each round is fitted after the previous one.
+
+00:00:17.584 --> 00:00:21.261
+More aggressive corrections can fit small fluctuations. Check
+
+00:00:21.261 --> 00:00:24.939
+separate validation data before adding more trees.

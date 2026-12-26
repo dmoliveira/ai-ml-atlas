@@ -1,0 +1,25 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.784
+The orange arrow is a search query. Each endpoint
+
+00:00:03.784 --> 00:00:07.568
+represents a document. The three closest directions are highlighted.
+
+00:00:07.568 --> 00:00:11.373
+Switch from cosine to raw inner product. Long vectors now
+
+00:00:11.373 --> 00:00:15.179
+have an advantage, even when the direction is less similar.
+
+00:00:15.179 --> 00:00:18.387
+Rotate the query. The highest scoring document changes
+
+00:00:18.387 --> 00:00:21.595
+as the query moves across the collection.
+
+00:00:21.595 --> 00:00:24.675
+Normalize again. Compare the ranked identifiers to
+
+00:00:24.675 --> 00:00:27.755
+see which matches depended on magnitude.

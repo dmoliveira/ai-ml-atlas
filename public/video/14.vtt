@@ -1,0 +1,25 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.613
+The original data forms a circle. Its noisy version is on
+
+00:00:03.613 --> 00:00:07.227
+the left and the reconstructed points are on the right.
+
+00:00:07.227 --> 00:00:10.648
+Reduce the signal fraction. The circle is harder to see,
+
+00:00:10.648 --> 00:00:14.069
+but a good noise estimate still recovers its shape.
+
+00:00:14.069 --> 00:00:17.629
+The remaining signal is tiny. Dividing by its
+
+00:00:17.629 --> 00:00:21.189
+amplitude magnifies the very same noise prediction error.
+
+00:00:21.189 --> 00:00:24.621
+An exact noise estimate restores the circle. Real models
+
+00:00:24.621 --> 00:00:28.053
+must learn that estimate without seeing the answer.

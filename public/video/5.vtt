@@ -1,0 +1,22 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.037
+Begin with a nearly flat line. Each dashed
+
+00:00:03.037 --> 00:00:06.075
+segment connects an observation to its predicted height.
+
+00:00:06.075 --> 00:00:08.781
+Increase the slope. The longest residuals on the
+
+00:00:08.781 --> 00:00:11.488
+right shrink, and the squared error falls.
+
+00:00:11.488 --> 00:00:16.325
+Keep rotating. The line now overshoots and many residuals change sign.
+
+00:00:16.325 --> 00:00:19.629
+Use the intercept to shift every prediction equally.
+
+00:00:19.629 --> 00:00:22.933
+Seek small residuals with no obvious pattern.

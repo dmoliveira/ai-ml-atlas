@@ -1,0 +1,25 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.379
+The query takes the label of one nearest
+
+00:00:03.379 --> 00:00:06.757
+observation. Small islands can form around unusual points.
+
+00:00:06.757 --> 00:00:09.955
+Ask five neighbors instead. The outlined circle reaches
+
+00:00:09.955 --> 00:00:13.152
+the farthest voter and the boundary changes.
+
+00:00:13.152 --> 00:00:16.595
+Move the query across the boundary. The
+
+00:00:16.595 --> 00:00:20.037
+highlighted connections identify exactly which examples voted.
+
+00:00:20.037 --> 00:00:23.363
+A wide neighborhood smooths local details. Compare the
+
+00:00:23.363 --> 00:00:26.688
+vote counts before trusting a confident region.

@@ -1,0 +1,25 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.931
+Seven daily counts start close together. Compare the
+
+00:00:02.931 --> 00:00:05.861
+forecast line with the mean and median.
+
+00:00:05.861 --> 00:00:09.016
+Lift just the final count. The mean follows the
+
+00:00:09.016 --> 00:00:12.171
+outlier, while the middle observation stays in place.
+
+00:00:12.171 --> 00:00:15.176
+Move the forecast toward the mean. Squared error
+
+00:00:15.176 --> 00:00:18.181
+rewards this move more than absolute error does.
+
+00:00:18.181 --> 00:00:20.749
+Return to the median. The best constant depends
+
+00:00:20.749 --> 00:00:23.317
+on how much a large miss costs.

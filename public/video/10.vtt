@@ -1,0 +1,25 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.347
+The yellow frame marks a three by three patch.
+
+00:00:03.347 --> 00:00:06.693
+Multiply corresponding entries by the kernel and add.
+
+00:00:06.693 --> 00:00:10.552
+On constant brightness the positive and negative columns cancel.
+
+00:00:10.552 --> 00:00:14.411
+Moving the patch changes a single highlighted output.
+
+00:00:14.411 --> 00:00:17.960
+Rotate the edge detector. A horizontal change in brightness
+
+00:00:17.960 --> 00:00:21.509
+now creates a strong response along the top.
+
+00:00:21.509 --> 00:00:24.728
+Switch to the average filter. Positive coefficients preserve
+
+00:00:24.728 --> 00:00:27.947
+a bright interior while smoothing its edges.

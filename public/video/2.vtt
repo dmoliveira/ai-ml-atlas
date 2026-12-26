@@ -1,0 +1,25 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.037
+The orange point starts high on a bowl. The
+
+00:00:03.037 --> 00:00:06.075
+slope is twice as sensitive along the second axis.
+
+00:00:06.075 --> 00:00:09.176
+Eight small gradient steps bring the point closer. Notice
+
+00:00:09.176 --> 00:00:12.277
+how slowly the last part of the path shrinks.
+
+00:00:12.277 --> 00:00:15.720
+A larger step crosses the valley, then converges.
+
+00:00:15.720 --> 00:00:19.163
+Crossing the minimum once does not imply instability.
+
+00:00:19.163 --> 00:00:22.307
+Above a learning rate of one, the second coordinate
+
+00:00:22.307 --> 00:00:25.451
+grows in magnitude. Watch the loss rise again.

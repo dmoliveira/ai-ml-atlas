@@ -1,0 +1,25 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.589
+The vertical line is a cutoff. Only
+
+00:00:02.589 --> 00:00:05.179
+readings on its right trigger an inspection.
+
+00:00:05.179 --> 00:00:07.939
+Lowering the cutoff catches more faults, but
+
+00:00:07.939 --> 00:00:10.699
+some healthy machines now trigger an alarm.
+
+00:00:10.699 --> 00:00:14.259
+Suppose a missed fault costs eight times as much as a
+
+00:00:14.259 --> 00:00:17.819
+false alarm. The same decisions now have a different price.
+
+00:00:17.819 --> 00:00:21.048
+Try a more sensitive threshold. Use total cost and
+
+00:00:21.048 --> 00:00:24.277
+the confusion matrix together to defend your choice.
