@@ -1,3 +1,4 @@
+import catalog from "./data/tutorial-index.json" with { type: "json" };
 import units from "./data/course.json" with { type: "json" };
 import { labs } from "./labs/catalog.js";
 export const repo = "https://github.com/dmoliveira/ai-ml-atlas";
@@ -30,6 +31,11 @@ export const semesters = chapters
 export const lessons = chapters.flatMap((c) => c.lessons);
 export const lessonById = new Map(lessons.map((l) => [l.slug, l]));
 export const chapter = (id) => chapters[+id - 1];
+export const tutorials = catalog.map((t) => ({
+  ...t,
+  key: "tutorial/" + t.slug,
+}));
+export const tutorialById = new Map(tutorials.map((t) => [t.slug, t]));
 export const items = chapters.flatMap((c) =>
   [
     {
@@ -82,6 +88,17 @@ export const items = chapters.flatMap((c) =>
     },
   ].map((a) => ({ ...a, year: c.year, id: c.id })),
 );
+for (const t of tutorials) {
+  items.push({
+    type: "Library tutorial",
+    key: t.key,
+    id: t.chapter,
+    year: chapter(t.chapter).year,
+    title: t.title,
+    description: t.library + " · Python notebook",
+    more: [t.slug, t.summary, t.alt].join(" "),
+  });
+}
 export const byKey = new Map(items.map((item) => [item.key, item]));
 export function normalize(text) {
   return text

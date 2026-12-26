@@ -1,4 +1,4 @@
-import { chapters, site } from "./data.js";
+import { chapters, tutorials, site } from "./data.js";
 
 // Saved records refer to stable keys. Never infer new URLs from editable titles.
 export const routes = new Map([["", ""]]);
@@ -10,6 +10,7 @@ for (const name of [
   "community",
   "glossary",
   "case-studies",
+  "tutorials",
   "learning",
   "review",
 ])
@@ -20,6 +21,7 @@ for (const c of chapters) {
   for (const l of c.lessons)
     routes.set("lesson/" + l.slug, "lessons/" + l.slug + "/");
 }
+for (const t of tutorials) routes.set(t.key, "tutorials/" + t.slug + "/");
 const reverse = new Map([...routes].map(([key, value]) => [value, key]));
 if (routes.size !== reverse.size) throw Error("Duplicate public URLs");
 export const personal = new Set(["learning", "review"]);

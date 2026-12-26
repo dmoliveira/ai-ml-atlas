@@ -24,7 +24,11 @@ const first = lessons[0].slug;
 const day = 86400000;
 test("All lessons and lab links resolve in the right year and chapter", () => {
   assert.equal(chapters.length, 16);
-  assert.equal(items.length, 160);
+  assert.equal(items.length, 170);
+  assert.equal(
+    findItems("numpy broadcasting")[0].key,
+    "tutorial/numpy-broadcasting",
+  );
   assert.equal(findItems("kv cache")[0].key, "case/12");
   assert.equal(findItems("Simpson’s paradox")[0].key, "case/1");
   assert.equal(byKey.size, items.length);
@@ -105,6 +109,7 @@ test("Export and restore preserve notes, bookmarks, reviews, milestones and runs
   s.coding = [first];
   s.capstones = [1, 8];
   s.cases = [1, 16];
+  s.tutorials = ["numpy-broadcasting"];
   s.notes[first] = "User text </textarea> λ & π";
   s.milestones = ["1:0", "16:2"];
   answer(s, first, "number", true, 3, 1234);
@@ -121,6 +126,8 @@ test("Invalid versions, study IDs, timestamps, controls and unsafe field names f
     { version: 3 },
     { coding: ["unknown"] },
     { cases: ["1"] },
+    { tutorials: ["unknown"] },
+    { tutorials: [1] },
     { cases: [0] },
     { cases: [17] },
     { capstones: ["1"] },
@@ -152,7 +159,7 @@ test("Invalid versions, study IDs, timestamps, controls and unsafe field names f
 test("Earlier study backups gain empty activity records without losing progress", () => {
   const record = fresh();
   record.done.push(first);
-  const { coding, capstones, diagnosed, cases, ...legacy } = record;
+  const { coding, capstones, diagnosed, cases, tutorials, ...legacy } = record;
   assert.deepEqual(parseRecord(JSON.stringify(legacy)), record);
 });
 
@@ -241,10 +248,12 @@ test("A diagnosis survives an unrelated edit in another tab and a backup", () =>
     b = fresh();
   a.diagnosed.push(first);
   a.cases.push(8);
+  b.tutorials.push("numpy-broadcasting");
   b.notes[first] = "Keep the evaluation independent.";
   const next = mergeEdits(earlier, a, b);
   assert.deepEqual(next.diagnosed, [first]);
   assert.deepEqual(next.cases, [8]);
+  assert.deepEqual(next.tutorials, ["numpy-broadcasting"]);
   assert.equal(next.notes[first], b.notes[first]);
   assert.deepEqual(parseRecord(JSON.stringify(next)), next);
 });

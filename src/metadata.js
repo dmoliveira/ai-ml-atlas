@@ -1,8 +1,19 @@
-import { chapters, chapter, lessonById, byKey, site } from "./data.js";
+import {
+  tutorialById,
+  chapters,
+  chapter,
+  lessonById,
+  byKey,
+  site,
+} from "./data.js";
 import { routes, personal, absolute } from "./urls.js";
 import { esc } from "./ui.js";
 
 const pages = {
+  tutorials: [
+    "Python machine learning tutorials for ten libraries",
+    "Practice NumPy, pandas, SciPy, scikit-learn, PyTorch and more. Follow three steps, check the output and download a runnable notebook for each Python library.",
+  ],
   "case-studies": [
     "16 AI and machine learning case studies in Python",
     "Run small Python experiments on data leakage, model evaluation, transformer memory and more. Compare results, inspect the evidence and decide what to do.",
@@ -141,6 +152,10 @@ function describe(key) {
   if (pages[key]) return pages[key];
   const [kind, slug] = key.split("/"),
     c = chapter(byKey.get(key).id);
+  if (kind === "tutorial") {
+    const t = tutorialById.get(slug);
+    return [t.title, t.summary];
+  }
   const [name, lab, project] = titles[c.id - 1];
   if (kind === "chapter")
     return [
@@ -168,6 +183,7 @@ function trail(key) {
   const path = [["", "Home"]];
   if (kind === "lesson" || kind === "chapter")
     path.push(["curriculum", "Curriculum"]);
+  if (kind === "tutorial") path.push(["tutorials", "Python tutorials"]);
   if (kind === "case") path.push(["case-studies", "Case studies"]);
   if (kind === "project") path.push(["projects", "Projects"]);
   if (kind === "lab") path.push(["labs", "Labs"]);
@@ -234,16 +250,23 @@ export function metadata(key) {
     return { title, description, indexable: false };
   const item = byKey.get(key),
     url = absolute(key);
-  const image = site + "art/" + (item?.id ?? "atlas") + ".webp";
+  const tutorial = key.startsWith("tutorial/")
+    ? tutorialById.get(key.split("/")[1])
+    : null;
+  const image = tutorial
+    ? site + "plots/tutorials/" + tutorial.slug + ".png"
+    : site + "art/" + (item?.id ?? "atlas") + ".webp";
   return {
     title,
     description,
     indexable: true,
     url,
     image,
-    imageAlt: item
-      ? chapter(item.id).title + " chapter illustration"
-      : "A field robot reads a book above an alpine lake",
+    imageAlt: tutorial
+      ? tutorial.alt
+      : item
+        ? chapter(item.id).title + " chapter illustration"
+        : "A field robot reads a book above an alpine lake",
     type: item ? "article" : "website",
     schema: schema(key, label, description, url, image),
   };

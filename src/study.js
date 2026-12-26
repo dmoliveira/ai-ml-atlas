@@ -1,6 +1,7 @@
 import {
   byKey,
   lessonById,
+  tutorialById,
   chapter,
   chapters,
   lessons,
@@ -22,6 +23,7 @@ export function fresh() {
     coding: [],
     diagnosed: [],
     cases: [],
+    tutorials: [],
     capstones: [],
     recent: [],
     notes: {},
@@ -78,6 +80,7 @@ export function parseRecord(input) {
   for (const [field, allowed] of Object.entries({
     coding: validLesson,
     diagnosed: validLesson,
+    tutorials: (s) => typeof s === "string" && tutorialById.has(s),
     cases: (n) => chapters.some((c) => c.id === n),
     capstones: (n) => semesters.some((s) => s.id === n),
   })) {
@@ -165,6 +168,7 @@ export function mergeEdits(before, local, latest) {
     "coding",
     "diagnosed",
     "cases",
+    "tutorials",
     "solved",
     "capstones",
     "milestones",

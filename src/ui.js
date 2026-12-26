@@ -375,6 +375,7 @@ export const itemIcon = {
   Lab: "FlaskConical",
   Project: "FolderCode",
   "Case study": "ChartSpline",
+  "Library tutorial": "Braces",
 };
 export function reading(c) {
   return (
@@ -418,6 +419,8 @@ export function headerMarkup(route) {
         project: "projects",
         case: "projects",
         "case-studies": "projects",
+        tutorial: "projects",
+        tutorials: "projects",
         review: "learning",
         guide: "curriculum",
         glossary: "curriculum",
@@ -486,6 +489,7 @@ export function headerMarkup(route) {
     link("guide", "Study guide") +
     link("glossary", "Glossary") +
     link("case-studies", "Case studies") +
+    link("tutorials", "Python tutorials") +
     "</nav>" +
     '<div id="storage-warning" role="status" ' +
     (isTemporary() ? "" : "hidden") +
@@ -504,6 +508,7 @@ export function footerMarkup() {
     link("guide", "Study guide") +
     link("glossary", "Glossary") +
     link("case-studies", "Case studies") +
+    link("tutorials", "Python tutorials") +
     '<a href="./reader/">Read &amp; print</a>' +
     link("community", "Community") +
     '<a href="./sitemap.xml">Sitemap</a>' +
