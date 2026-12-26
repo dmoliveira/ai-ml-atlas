@@ -1,0 +1,22 @@
+"""Course authors write one Python module per chapter. No build dependencies."""
+from pathlib import Path
+import runpy
+
+
+def L(slug, title, lead, why, rule, worked, code, try_it, check, drills):
+    """The first choice is correct. The client permutes choices before display."""
+    question, right, other, third, reason = check
+    return dict(slug=slug, title=title, lead=lead, why=why, rule=rule, worked=worked,
+                code=code.strip() + "\n", tryIt=try_it, question=question,
+                choices=[right, other, third], reason=reason, drills=drills)
+
+
+def chapters():
+    for file in sorted(Path(__file__).parent.glob("[0-9][0-9]_*.py")):
+        fields = runpy.run_path(str(file))
+        number = int(file.name[:2])
+        yield dict(id=number, year=(number - 1) // 4 + 1,
+                   semester=(number - 1) // 2 + 1,
+                   **{k: fields[k] for k in (
+                       "title", "summary", "libraries", "requires", "reading",
+                       "project", "brief", "milestones", "lessons")})

@@ -13,7 +13,11 @@
     "test": "node --test tests/*.test.js && python3 tests/exercises.py",
     "test:browser": "node tests/browser.js",
     "notebooks": "python3 scripts/notebooks.py",
-    "videos": "node scripts/videos.js"
+    "videos": "node scripts/videos.js",
+    "predev": "python3 scripts/course.py",
+    "prebuild": "python3 scripts/course.py",
+    "pretest": "python3 scripts/course.py",
+    "prevideos": "python3 scripts/course.py"
   },
   "dependencies": {
     "@fontsource-variable/dm-sans": "^6.0.0",
