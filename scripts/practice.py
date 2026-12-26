@@ -32,7 +32,7 @@ def practice_book(c, add):
     add("import math\n\n" + getsource(matches) + "\n" + getsource(check), True)
     for j, lesson in enumerate(c["lessons"], 1):
         t = lesson["exercise"]
-        url = "https://dmoliveira.github.io/ai-ml-atlas/#/lesson/" + lesson["slug"] + "?exercise=1"
+        url = "https://dmoliveira.github.io/ai-ml-atlas/lessons/" + lesson["slug"] + "/?exercise=1"
         add(f"## {j}. {lesson['title']}\n\n{t['goal']}\n\n"
             f"[Open this exercise on the course site]({url})\n\n"
             f"<details><summary>Hint</summary>\n\n{t['hint']}\n\n</details>")

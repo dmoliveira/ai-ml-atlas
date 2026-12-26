@@ -35,8 +35,8 @@ def notebook(c, practice=False):
         return book
 
     i = c["id"]
-    add(f"# {i:02} · {c['title']}\n\n{c['summary']}\n\n[Chapter]({site}#/chapter/{i}) · "
-        f"[Live lab]({site}#/lab/{i}) · [Project]({site}#/project/{i})\n\n"
+    add(f"# {i:02} · {c['title']}\n\n{c['summary']}\n\n[Chapter]({site}{c['paths']['chapter']}) · "
+        f"[Live lab]({site}{c['paths']['lab']}) · [Project]({site}{c['paths']['project']})\n\n"
         "The first six experiments use the Python standard library. Predict each result before running it. "
         "Use the cells in order for the project. Save a copy for your work.")
     for j, lesson in enumerate(c["lessons"], 1):
@@ -46,7 +46,7 @@ def notebook(c, practice=False):
         prompt, result, reason = lesson["drills"][0]
         add(f"**Change one thing**\n\n{lesson['tryIt']}\n\n**Check your reasoning**\n\n{prompt}\n\n"
             f"<details><summary>Worked answer</summary>\n\n{reason} Answer = {result:g}.\n\n</details>\n\n"
-            f"[More practice]({site}#/lesson/{lesson['slug']})")
+            f"[More practice]({site}lessons/{lesson['slug']}/)")
     add(f"## Project · {c['project']}\n\n{c['brief']}\n\n" +
         "\n".join(f"{j}. {task}" for j, task in enumerate(c["milestones"], 1)) +
         "\n\nInstall missing packages in your own notebook kernel. The next cell is commented out by default. "

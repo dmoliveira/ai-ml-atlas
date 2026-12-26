@@ -1,13 +1,13 @@
 # Semester 1 · A forecast that admits uncertainty
 
-[Open this investigation on AI/ML Atlas](https://dmoliveira.github.io/ai-ml-atlas/#/guide?semester=1)
+[Open this investigation on AI/ML Atlas](https://dmoliveira.github.io/ai-ml-atlas/guide/?semester=1)
 
 How much does a weekday calendar help a bike station plan for the morning rush, and how often does the true count fall outside your forecast band?
 
 ## Starting material
 
-- [Project 01 · Forecast a bike station](https://dmoliveira.github.io/ai-ml-atlas/#/project/1) ([Python](https://dmoliveira.github.io/ai-ml-atlas/python/01.py), [notebook](https://dmoliveira.github.io/ai-ml-atlas/notebooks/01.ipynb))
-- [Project 02 · Tune a sensor by gradient descent](https://dmoliveira.github.io/ai-ml-atlas/#/project/2) ([Python](https://dmoliveira.github.io/ai-ml-atlas/python/02.py), [notebook](https://dmoliveira.github.io/ai-ml-atlas/notebooks/02.ipynb))
+- [Project 01 · Forecast a bike station](https://dmoliveira.github.io/ai-ml-atlas/projects/bike-demand-forecast/) ([Python](https://dmoliveira.github.io/ai-ml-atlas/python/01.py), [notebook](https://dmoliveira.github.io/ai-ml-atlas/notebooks/01.ipynb))
+- [Project 02 · Tune a sensor by gradient descent](https://dmoliveira.github.io/ai-ml-atlas/projects/gradient-descent-sensor-calibration/) ([Python](https://dmoliveira.github.io/ai-ml-atlas/python/02.py), [notebook](https://dmoliveira.github.io/ai-ml-atlas/notebooks/02.ipynb))
 
 ## Week 13 · Plan before looking at test outcomes
 

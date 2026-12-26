@@ -1,13 +1,13 @@
 # Semester 3 · Three classifiers, two sets of units
 
-[Open this investigation on AI/ML Atlas](https://dmoliveira.github.io/ai-ml-atlas/#/guide?semester=3)
+[Open this investigation on AI/ML Atlas](https://dmoliveira.github.io/ai-ml-atlas/guide/?semester=3)
 
 Can a change of measurement units alter a classifier’s ranking or the reliability of its probabilities?
 
 ## Starting material
 
-- [Project 05 · Estimate a server’s power draw](https://dmoliveira.github.io/ai-ml-atlas/#/project/5) ([Python](https://dmoliveira.github.io/ai-ml-atlas/python/05.py), [notebook](https://dmoliveira.github.io/ai-ml-atlas/notebooks/05.ipynb))
-- [Project 06 · Classify interlocking moons](https://dmoliveira.github.io/ai-ml-atlas/#/project/6) ([Python](https://dmoliveira.github.io/ai-ml-atlas/python/06.py), [notebook](https://dmoliveira.github.io/ai-ml-atlas/notebooks/06.ipynb))
+- [Project 05 · Estimate a server’s power draw](https://dmoliveira.github.io/ai-ml-atlas/projects/server-power-regression/) ([Python](https://dmoliveira.github.io/ai-ml-atlas/python/05.py), [notebook](https://dmoliveira.github.io/ai-ml-atlas/notebooks/05.ipynb))
+- [Project 06 · Classify interlocking moons](https://dmoliveira.github.io/ai-ml-atlas/projects/classifying-moons/) ([Python](https://dmoliveira.github.io/ai-ml-atlas/python/06.py), [notebook](https://dmoliveira.github.io/ai-ml-atlas/notebooks/06.ipynb))
 
 ## Week 13 · Plan before looking at test outcomes
 

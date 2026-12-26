@@ -1,13 +1,13 @@
 # Semester 4 · Is compression worth its cost?
 
-[Open this investigation on AI/ML Atlas](https://dmoliveira.github.io/ai-ml-atlas/#/guide?semester=4)
+[Open this investigation on AI/ML Atlas](https://dmoliveira.github.io/ai-ml-atlas/guide/?semester=4)
 
 Can a lower-dimensional sensor representation speed up a boosted model without losing predictive signal?
 
 ## Starting material
 
-- [Project 07 · Benchmark tree ensembles](https://dmoliveira.github.io/ai-ml-atlas/#/project/7) ([Python](https://dmoliveira.github.io/ai-ml-atlas/python/07.py), [notebook](https://dmoliveira.github.io/ai-ml-atlas/notebooks/07.ipynb))
-- [Project 08 · Map the shapes of digits](https://dmoliveira.github.io/ai-ml-atlas/#/project/8) ([Python](https://dmoliveira.github.io/ai-ml-atlas/python/08.py), [notebook](https://dmoliveira.github.io/ai-ml-atlas/notebooks/08.ipynb))
+- [Project 07 · Benchmark tree ensembles](https://dmoliveira.github.io/ai-ml-atlas/projects/xgboost-vs-random-forest/) ([Python](https://dmoliveira.github.io/ai-ml-atlas/python/07.py), [notebook](https://dmoliveira.github.io/ai-ml-atlas/notebooks/07.ipynb))
+- [Project 08 · Map the shapes of digits](https://dmoliveira.github.io/ai-ml-atlas/projects/clustering-handwritten-digits/) ([Python](https://dmoliveira.github.io/ai-ml-atlas/python/08.py), [notebook](https://dmoliveira.github.io/ai-ml-atlas/notebooks/08.ipynb))
 
 ## Week 13 · Plan before looking at test outcomes
 

@@ -1,13 +1,13 @@
 # Semester 7 · Evidence before an answer
 
-[Open this investigation on AI/ML Atlas](https://dmoliveira.github.io/ai-ml-atlas/#/guide?semester=7)
+[Open this investigation on AI/ML Atlas](https://dmoliveira.github.io/ai-ml-atlas/guide/?semester=7)
 
 Can a retrieval system tell when a plausible-looking passage fails to answer the question?
 
 ## Starting material
 
-- [Project 13 · Build a searchable course index](https://dmoliveira.github.io/ai-ml-atlas/#/project/13) ([Python](https://dmoliveira.github.io/ai-ml-atlas/python/13.py), [notebook](https://dmoliveira.github.io/ai-ml-atlas/notebooks/13.ipynb))
-- [Project 14 · Denoise a ring of points](https://dmoliveira.github.io/ai-ml-atlas/#/project/14) ([Python](https://dmoliveira.github.io/ai-ml-atlas/python/14.py), [notebook](https://dmoliveira.github.io/ai-ml-atlas/notebooks/14.ipynb))
+- [Project 13 · Build a searchable course index](https://dmoliveira.github.io/ai-ml-atlas/projects/faiss-search-index/) ([Python](https://dmoliveira.github.io/ai-ml-atlas/python/13.py), [notebook](https://dmoliveira.github.io/ai-ml-atlas/notebooks/13.ipynb))
+- [Project 14 · Denoise a ring of points](https://dmoliveira.github.io/ai-ml-atlas/projects/diffusion-denoising/) ([Python](https://dmoliveira.github.io/ai-ml-atlas/python/14.py), [notebook](https://dmoliveira.github.io/ai-ml-atlas/notebooks/14.ipynb))
 
 ## Week 13 · Plan before looking at test outcomes
 

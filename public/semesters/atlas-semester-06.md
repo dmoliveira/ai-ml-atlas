@@ -1,13 +1,13 @@
 # Semester 6 · The price of longer context
 
-[Open this investigation on AI/ML Atlas](https://dmoliveira.github.io/ai-ml-atlas/#/guide?semester=6)
+[Open this investigation on AI/ML Atlas](https://dmoliveira.github.io/ai-ml-atlas/guide/?semester=6)
 
 Does a longer history pay for its memory cost in a recurrent or attention-based forecaster?
 
 ## Starting material
 
-- [Project 11 · Forecast an hourly load curve](https://dmoliveira.github.io/ai-ml-atlas/#/project/11) ([Python](https://dmoliveira.github.io/ai-ml-atlas/python/11.py), [notebook](https://dmoliveira.github.io/ai-ml-atlas/notebooks/11.ipynb))
-- [Project 12 · Teach a tiny transformer a grammar](https://dmoliveira.github.io/ai-ml-atlas/#/project/12) ([Python](https://dmoliveira.github.io/ai-ml-atlas/python/12.py), [notebook](https://dmoliveira.github.io/ai-ml-atlas/notebooks/12.ipynb))
+- [Project 11 · Forecast an hourly load curve](https://dmoliveira.github.io/ai-ml-atlas/projects/gru-load-forecast/) ([Python](https://dmoliveira.github.io/ai-ml-atlas/python/11.py), [notebook](https://dmoliveira.github.io/ai-ml-atlas/notebooks/11.ipynb))
+- [Project 12 · Teach a tiny transformer a grammar](https://dmoliveira.github.io/ai-ml-atlas/projects/train-a-tiny-bert/) ([Python](https://dmoliveira.github.io/ai-ml-atlas/python/12.py), [notebook](https://dmoliveira.github.io/ai-ml-atlas/notebooks/12.ipynb))
 
 ## Week 13 · Plan before looking at test outcomes
 

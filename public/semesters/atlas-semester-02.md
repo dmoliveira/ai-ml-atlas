@@ -1,13 +1,13 @@
 # Semester 2 · A rover that can change its mind
 
-[Open this investigation on AI/ML Atlas](https://dmoliveira.github.io/ai-ml-atlas/#/guide?semester=2)
+[Open this investigation on AI/ML Atlas](https://dmoliveira.github.io/ai-ml-atlas/guide/?semester=2)
 
 When travel times change during a delivery, is replanning worth the extra search?
 
 ## Starting material
 
-- [Project 03 · Audit a fault detector](https://dmoliveira.github.io/ai-ml-atlas/#/project/3) ([Python](https://dmoliveira.github.io/ai-ml-atlas/python/03.py), [notebook](https://dmoliveira.github.io/ai-ml-atlas/notebooks/03.ipynb))
-- [Project 04 · Route a delivery rover](https://dmoliveira.github.io/ai-ml-atlas/#/project/4) ([Python](https://dmoliveira.github.io/ai-ml-atlas/python/04.py), [notebook](https://dmoliveira.github.io/ai-ml-atlas/notebooks/04.ipynb))
+- [Project 03 · Audit a fault detector](https://dmoliveira.github.io/ai-ml-atlas/projects/data-leakage-fault-detection/) ([Python](https://dmoliveira.github.io/ai-ml-atlas/python/03.py), [notebook](https://dmoliveira.github.io/ai-ml-atlas/notebooks/03.ipynb))
+- [Project 04 · Route a delivery rover](https://dmoliveira.github.io/ai-ml-atlas/projects/astar-route-planning/) ([Python](https://dmoliveira.github.io/ai-ml-atlas/python/04.py), [notebook](https://dmoliveira.github.io/ai-ml-atlas/notebooks/04.ipynb))
 
 ## Week 13 · Plan before looking at test outcomes
 

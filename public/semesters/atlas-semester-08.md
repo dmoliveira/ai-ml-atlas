@@ -1,13 +1,13 @@
 # Semester 8 · A release decision in simulation
 
-[Open this investigation on AI/ML Atlas](https://dmoliveira.github.io/ai-ml-atlas/#/guide?semester=8)
+[Open this investigation on AI/ML Atlas](https://dmoliveira.github.io/ai-ml-atlas/guide/?semester=8)
 
 Should a learned rover policy keep operating if its actuators start slipping?
 
 ## Starting material
 
-- [Project 15 · Teach a rover to reach a goal](https://dmoliveira.github.io/ai-ml-atlas/#/project/15) ([Python](https://dmoliveira.github.io/ai-ml-atlas/python/15.py), [notebook](https://dmoliveira.github.io/ai-ml-atlas/notebooks/15.ipynb))
-- [Project 16 · Write a release audit](https://dmoliveira.github.io/ai-ml-atlas/#/project/16) ([Python](https://dmoliveira.github.io/ai-ml-atlas/python/16.py), [notebook](https://dmoliveira.github.io/ai-ml-atlas/notebooks/16.ipynb))
+- [Project 15 · Teach a rover to reach a goal](https://dmoliveira.github.io/ai-ml-atlas/projects/rover-q-learning/) ([Python](https://dmoliveira.github.io/ai-ml-atlas/python/15.py), [notebook](https://dmoliveira.github.io/ai-ml-atlas/notebooks/15.ipynb))
+- [Project 16 · Write a release audit](https://dmoliveira.github.io/ai-ml-atlas/projects/model-release-audit/) ([Python](https://dmoliveira.github.io/ai-ml-atlas/python/16.py), [notebook](https://dmoliveira.github.io/ai-ml-atlas/notebooks/16.ipynb))
 
 ## Week 13 · Plan before looking at test outcomes
 

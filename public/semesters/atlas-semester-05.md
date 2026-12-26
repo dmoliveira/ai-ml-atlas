@@ -1,13 +1,13 @@
 # Semester 5 · A model card for shifted digits
 
-[Open this investigation on AI/ML Atlas](https://dmoliveira.github.io/ai-ml-atlas/#/guide?semester=5)
+[Open this investigation on AI/ML Atlas](https://dmoliveira.github.io/ai-ml-atlas/guide/?semester=5)
 
 Can a single training change make a digit reader more robust to a shifted camera?
 
 ## Starting material
 
-- [Project 09 · Learn an exclusive OR boundary](https://dmoliveira.github.io/ai-ml-atlas/#/project/9) ([Python](https://dmoliveira.github.io/ai-ml-atlas/python/09.py), [notebook](https://dmoliveira.github.io/ai-ml-atlas/notebooks/09.ipynb))
-- [Project 10 · Recognize handwritten digits](https://dmoliveira.github.io/ai-ml-atlas/#/project/10) ([Python](https://dmoliveira.github.io/ai-ml-atlas/python/10.py), [notebook](https://dmoliveira.github.io/ai-ml-atlas/notebooks/10.ipynb))
+- [Project 09 · Learn an exclusive OR boundary](https://dmoliveira.github.io/ai-ml-atlas/projects/pytorch-xor/) ([Python](https://dmoliveira.github.io/ai-ml-atlas/python/09.py), [notebook](https://dmoliveira.github.io/ai-ml-atlas/notebooks/09.ipynb))
+- [Project 10 · Recognize handwritten digits](https://dmoliveira.github.io/ai-ml-atlas/projects/pytorch-digit-classifier/) ([Python](https://dmoliveira.github.io/ai-ml-atlas/python/10.py), [notebook](https://dmoliveira.github.io/ai-ml-atlas/notebooks/10.ipynb))
 
 ## Week 13 · Plan before looking at test outcomes
 

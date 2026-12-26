@@ -11,63 +11,63 @@
 </p>
 <p align="center">
   <a href="https://github.com/dmoliveira/ai-ml-atlas/actions/workflows/pages.yml"><img alt="Course checks and deployment" src="https://github.com/dmoliveira/ai-ml-atlas/actions/workflows/pages.yml/badge.svg"></a>
-  <a href="https://dmoliveira.github.io/ai-ml-atlas/#/curriculum"><img alt="96 lessons" src="https://img.shields.io/badge/lessons-96-006e63"></a>
+  <a href="https://dmoliveira.github.io/ai-ml-atlas/curriculum/"><img alt="96 lessons" src="https://img.shields.io/badge/lessons-96-006e63"></a>
   <a href="public/notebooks"><img alt="32 Python notebooks" src="https://img.shields.io/badge/Python-32_notebooks-296791?logo=python&amp;logoColor=white"></a>
   <a href="LICENSE"><img alt="License MIT" src="https://img.shields.io/badge/license-MIT-356b49"></a>
 </p>
 
-How many bikes will students borrow tomorrow? [Start with three numbers](https://dmoliveira.github.io/ai-ml-atlas/#/lesson/first-model) and run your first forecast in a browser. By the end of the course you can train a small transformer, benchmark a vector index and decide whether a model should ship.
+How many bikes will students borrow tomorrow? [Start with three numbers](https://dmoliveira.github.io/ai-ml-atlas/lessons/first-model/) and run your first forecast in a browser. By the end of the course you can train a small transformer, benchmark a vector index and decide whether a model should ship.
 
-**Free, self-paced and open source.** Follow the [eight-semester study guide](https://dmoliveira.github.io/ai-ml-atlas/#/guide) alongside a degree, or jump directly into a project. The lessons need no installation, account, GPU or API key.
+**Free, self-paced and open source.** Follow the [eight-semester study guide](https://dmoliveira.github.io/ai-ml-atlas/guide/) alongside a degree, or jump directly into a project. The lessons need no installation, account, GPU or API key.
 
-**[Read and print the chapters](https://dmoliveira.github.io/ai-ml-atlas/reader/index.html)** · **[Download the offline course (37 MB ZIP)](https://dmoliveira.github.io/ai-ml-atlas/ai-ml-atlas-offline.zip)**
+**[Read and print the chapters](https://dmoliveira.github.io/ai-ml-atlas/reader/)** · **[Download the offline course (37 MB ZIP)](https://dmoliveira.github.io/ai-ml-atlas/ai-ml-atlas-offline.zip)**
 
 Unzip the entire folder and open `index.html`. The reading edition includes the 96 lessons, answer keys, worked lab calculations, 96 narrated introductions, 16 captioned videos, 32 notebooks, Python projects and eight semester worksheets. Reading and playback work offline without JavaScript. Install Jupyter and any project libraries before disconnecting if you plan to run code.
 
 ## 🧑‍💻 Write your first model
 
-[Complete the forecast function](https://dmoliveira.github.io/ai-ml-atlas/#/lesson/first-model?exercise=1). Can your function handle one observation, three observations and a fractional average? Run the tests, inspect any differences and open a hint if you get stuck.
+[Complete the forecast function](https://dmoliveira.github.io/ai-ml-atlas/lessons/first-model/?exercise=1). Can your function handle one observation, three observations and a fractional average? Run the tests, inspect any differences and open a hint if you get stuck.
 
-The [96 coding exercises](https://dmoliveira.github.io/ai-ml-atlas/#/learning?tab=code) include 297 visible test cases and a worked solution for each function. Add your own edge cases. Passing the examples is a starting point for reasoning about correctness.
+The [96 coding exercises](https://dmoliveira.github.io/ai-ml-atlas/learning/?tab=code) include 297 visible test cases and a worked solution for each function. Add your own edge cases. Passing the examples is a starting point for reasoning about correctness.
 
 For offline study, download a [practice notebook](public/notebooks/practice) for any chapter. Each has six exercises with the same checks and runs in a standard Python 3 Jupyter kernel. [Try the first one in Colab](https://colab.research.google.com/github/dmoliveira/ai-ml-atlas/blob/main/public/notebooks/practice/01.ipynb).
 
 ## 🔬 Try an experiment
 
-| [Rotate a loss surface](https://dmoliveira.github.io/ai-ml-atlas/#/lab/2?v=0.65,8) | [Look inside attention](https://dmoliveira.github.io/ai-ml-atlas/#/lab/12?v=3,1,0) |
+| [Rotate a loss surface](https://dmoliveira.github.io/ai-ml-atlas/labs/gradient-descent-3d/?v=0.65,8) | [Look inside attention](https://dmoliveira.github.io/ai-ml-atlas/labs/attention-mask/?v=3,1,0) |
 | --- | --- |
-| [![Teal 3D objective with an orange starting point](public/video/2.webp)](https://dmoliveira.github.io/ai-ml-atlas/#/lab/2?v=0.65,8) | [![Token attention heatmap and the selected row](public/video/12.webp)](https://dmoliveira.github.io/ai-ml-atlas/#/lab/12?v=3,1,0) |
+| [![Teal 3D objective with an orange starting point](public/video/2.webp)](https://dmoliveira.github.io/ai-ml-atlas/labs/gradient-descent-3d/?v=0.65,8) | [![Token attention heatmap and the selected row](public/video/12.webp)](https://dmoliveira.github.io/ai-ml-atlas/labs/attention-mask/?v=3,1,0) |
 | Keep eight steps. Increase the learning rate from 0.65 to 1.05. Which coordinate stops converging first? | Select “sees” and turn on the causal mask. Where does the weight assigned to future tokens go? |
 
-Each of the [16 labs](https://dmoliveira.github.io/ai-ml-atlas/#/labs) has live controls, a numerical table, a short narrated video with captions, four replayable settings and a challenge. Three labs have rotatable 3D scenes.
+Each of the [16 labs](https://dmoliveira.github.io/ai-ml-atlas/labs/) has live controls, a numerical table, a short narrated video with captions, four replayable settings and a challenge. Three labs have rotatable 3D scenes.
 
-Try to get [gradient descent](https://dmoliveira.github.io/ai-ml-atlas/#/lab/2) below 0.001 loss in five steps. Open **Show the math** to follow the calculation for your settings. Save a successful run, double-check the CSV in pandas, or download the plot and a Markdown explanation including a link to reproduce your result.
+Try to get [gradient descent](https://dmoliveira.github.io/ai-ml-atlas/labs/gradient-descent-3d/) below 0.001 loss in five steps. Open **Show the math** to follow the calculation for your settings. Save a successful run, double-check the CSV in pandas, or download the plot and a Markdown explanation including a link to reproduce your result.
 
 ## 🗺️ Choose a route
 
 | Year | Four chapters | A project to try |
 | --- | --- | --- |
-| [1 · Foundations](https://dmoliveira.github.io/ai-ml-atlas/#/curriculum?year=1) | Python and data, linear algebra and probability, evaluation, classical AI search | [Audit a fault detector](https://dmoliveira.github.io/ai-ml-atlas/#/project/3). How does the score change when every test device is new? |
-| [2 · Machine learning](https://dmoliveira.github.io/ai-ml-atlas/#/curriculum?year=2) | Regression, classification, trees and boosting, clustering and dimensionality reduction | [Benchmark tree ensembles](https://dmoliveira.github.io/ai-ml-atlas/#/project/7). Compare a tree, a forest and XGBoost on identical splits. |
-| [3 · Deep learning](https://dmoliveira.github.io/ai-ml-atlas/#/curriculum?year=3) | Neural networks, computer vision, time series and sequences, transformers | [Train a tiny BERT model](https://dmoliveira.github.io/ai-ml-atlas/#/project/12). Remove the informative context and test it again. |
-| [4 · Advanced AI](https://dmoliveira.github.io/ai-ml-atlas/#/curriculum?year=4) | Retrieval and vector search, generative models, reinforcement learning, responsible ML systems | [Build a FAISS index](https://dmoliveira.github.io/ai-ml-atlas/#/project/13). Compare retrieval relevance with approximate search fidelity. |
+| [1 · Foundations](https://dmoliveira.github.io/ai-ml-atlas/curriculum/?year=1) | Python and data, linear algebra and probability, evaluation, classical AI search | [Audit a fault detector](https://dmoliveira.github.io/ai-ml-atlas/projects/data-leakage-fault-detection/). How does the score change when every test device is new? |
+| [2 · Machine learning](https://dmoliveira.github.io/ai-ml-atlas/curriculum/?year=2) | Regression, classification, trees and boosting, clustering and dimensionality reduction | [Benchmark tree ensembles](https://dmoliveira.github.io/ai-ml-atlas/projects/xgboost-vs-random-forest/). Compare a tree, a forest and XGBoost on identical splits. |
+| [3 · Deep learning](https://dmoliveira.github.io/ai-ml-atlas/curriculum/?year=3) | Neural networks, computer vision, time series and sequences, transformers | [Train a tiny BERT model](https://dmoliveira.github.io/ai-ml-atlas/projects/train-a-tiny-bert/). Remove the informative context and test it again. |
+| [4 · Advanced AI](https://dmoliveira.github.io/ai-ml-atlas/curriculum/?year=4) | Retrieval and vector search, generative models, reinforcement learning, responsible ML systems | [Build a FAISS index](https://dmoliveira.github.io/ai-ml-atlas/projects/faiss-search-index/). Compare retrieval relevance with approximate search fidelity. |
 
 ### 🎓 Finish a semester with a project
 
 Spend six weeks on each of two chapters. Use the next two weeks to test a prediction and review a classmate’s result. Each [semester worksheet](public/semesters) includes an experiment, a comparison, a reporting template, a peer-review question and a ten-point rubric. Negative results can earn full credit.
 
-- [Semester 1](https://dmoliveira.github.io/ai-ml-atlas/#/guide?semester=1) asks how a holiday changes a bike station’s forecast errors and interval coverage.
-- [Semester 4](https://dmoliveira.github.io/ai-ml-atlas/#/guide?semester=4) asks whether compressing a sensor array is worth the latency cost.
-- [Semester 8](https://dmoliveira.github.io/ai-ml-atlas/#/guide?semester=8) asks when an actuator fault should trigger a rollback in a simulated rover.
+- [Semester 1](https://dmoliveira.github.io/ai-ml-atlas/guide/?semester=1) asks how a holiday changes a bike station’s forecast errors and interval coverage.
+- [Semester 4](https://dmoliveira.github.io/ai-ml-atlas/guide/?semester=4) asks whether compressing a sensor array is worth the latency cost.
+- [Semester 8](https://dmoliveira.github.io/ai-ml-atlas/guide/?semester=8) asks when an actuator fault should trigger a rollback in a simulated rover.
 
 ### 🧠 Make an idea stick
 
 1. **Predict.** Read or listen to a short explanation, trace the worked example and predict the output.
 2. **Change one thing.** Run real Python in the page, edit it and explain what changed. Then write your own function, answer a concept question and work through one of four numerical variants.
-3. **Revisit.** Solve a numerical problem to schedule a [review](https://dmoliveira.github.io/ai-ml-atlas/#/review). A missed or revealed answer stays due. Correct reviews gradually extend the interval.
-4. **Build.** Run a [chapter project](https://dmoliveira.github.io/ai-ml-atlas/#/projects), reproduce the reference plot and test a change. Each semester ends with an open challenge and a peer review.
+3. **Revisit.** Solve a numerical problem to schedule a [review](https://dmoliveira.github.io/ai-ml-atlas/review/). A missed or revealed answer stays due. Correct reviews gradually extend the interval.
+4. **Build.** Run a [chapter project](https://dmoliveira.github.io/ai-ml-atlas/projects/), reproduce the reference plot and test a change. Each semester ends with an open challenge and a peer review.
 
-Use **⌘K / Ctrl+K** to search. Bookmark a chapter, lesson, experiment or project. [My learning](https://dmoliveira.github.io/ai-ml-atlas/#/learning) keeps completed lessons, passed exercises, solved checks, review dates, notes, project milestones, completed semester challenges and the last eight saved runs per lab in your browser.
+Use **⌘K / Ctrl+K** to search. Bookmark a chapter, lesson, experiment or project. [My learning](https://dmoliveira.github.io/ai-ml-atlas/learning/) keeps completed lessons, passed exercises, solved checks, review dates, notes, project milestones, completed semester challenges and the last eight saved runs per lab in your browser.
 
 > [!TIP]
 > Export your JSON record before switching devices, browsers or sites, or clearing local data. Import previews the counts before replacing the current record. Keep that file private. Python drafts live in the current tab and are excluded from backups. Download your code to keep it. Offline notebook results stay in the notebook. When editing the same note in two tabs, the last edit wins.

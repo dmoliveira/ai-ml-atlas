@@ -14,14 +14,14 @@ FOLDER = ROOT / "public" / "semesters"
 
 def worksheet(number, units, study):
     links = "\n".join(
-        f"- [Project {c['id']:02} · {c['project']}]({BASE}#/project/{c['id']}) "
+        f"- [Project {c['id']:02} · {c['project']}]({BASE}{c['paths']['project']}) "
         f"([Python]({BASE}python/{c['id']:02}.py), "
         f"[notebook]({BASE}notebooks/{c['id']:02}.ipynb))"
         for c in units
     )
     return f"""# Semester {number} · {study['title']}
 
-[Open this investigation on AI/ML Atlas]({BASE}#/guide?semester={number})
+[Open this investigation on AI/ML Atlas]({BASE}guide/?semester={number})
 
 {study['question']}
 
