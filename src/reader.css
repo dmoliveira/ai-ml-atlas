@@ -297,6 +297,17 @@ aside p:last-child {
 header .pill {
   font-size: 0.95rem;
 }
+.experiment-data {
+  table-layout: fixed;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 510px) {
+  .experiment-data th,
+  .experiment-data td {
+    font-size: 0.82rem;
+    padding-inline: 0.32rem;
+  }
+}
 table {
   border-collapse: collapse;
   width: 100%;

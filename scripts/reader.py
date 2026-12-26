@@ -117,8 +117,42 @@ Open a Markdown worksheet with any text editor.</p>
 <dl>{glossary}</dl></section>""", root)
 
 
+def study_session(item):
+    session = item.get("session")
+    if not session:
+        return "", "", ""
+    theory, example = session["theory"], session["example"]
+    activity, task = session["experiment"], session["problem"]
+    slug = item["slug"]
+    paragraphs = "".join(f"<p>{esc(text)}</p>" for text in theory["paragraphs"])
+    solutions = "".join(f"<p>{esc(text)}</p>" for text in task["solution"])
+    headings = "".join(f'<th scope="col">{esc(col)}</th>' for col in activity["columns"])
+    rows = "".join(
+        f'<tr><th scope="row">{esc(row[0])}</th>'
+        + "".join(f"<td>{esc(cell)}</td>" for cell in row[1:]) + "</tr>"
+        for row in activity["rows"]
+    )
+    study = f"""<p><b>{esc(session['goal'])}</b></p>
+<h3>{esc(theory['title'])}</h3>{paragraphs}
+<h3>{esc(example['title'])}</h3><p>{esc(example['setup'])}</p>
+{ordered(map(esc, example["steps"]))}<p>{esc(example['insight'])}</p>"""
+    prompts = f"""<h3>{esc(activity['title'])}</h3><p>{esc(activity['predict'])}</p>
+{pre(activity['code'])}<p>{esc(activity['change'])}</p>
+<h3 id="problem-{slug}">{esc(task['title'])}</h3><p>{esc(task['prompt'])}</p>
+<p><b>Hint</b> {esc(task['hint'])}</p>
+<p class="online">{a('#answer-'+slug, 'Compare your results and check the solution')}</p>"""
+    answers = f"""<h4 id="answer-{slug}">{esc(activity['title'])}</h4>
+<table class="experiment-data"><caption>Reference run</caption>
+<thead><tr>{headings}</tr></thead><tbody>{rows}</tbody></table>
+<p>{esc(activity['interpretation'])}</p>
+<h4>{esc(task['title'])}</h4>{solutions}
+<p class="online">{a('#problem-'+slug, 'Back to this problem')}</p>"""
+    return study, prompts, answers
+
+
 def lesson(item, number, idx, references):
     slug = item["slug"]
+    study, prompts, extra_answers = study_session(item)
     task = item["exercise"]
     concept = item["concept"]
     options = concept["repairs"][::-1] if concept["reverse"] else concept["repairs"]
@@ -136,8 +170,10 @@ def lesson(item, number, idx, references):
 <h3>Worked example</h3><p>{esc(item['worked'])}</p>
 <aside><strong>{esc(concept['term'])}</strong><p>{esc(concept['definition'])}</p>
 {a('index.html#glossary','Full glossary')}</aside>
+{study}
 <h3>Predict the output</h3>{pre(item["code"])}
 <p>{esc(item['tryIt'])}</p>
+{prompts}
 <h3>Write a function</h3><p>{esc(task['goal'])}</p>{pre(task["starter"])}
 <strong>Test your return values</strong>{ordered(cases,"cases")}
 <p><strong>Hint</strong> {esc(task['hint'])}</p>
@@ -157,6 +193,7 @@ def lesson(item, number, idx, references):
 <p><strong>Correction {1+int(concept["reverse"])} · {esc(concept['repairs'][0])}</strong> {esc(concept['explanation'])}</p>
 <p>Connect with {a(destination, label)}.</p>
 <strong>One working implementation</strong>{pre(task['solution'])}
+{extra_answers}
 <p class="online">{a('#'+slug,'Back to this lesson')}</p></article>"""
     return content, answers
 
