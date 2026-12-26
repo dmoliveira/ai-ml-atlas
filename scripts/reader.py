@@ -259,6 +259,7 @@ def workshop(t, references):
 def chapter(c, lab, count, references):
     n = c["id"]
     items = c["lessons"]
+    q = c["discussion"]
     sections, keys = zip(*(lesson(item, i+1, (n-1)*6+i, references) for i,item in enumerate(items)))
     guides = [t for t in TUTORIALS if t["chapter"] == n]
     topics = "".join(a("#"+t["slug"], t["library"]+" tutorial") for t in guides)
@@ -271,21 +272,30 @@ def chapter(c, lab, count, references):
         neighbors.append(a(f"{n+1:02}.html", "Next chapter →"))
     return wrap(c["title"], f"""<div class="hero"><div>
 <p class="tag">Year {c['year']} · Chapter {n:02}</p><h1>{esc(c['title'])}</h1>
-<p class="intro">{esc(c['summary'])}</p></div><img src="../art/{n}.webp" alt=""></div>
+<p class="intro">{esc(q['goal'])}</p></div><img src="../art/{n}.webp" alt=""></div>
 <nav id="contents" aria-label="Chapter contents"><div><h2>In this chapter</h2>
 {ordered((a('#'+item['slug'],item['title']) for item in items),'grid')}
-<div class="actions">{a('#lab','Visual lab')}{a('#project','Project')}{a('#case-study','Case study')}{topics}{a('#answers','Answer key')}
+<div class="actions">{a('#lab','Visual lab')}{a('#project','Project')}{a('#case-study','Case study')}{a('#discussion','Discussion')}{topics}{a('#answers','Answer key')}
 {a(URL+paths(n)['chapter'],'Interactive chapter ↗')}</div></div></nav>
 {''.join(sections)}
 {experiment(n,lab)}
 {project(c)}
 {case_study(c, references)}
+<section class="unit" id="discussion"><p class="tag">Discuss with a classmate</p>
+<h2>{esc(q['title'])}</h2>
+<p><b>First round</b> · {esc(q['prompt'])}</p>
+<p><b>Change one assumption</b> · {esc(q['change'])}</p>
+<p>Write down your answers independently. Compare your steps before looking at the key.</p>
+<div class="actions">{a('#discussion-answer','Check both answers')}{a('#'+q['focus'],'Review the lesson')}{a('#contents','Chapter contents')}</div></section>
 {''.join(problem for problem, answer in workshops)}
 <section class="unit solutions" id="answers"><h2>Answer key</h2>
 <p>Compare your reasoning as well as your results. Try a new input that would expose a mistake in a plausible implementation.</p>
 {''.join(keys)}
 <div id="case-answer"><h3>Case study · {esc(c['caseStudy']['topic'])}</h3>
 <p>{esc(c['caseStudy']['answer'])}</p>{a('#case-study','Back to the case study')}</div>
+<div id="discussion-answer"><h3>Discussion · {esc(q['title'])}</h3>
+<p>{esc(q['reasoning'])}</p><p><b>After the change</b> · {esc(q['result'])}</p>
+{a('#discussion','Back to the discussion')}</div>
 {''.join(answer for problem, answer in workshops)}</section>
 <nav class="last" aria-label="Other chapters">{''.join(neighbors)}</nav>""", unit=c)
 
