@@ -317,6 +317,7 @@ td {
 td {
   text-align: right;
 }
+.tutorial-solution,
 #case-answer,
 .solutions article + article {
   margin-top: 2rem;

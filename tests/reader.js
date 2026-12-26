@@ -49,6 +49,13 @@ try {
   assert.ok(page.url().endsWith("#key-first-model"));
   await page.locator("header .identity").click();
   await page.locator(".entry").first().waitFor();
+  assert.equal(await page.locator("#tutorials li").count(), 10);
+  await page
+    .locator('#tutorials a[href="12.html#transformers-padding-mask"]')
+    .click();
+  await page.locator('#transformers-padding-mask a[href^="#answer-"]').click();
+  assert.ok(page.url().endsWith("#answer-transformers-padding-mask"));
+  await page.locator("header .identity").click();
   assert.equal(await page.locator("#glossary dt").count(), 96);
   await page.locator('#glossary a[href="12.html#attention"]').click();
   assert.ok(page.url().endsWith("12.html#attention"));

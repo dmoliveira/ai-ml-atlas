@@ -10,6 +10,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from curriculum import chapters
+from curriculum.tutorials.bank import TUTORIALS
 from curriculum.addresses import paths
 from scripts.assets import PUBLIC, OUTPUT, materials
 
@@ -84,6 +85,7 @@ def index(units, root=False):
 {a(f'{reading}{n:02}.html#case-study',c['caseStudy']['topic'])} ·
 {a(f'{media}notebooks/practice/{n:02}.ipynb','Practice notebook')}</p>
 </section>""")
+    tutorial_links = ordered(a(reading+f"{t['chapter']:02}.html#"+t["slug"],t["title"]) for t in TUTORIALS)
     terms = sorted((l["concept"]["term"], l["concept"]["definition"], c["id"], l["slug"])
                    for c in units for l in c["lessons"])
     glossary = "".join(f'<dt>{a(reading+f"{n:02}.html#"+slug, name)}</dt><dd>{esc(text)}</dd>'
@@ -98,10 +100,13 @@ Try the problems on paper, then check the answer key at the end of each chapter.
 The larger experiments need their {a(media+'python/requirements-all.txt','Python packages')} installed in advance.
 The online course adds live controls, a Python editor, bookmarks and progress tracking.
 The reader does not change your online record.</p></aside>
-<nav aria-label="Guide"><a href="#chapters">16 chapters</a><a href="#semesters">8 semester challenges</a><a href="#glossary">Glossary</a>
-<a href="{URL}{PACK}">Download offline ZIP · 37.5 MB ↗</a>
+<nav aria-label="Guide"><a href="#chapters">16 chapters</a><a href="#tutorials">Python tutorials</a><a href="#semesters">8 semester challenges</a><a href="#glossary">Glossary</a>
+<a href="{URL}{PACK}">Download offline ZIP · 38.1 MB ↗</a>
 <a href="{URL}guide/">Interactive study guide ↗</a></nav>
 <div id="chapters" class="chapters">{''.join(cards)}</div>
+<section id="tutorials" class="unit"><h2>Python library tutorials</h2>
+<p>Follow each program in three steps with printed results. Download a notebook or script for your own experiments. These examples need their listed Python packages.</p>
+{tutorial_links}</section>
 <section id="semesters" class="unit"><h2>Semester challenges</h2>
 <p>Work through two chapters over twelve weeks. Allow two more weeks to test one question and review the evidence.
 Open a Markdown worksheet with any text editor.</p>
@@ -217,10 +222,46 @@ def case_study(c, references):
 </section>"""
 
 
+def workshop(t, references):
+    name = t["slug"]
+    source, address = t["source"]
+    links = " · ".join(a(*references[s]) for s in t["lessons"])
+    steps = "".join(f"""<h3>{i}. {esc(step['title'])}</h3>
+<p>{esc(step['intro'])}</p>{pre(step['code'])}
+<p><b>Reference output</b></p>{pre(step['output'], 'math')}<p>{esc(step['explain'])}</p>"""
+                    for i, step in enumerate(t["steps"], 1))
+    install = "python -m pip install " + " ".join(f'"{dep}"' for dep in t["packages"])
+    problem = f"""<section class="unit" id="{name}">
+<p class="tag">Python tutorial · {esc(t['library'])}</p><h2>{esc(t['title'])}</h2>
+<p>{esc(t['lead'])}</p><aside><b>{esc(t['rule'])}</b></aside>
+<figure><img src="../plots/tutorials/{name}.png" alt="{esc(t['alt'])}" loading="lazy"></figure>
+<p>Review · {links}</p>
+<div class="actions">{a(f'../notebooks/tutorials/{name}.ipynb','Notebook')}
+{a(f'../python/tutorials/{name}.py','Python script')}{a(URL+'tutorials/'+name+'/','Online tutorial ↗')}</div>
+<h3>Set up the experiment</h3>
+<p>Use a Python 3.12 environment. Install the packages before going offline and run the steps in order.</p>
+{pre(install)}{steps}
+<aside><b>What to watch for</b><p>{esc(t['caution'])}</p></aside>
+<h3>Check your understanding</h3><p>{esc(t['question'])}</p>
+{ordered(map(esc, t['choices']))}
+<h3>Try a change</h3><p>{esc(t['challenge'])}</p>
+<p>{a('#answer-'+name,'Check your reasoning')} · {a(address,source)}</p>
+</section>"""
+    answer = f"""<div class="tutorial-solution" id="answer-{name}">
+<h3>{esc(t['library'])} · {esc(t['title'])}</h3>
+<p>Choice {1+t['answer']}. {esc(t['feedback'])}</p>
+{pre(t['change'])}{pre(t['expected'],'math')}<p>{esc(t['why'])}</p>
+{a('#'+name,'Back to the tutorial')}</div>"""
+    return problem, answer
+
+
 def chapter(c, lab, count, references):
     n = c["id"]
     items = c["lessons"]
     sections, keys = zip(*(lesson(item, i+1, (n-1)*6+i, references) for i,item in enumerate(items)))
+    guides = [t for t in TUTORIALS if t["chapter"] == n]
+    topics = "".join(a("#"+t["slug"], t["library"]+" tutorial") for t in guides)
+    workshops = [workshop(t,references) for t in guides]
     neighbors = []
     if n > 1:
         neighbors.append(a(f"{n-1:02}.html", "← Previous chapter"))
@@ -232,17 +273,19 @@ def chapter(c, lab, count, references):
 <p class="intro">{esc(c['summary'])}</p></div><img src="../art/{n}.webp" alt=""></div>
 <nav id="contents" aria-label="Chapter contents"><div><h2>In this chapter</h2>
 {ordered((a('#'+item['slug'],item['title']) for item in items),'grid')}
-<div class="actions">{a('#lab','Visual lab')}{a('#project','Project')}{a('#case-study','Case study')}{a('#answers','Answer key')}
+<div class="actions">{a('#lab','Visual lab')}{a('#project','Project')}{a('#case-study','Case study')}{topics}{a('#answers','Answer key')}
 {a(URL+paths(n)['chapter'],'Interactive chapter ↗')}</div></div></nav>
 {''.join(sections)}
 {experiment(n,lab)}
 {project(c)}
 {case_study(c, references)}
+{''.join(problem for problem, answer in workshops)}
 <section class="unit solutions" id="answers"><h2>Answer key</h2>
 <p>Compare your reasoning as well as your results. Try a new input that would expose a mistake in a plausible implementation.</p>
 {''.join(keys)}
 <div id="case-answer"><h3>Case study · {esc(c['caseStudy']['topic'])}</h3>
-<p>{esc(c['caseStudy']['answer'])}</p>{a('#case-study','Back to the case study')}</div></section>
+<p>{esc(c['caseStudy']['answer'])}</p>{a('#case-study','Back to the case study')}</div>
+{''.join(answer for problem, answer in workshops)}</section>
 <nav class="last" aria-label="Other chapters">{''.join(neighbors)}</nav>""", unit=c)
 
 
@@ -273,7 +316,7 @@ Keep the directories together. Print a chapter to get the exercises and its answ
 The interactive editor, tracking and live labs are online at {URL}
 
 The case study and practice notebooks use the Python standard library in a Jupyter kernel.
-For larger projects install the dependencies before going offline. Read Python code
+For library tutorials and larger projects install the dependencies before going offline. Read Python code
 before running it. Scripts write their figures into runs/ in the working directory.
 
 Course by Diego Marinho. See LICENSE. Artwork created with GPT Image.

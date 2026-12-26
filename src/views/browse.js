@@ -506,7 +506,7 @@ export function guideMarkup() {
       .join("") +
     "</div>" +
     '<section class="panel offline-kit"><h2>Take the course offline</h2><p>Unzip the folder and open index.html. Read or print every chapter, play the recordings and check your answers. The practice notebooks need a Python 3 kernel. Install project libraries before disconnecting. Offline reading does not update your progress.</p><div class="inline">' +
-    file("./ai-ml-atlas-offline.zip", "Offline ZIP · 37.5 MB") +
+    file("./ai-ml-atlas-offline.zip", "Offline ZIP · 38.1 MB") +
     '<a class="more" href="./reader/">Read and print ' +
     i("ArrowRight", 16) +
     "</a></div></section>" +
