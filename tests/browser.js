@@ -259,6 +259,17 @@ try {
   assert.equal(await $(".goal-status").textContent(), "In progress");
   await click(".lab-target summary");
   await entered(".lab-target details p");
+  await click("#calculation summary");
+  await entered(".calculation-steps li:first-child");
+  assert.match(await $(".calculation-steps").innerText(), /1\.125/);
+  const derivation = await getFile(
+    () => act("download-math"),
+    /atlas-lab-02-math\.md/,
+  );
+  assert.match(derivation.toString(), /#\/lab\/2\?v=0\.5,1/);
+  assert.match(derivation.toString(), /L = x²\/2 \+ y² ≈ 1\.125/);
+  await act("back-controls");
+  assert.equal(await page.evaluate(() => document.activeElement.id), "value-0");
   const scene = () => $("#scene").evaluate((c) => c.toDataURL());
   const before = await scene();
   await $("#scene").press("ArrowRight");
@@ -281,6 +292,7 @@ try {
   await $("#value-0").press("ArrowRight");
   for (let j = 0; j < 4; j++) await $("#value-1").press("ArrowRight");
   await entered(".goal-status.reached");
+  assert.match(await $(".calculation-steps").innerText(), /4\.72e-4/);
   await entered(".lab-target .reflection");
   await act("save-run");
   assert.equal(await $(".saved-run .reached").count(), 1);
@@ -476,7 +488,10 @@ try {
       assert.ok((await scene()).length > 8000);
       await click("#live-data summary");
       await entered(".data-grid table");
-      await checkWidth("Table " + c.id);
+      await click("#calculation summary");
+      await entered(".calculation-steps li:first-child");
+      assert.ok((await $(".calculation-steps li").count()) >= 3);
+      await checkWidth("Table and worked calculation " + c.id);
       for (const l of c.lessons) {
         await inspect("lesson/" + l.slug);
         assert.equal(await $("#python").inputValue(), l.code);

@@ -1780,3 +1780,33 @@ dialog textarea {
     padding-inline: 12px;
   }
 }
+
+.calculation-steps {
+  padding-left: 23px;
+  line-height: 1.5;
+}
+.calculation-steps li::marker {
+  color: var(--accent2);
+  font-weight: 800;
+}
+.calculation-steps code {
+  display: block;
+  margin-block: 9px;
+  padding: 10px 13px;
+  border-radius: 9px;
+  background: var(--soft);
+  font: 540 14px/1.65 var(--mono);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.calculation-steps li > p {
+  margin: 0 0 18px;
+}
+#calculation .inline {
+  gap: 16px;
+  margin-top: 23px;
+}
+#calculation .btn {
+  padding-inline: 12px;
+  font-size: 14px;
+}

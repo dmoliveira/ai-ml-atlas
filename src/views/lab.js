@@ -1,5 +1,6 @@
 import { byKey, pad } from "../data.js";
 import { state, validControls } from "../study.js";
+import { calculate } from "../labs/calculations.js";
 import { targets } from "../labs/targets.js";
 import { draw } from "../labs/draw.js";
 import { readings, dataCSV } from "../labs/tables.js";
@@ -84,6 +85,34 @@ function walkthrough(c) {
       .join("") +
     "</details></section>"
   );
+}
+function calculationView() {
+  return (
+    '<details class="panel dataset" id="calculation"><summary>Show the math</summary>' +
+    "<p>Each step uses the current settings. Displayed numbers are rounded. Open the data table to check the intermediate values.</p>" +
+    '<ol class="calculation-steps"></ol><div class="inline">' +
+    button(
+      "download-math",
+      i("Download", 17) + " Save worked example",
+      "btn outline",
+    ) +
+    button("back-controls", "Change settings " + i("ArrowRight", 16), "more") +
+    "</div></details>"
+  );
+}
+function fillCalculation(id, model, values) {
+  $(".calculation-steps").innerHTML = calculate(id, model, values)
+    .map(
+      ([label, expression, why]) =>
+        "<li><b>" +
+        esc(label) +
+        "</b><code>" +
+        esc(expression) +
+        "</code><p>" +
+        esc(why) +
+        "</p></li>",
+    )
+    .join("");
 }
 function numericView(id) {
   const filename = "atlas-lab-" + pad(id) + ".csv";
@@ -239,16 +268,17 @@ export function lab(c, params) {
     "</div></div>" +
     '<div class="readouts" role="status"></div></section><div class="lab-details"><div class="stack">' +
     goalCard(target) +
-    '<section class="panel"><h2>' +
-    i("Compass", 21) +
-    " How to read the lab</h2><p>" +
-    esc(l.model) +
-    "</p></section>" +
+    calculationView() +
     numericView(c.id) +
     '<section class="panel" id="run-history" aria-live="polite">' +
     runHistory(c) +
     '</section></div><div class="stack">' +
     walkthrough(c) +
+    '<section class="panel"><h2>' +
+    i("Compass", 21) +
+    " How to read the lab</h2><p>" +
+    esc(l.model) +
+    "</p></section>" +
     "</div></div>" +
     '<div class="pair panel">' +
     learningCard(byKey.get("lesson/" + l.concept), i("ArrowRight", 18)) +
@@ -260,6 +290,47 @@ export function lab(c, params) {
     expand = $('[data-act="enlarge"]');
   const video = $("video"),
     inputs = $$("[data-control]");
+  const math = $("#calculation");
+  math.ontoggle = () => {
+    if (math.open) fillCalculation(id, simulate(id, values), values);
+  };
+  $('[data-act="back-controls"]').onclick = () => update(values, true);
+  const settingsURL = () => {
+    const url = new URL(location.href);
+    url.hash = "/lab/" + id + "?v=" + values.join(",");
+    return url.href;
+  };
+  $('[data-act="download-math"]').onclick = () => {
+    stop();
+    const steps = calculate(id, simulate(id, values), values);
+    const text = [
+      "# " + l.name,
+      "",
+      "[Reopen these settings](" + settingsURL() + ")",
+      "",
+      ...l.controls.map(
+        (ctrl, j) => "- " + ctrl[0] + " = " + labelValue(ctrl, values[j]),
+      ),
+      "",
+      l.model,
+      "",
+      "Displayed values are rounded.",
+      "",
+      ...steps.flatMap(([label, expression, why], j) => [
+        "## " + (j + 1) + ". " + label,
+        "",
+        "    " + expression.replaceAll("\n", "\n    "),
+        "",
+        why,
+        "",
+      ]),
+      "## Compare and explain",
+      "",
+      target.reflect,
+      "",
+    ].join("\n");
+    download(text, "atlas-lab-" + pad(id) + "-math.md", "text/markdown");
+  };
   const dataset = $("#live-data");
   dataset.ontoggle = () => {
     if (dataset.open) fillTable(id, simulate(id, values));
@@ -289,6 +360,7 @@ export function lab(c, params) {
     }
     draw(canvas, id, model, angle, pitch);
     if (dataset.open && !drag) fillTable(id, model);
+    if (math.open && !drag) fillCalculation(id, model, values);
     const metrics = Object.entries(model.metrics);
     const readouts = $(".readouts");
     readouts.innerHTML = metrics
@@ -374,11 +446,7 @@ export function lab(c, params) {
     pitch = 0.53;
     update(defaults);
   };
-  const share = () => {
-    const url = new URL(location.href);
-    url.hash = "/lab/" + id + "?v=" + values.join(",");
-    copy(url.href, "Settings link copied");
-  };
+  const share = () => copy(settingsURL(), "Settings link copied");
   $('[data-act="share-settings"]').onclick = share;
   const topShare = $('[data-act="copy-link"]');
   topShare.onclick = (e) => {

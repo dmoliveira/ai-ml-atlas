@@ -42,6 +42,8 @@ try {
         await page.locator("#semester-6 .brief-body").waitFor();
       if (path === "lab/2") {
         await page.click(".lab-target summary");
+        await page.click("#calculation summary");
+        await page.locator(".calculation-steps li").first().waitFor();
         await page.click("#live-data summary");
         await page.locator(".data-grid table").waitFor();
       }
