@@ -1411,3 +1411,245 @@ dialog textarea {
 .data-grid tr:hover td {
   background: var(--aqua);
 }
+
+/* The example and the function-writing challenge share a single keyboard-friendly editor. */
+.code-modes,
+.coding-overview,
+.coding-link,
+.sample-call,
+#code-credit {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.code-modes,
+.coding-overview,
+.coding-link {
+  justify-content: space-between;
+}
+.code-modes {
+  margin: 17px 0 12px;
+}
+#code-credit {
+  font-size: 14px;
+  color: var(--accent);
+  font-weight: 650;
+  gap: 7px;
+}
+#code-credit:empty {
+  display: none;
+}
+#filename {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  line-height: 1.3;
+}
+#example-intro,
+#exercise-intro p {
+  font-size: 16px;
+  line-height: 1.65;
+}
+.sample-call {
+  padding: 14px 17px;
+  background: var(--aqua);
+  color: var(--accent2);
+  margin: 14px 0;
+  border-radius: 12px;
+  overflow-wrap: anywhere;
+  font-size: 14px;
+}
+.sample-call code {
+  white-space: pre-wrap;
+  min-width: 0;
+}
+.code-tip {
+  margin-top: 11px;
+}
+.code-tip summary,
+.coding-chapter summary {
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--accent);
+}
+.code-tip p,
+.lesson .code-tip p {
+  font-size: 15px;
+  margin-top: 8px;
+  overflow-wrap: anywhere;
+}
+.try .more {
+  margin-top: 14px;
+}
+#exercise-checks {
+  margin-top: 22px;
+}
+#exercise-checks .section-head {
+  margin-bottom: 10px;
+}
+#exercise-checks h3 {
+  font-size: 19px;
+}
+#pass-count {
+  color: var(--accent);
+  font-size: 15px;
+}
+.case-list {
+  display: grid;
+  gap: 9px;
+  padding: 0;
+  list-style: none;
+  margin: 0 0 19px;
+}
+.case-list li {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 13px 16px;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 14px;
+}
+.case-list li > div {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.case-list li > div > div {
+  margin-top: 4px;
+}
+.case-list .icon {
+  color: var(--muted);
+  margin-top: 2px;
+}
+.case-list .passed {
+  background: var(--aqua);
+}
+.case-list .passed .icon,
+.case-list .passed b,
+.coding-link .CircleCheck {
+  color: var(--accent);
+}
+.case-list .failed {
+  background: var(--danger-bg);
+}
+.case-list .failed .icon,
+.case-list .failed b {
+  color: var(--bad);
+}
+.code-tip pre {
+  white-space: pre;
+  overflow: auto;
+  padding: 18px 20px;
+  margin-top: 14px;
+  font-size: 14px;
+  line-height: 1.72;
+  background: #102630;
+  color: #bcf3de;
+  border-radius: 12px;
+}
+#exercise-checks .more {
+  margin-top: 20px;
+}
+.coding-overview {
+  gap: 20px;
+}
+.coding-overview > div {
+  flex: 1;
+  min-width: min(260px, 100%);
+}
+.coding-overview h2 {
+  margin-block: 10px 16px;
+}
+.coding-overview p {
+  margin-top: 15px;
+}
+.practice-links {
+  margin-top: 18px;
+  gap: 18px;
+}
+.coding-chapter {
+  padding-block: 18px;
+}
+.coding-chapter summary {
+  color: var(--ink);
+  font-size: 17px;
+}
+.coding-chapter summary span {
+  float: right;
+  font-size: 14px;
+  color: var(--muted);
+}
+.coding-chapter[open] summary {
+  margin-bottom: 13px;
+}
+.coding-link {
+  flex-wrap: nowrap;
+  font-size: 15px;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+}
+.coding-link:hover b,
+.coding-chapter summary:hover {
+  color: var(--accent);
+}
+.coding-link code {
+  display: block;
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 4px;
+}
+.coding-link:last-child {
+  padding-bottom: 0;
+}
+@media (max-width: 550px) {
+  .code-modes {
+    gap: 7px;
+    margin-top: 15px;
+  }
+  #code-credit {
+    font-size: 13px;
+  }
+  .code-modes .tabs button {
+    font-size: 14px;
+  }
+  .case-list li,
+  .sample-call {
+    padding: 12px 14px;
+    font-size: 13px;
+  }
+  .subnav {
+    gap: 7px;
+  }
+  .subnav a {
+    font-size: 13px;
+  }
+  .coding-chapter summary {
+    font-size: 15px;
+  }
+  .coding-chapter summary span {
+    font-size: 12px;
+    margin-left: 12px;
+  }
+}
+@media (max-width: 385px) {
+  .subnav {
+    justify-content: flex-start;
+    gap: 0 16px;
+  }
+  .subnav a {
+    padding-block: 8px;
+    font-size: 13px;
+  }
+  .editor-top > span:first-child {
+    min-width: 0;
+  }
+}
+@media (max-width: 550px) {
+  #python,
+  .code-tip pre {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+}

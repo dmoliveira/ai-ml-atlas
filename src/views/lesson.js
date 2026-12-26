@@ -1,3 +1,4 @@
+import { editor, setupEditor } from "./editor.js";
 import { lessons, chapter, lessonById, byKey, pad, repo } from "../data.js";
 import { state, toggle, due, answer } from "../study.js";
 import {
@@ -8,7 +9,6 @@ import {
   link,
   ext,
   button,
-  iconbtn,
   crumb,
   progress,
   eyebrow,
@@ -17,9 +17,7 @@ import {
   lessonLink,
   notify,
   persist,
-  copy,
   date,
-  download,
   learningCard,
 } from "../ui.js";
 
@@ -107,141 +105,6 @@ function setupVoice() {
     audio.removeAttribute("src");
     audio.load();
   };
-}
-function editor(l) {
-  return (
-    '<section id="code" class="lesson-section"><h2>' +
-    i("SquareTerminal", 23) +
-    " Try it in Python</h2><p>Predict the output, run the code, then change one thing.</p>" +
-    '<div class="editor"><div class="editor-top"><span>' +
-    i("CodeXml", 18) +
-    " " +
-    esc(l.slug) +
-    ".py</span><span>" +
-    iconbtn("copy-code", "Copy", "Copy Python code", "", 17) +
-    iconbtn("download-code", "Download", "Download Python file", "", 17) +
-    iconbtn("reset-code", "RotateCcw", "Restore example", "", 17) +
-    "</span></div>" +
-    '<textarea id="python" aria-label="Editable Python code" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" wrap="off" rows="' +
-    (l.code.trimEnd().split("\n").length + 1) +
-    '">' +
-    esc(l.code) +
-    "</textarea>" +
-    '<div class="editor-bar"><small>Python · Runs in this tab</small>' +
-    button(
-      "run-code",
-      i("Play", 16) + " Run code",
-      "btn primary small",
-      'id="run-code" title="Ctrl or Command + Enter"',
-    ) +
-    "</div>" +
-    '<pre class="output" id="output" role="status" tabindex="0" hidden></pre></div>' +
-    '<p class="hint">' +
-    i("Info", 16) +
-    "<span>First run loads about 15 MB of Python files. Use the standard library here. Only run code you trust. Download your edits before leaving.</span></p>" +
-    '<div class="try"><b>' +
-    i("Lightbulb", 19) +
-    " Your turn</b><p>" +
-    esc(l.tryIt) +
-    "</p></div></section>"
-  );
-}
-function setupEditor(l) {
-  const input = $("#python"),
-    run = $("#run-code"),
-    result = $("#output");
-  let worker, timer;
-  const stop = () => {
-    worker?.terminate();
-    worker = null;
-    clearTimeout(timer);
-    run.innerHTML = i("Play", 16) + " Run code";
-    run.classList.remove("stopping");
-  };
-  const finish = (message, failed = false) => {
-    stop();
-    result.textContent = message;
-    result.hidden = false;
-    result.classList.toggle("failed", failed);
-  };
-  const execute = () => {
-    if (worker) {
-      finish("Run stopped.");
-      return;
-    }
-    result.hidden = false;
-    result.classList.remove("failed");
-    result.textContent = "Preparing Python…";
-    run.innerHTML = i("Square", 16) + " Stop";
-    run.classList.add("stopping");
-    try {
-      const w = new Worker(new URL("./python-worker.js", document.baseURI), {
-        type: "module",
-        name: "Atlas Python",
-      });
-      worker = w;
-      w.onmessage = ({ data }) => {
-        if (worker !== w) return;
-        if (data?.ready) {
-          result.textContent = "Running…";
-          clearTimeout(timer);
-          timer = setTimeout(
-            () =>
-              finish(
-                "Stopped after 12 seconds. Check your loop or download the script to run a larger job.",
-                true,
-              ),
-            12000,
-          );
-        } else if (typeof data?.output === "string")
-          finish(data.output.slice(0, 16000), !!data.error);
-      };
-      w.onerror = () => {
-        if (worker === w)
-          finish(
-            "The Python runtime could not load. Check the connection or download the script for local use.",
-            true,
-          );
-      };
-      timer = setTimeout(
-        () =>
-          finish(
-            "Python took too long to load. Retry or download the script.",
-            true,
-          ),
-        90000,
-      );
-      w.postMessage(input.value);
-    } catch {
-      finish(
-        "This browser could not start Python. Download the script to run it locally.",
-        true,
-      );
-    }
-  };
-  run.onclick = execute;
-  input.onkeydown = (e) => {
-    if ((e.ctrlKey || e.metaKey) && e.key === "Enter") {
-      e.preventDefault();
-      execute();
-    }
-  };
-  $('[data-act="copy-code"]').onclick = () =>
-    copy(input.value, "Python code copied");
-  $('[data-act="download-code"]').onclick = () =>
-    download(input.value, l.slug + ".py", "text/x-python");
-  $('[data-act="reset-code"]').onclick = () => {
-    if (
-      input.value !== l.code &&
-      !confirm("Replace your edits with the original example?")
-    )
-      return;
-    stop();
-    input.value = l.code;
-    result.hidden = true;
-    input.focus();
-  };
-  return stop;
 }
 function quiz(l) {
   const order = [0, 1, 2];
@@ -433,7 +296,7 @@ function chapterNav(l) {
     "</nav>"
   );
 }
-export function lesson(l) {
+export function lesson(l, params) {
   const c = chapter(l.chapter),
     next = lessons[l.idx + 1];
   state.recent = [l.slug, ...state.recent.filter((s) => s !== l.slug)].slice(
@@ -531,7 +394,7 @@ export function lesson(l) {
     link("chapter/" + c.id, i("Library", 18) + " Chapter resources", "more") +
     "</div></div></article></div></div>";
   const voice = setupVoice(),
-    editorCleanup = setupEditor(l);
+    editorCleanup = setupEditor(l, params.get("exercise") === "1");
   setupQuiz(l);
   setupDrill(l);
   $$("[data-to]").forEach(

@@ -71,8 +71,9 @@ function setup(c) {
     ".png</code>. In a notebook, install any missing packages in the current kernel and run the cells in order. No model download or GPU is required.</p></section>"
   );
 }
-const colab = (id) =>
+const colab = (id, folder = "") =>
   "https://colab.research.google.com/github/dmoliveira/ai-ml-atlas/blob/main/public/notebooks/" +
+  folder +
   pad(id) +
   ".ipynb";
 export function project(c) {
@@ -241,6 +242,83 @@ function stats() {
     "</div>"
   );
 }
+function codeSummary(full = false) {
+  const n = state.coding.length;
+  return (
+    '<section class="panel coding-overview"><div>' +
+    eyebrow("Python practice", "CodeXml") +
+    "<h2>" +
+    n +
+    " of " +
+    lessons.length +
+    " coding exercises passed</h2>" +
+    progress(n, lessons.length, "Python exercises passed") +
+    (full
+      ? "<p>Write a function, run its test cases and compare your approach with a worked solution. Your record keeps passed exercises. Download the source to keep your code.</p>"
+      : "") +
+    "</div>" +
+    (full
+      ? ""
+      : link(
+          "learning?tab=code",
+          "Browse exercises " + i("ArrowRight", 17),
+          "btn outline",
+        )) +
+    "</section>"
+  );
+}
+function codeList() {
+  const active = lessons.find((l) => l.slug === state.recent[0]) ?? lessons[0];
+  return (
+    codeSummary(true) +
+    chapters
+      .map((c) => {
+        const finished = c.lessons.filter((l) =>
+          state.coding.includes(l.slug),
+        ).length;
+        return (
+          '<details class="panel coding-chapter" ' +
+          (active.chapter === c.id ? "open" : "") +
+          "><summary>" +
+          pad(c.id) +
+          " · " +
+          esc(c.title) +
+          " <span>" +
+          finished +
+          " / 6</span></summary>" +
+          c.lessons
+            .map((l) => {
+              const passed = state.coding.includes(l.slug);
+              return link(
+                "lesson/" + l.slug + "?exercise=1",
+                "<div><b>" +
+                  esc(l.title) +
+                  "</b><code>" +
+                  esc(l.exercise.entry) +
+                  "()</code></div>" +
+                  (passed
+                    ? i("CircleCheck") + '<span class="sr">Passed</span>'
+                    : i("ChevronRight")),
+                "coding-link",
+              );
+            })
+            .join("") +
+          '<div class="inline practice-links">' +
+          file(
+            "./notebooks/practice/" + pad(c.id) + ".ipynb",
+            "Practice notebook",
+          ) +
+          ext(
+            colab(c.id, "practice/"),
+            "Practice in Colab " + i("ArrowUpRight", 16),
+            "more",
+          ) +
+          "</div></details>"
+        );
+      })
+      .join("")
+  );
+}
 function summaryList() {
   const next = resume();
   const queue = due(state);
@@ -298,6 +376,7 @@ function summaryList() {
     .join("");
   return (
     panels +
+    codeSummary() +
     (state.recent.length
       ? '<section class="panel"><h2>Recently opened</h2>' +
         state.recent
@@ -429,6 +508,7 @@ export function learning(params, redraw) {
     ["saved", "Bookmarks", bookmarks],
     ["notes", "Notes", noteList],
     ["log", "Lab runs", labList],
+    ["code", "Coding", codeList],
   ];
   const active = tabs.find(([id]) => params.get("tab") === id) ?? tabs[0];
   $("#main").innerHTML =

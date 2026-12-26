@@ -26,6 +26,12 @@ let cleanup,
 const searchPages = [
   {
     type: "Page",
+    title: "Coding exercises",
+    description: "Practice Python with feedback on test cases",
+    key: "learning?tab=code",
+  },
+  {
+    type: "Page",
     title: "My learning",
     description: "Bookmarks, notes, progress and backups",
     key: "learning",
@@ -167,7 +173,7 @@ export async function render(keepPosition = false) {
   else if (path === "review") review(params);
   else if (byKey.has(path) && kind === "chapter") showChapter(chapter(id));
   else if (byKey.has(path) && kind === "lesson")
-    cleanup = lesson(lessonById.get(id));
+    cleanup = lesson(lessonById.get(id), params);
   else if (byKey.has(path) && kind === "project") project(chapter(id));
   else if (byKey.has(path) && kind === "lab") {
     main.innerHTML = '<p class="empty" role="status">Opening experiment…</p>';

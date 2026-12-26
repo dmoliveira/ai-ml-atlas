@@ -18,6 +18,7 @@ import {
   esc,
   link,
   ext,
+  file,
   button,
   stepLink,
   crumb,
@@ -431,11 +432,9 @@ export function showChapter(c) {
     pre +
     "</p></section>" +
     reading(c) +
-    '<a class="btn outline" href="./notebooks/' +
-    pad(c.id) +
-    '.ipynb" download>' +
-    i("Download") +
-    " Chapter notebook</a></aside></div>" +
+    file("./notebooks/" + pad(c.id) + ".ipynb", "Chapter notebook") +
+    file("./notebooks/practice/" + pad(c.id) + ".ipynb", "Coding practice") +
+    "</aside></div>" +
     (c.id < chapters.length
       ? '<div class="next-row">' +
         stepLink(
