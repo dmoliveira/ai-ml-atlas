@@ -1,5 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { targets } from "../src/labs/targets.js";
+import { validControls } from "../src/study.js";
 import { labs } from "../src/labs/catalog.js";
 import { simulate, network } from "../src/labs/models.js";
 const close = (a, b) =>
@@ -128,5 +130,37 @@ test("Every lab has a numerical alternative with reproducible CSV rows", () => {
           ),
         );
     }
+  });
+});
+
+
+test("each lab target is reachable and requires a change from the starting controls", () => {
+  const solutions = [
+    [40, 7],
+    [0.6, 5],
+    [0.2, 5],
+    [1, 1],
+    [1, 1.5],
+    [5, 4.6, 3],
+    [5, 1],
+    [123, 0.5],
+    [2, 1.5],
+    [4, 1, 0],
+    [7, 15],
+    [3, 0.2, 1],
+    [28, 1],
+    [0.8, 0.1],
+    [8, 0.95],
+    [0.2, 0.24],
+  ];
+  assert.equal(targets.length, labs.length);
+  targets.forEach(({ goal, hint, reflect, reached }, j) => {
+    const start = labs[j].controls.map((c) => c[4]),
+      solution = solutions[j],
+      id = j + 1;
+    assert.ok(goal && hint && reflect);
+    assert.ok(validControls(id, solution), goal);
+    assert.equal(reached(simulate(id, start), start), false, goal);
+    assert.equal(reached(simulate(id, solution), solution), true, goal);
   });
 });
