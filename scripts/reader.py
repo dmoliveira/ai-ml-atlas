@@ -42,6 +42,7 @@ def wrap(title, content, root=False, unit=None):
     canonical = URL + "reader/" + (f"{unit['id']:02}.html" if unit else "")
     heading = (title + " · Exercises and solutions" if unit else "Printable AI and machine learning course") + " | AI/ML Atlas"
     image = str(unit["id"]) if unit else "atlas"
+    alt = unit["preview"]["cover"] if unit else "A field robot reads a book above an alpine lake."
     description = (unit["summary"] + " Read six lessons with Python exercises, worked answers and a lab transcript."
                    if unit else "Read and print 16 chapters with Python exercises, answer keys and lab calculations. Download a complete offline edition with audio and video.")
     return f"""<!doctype html>
@@ -56,7 +57,7 @@ def wrap(title, content, root=False, unit=None):
 <meta property="og:type" content="{'article' if unit else 'website'}">
 <meta property="og:site_name" content="AI/ML Atlas">
 <meta property="og:image" content="{URL}art/{image}.webp">
-<meta property="og:image:alt" content="{esc(title)} illustration">
+<meta property="og:image:alt" content="{esc(alt)}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="{reading}reader.css">
 <link rel="icon" href="{media}icon.svg" type="image/svg+xml"></head>

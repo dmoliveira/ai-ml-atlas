@@ -194,7 +194,17 @@ def audit():
         for slug in case["lessons"]:
             assert f"lessons/{slug}/" in graph[case_path]
         assert c["observed"] in pages[c["paths"]["project"]].data["main"], c["id"]
-        assert "Show the math" in pages[c["paths"]["lab"]].data["main"]
+        lab = pages[c["paths"]["lab"]]
+        assert "Show the math" in lab.data["main"]
+        assert lab.meta["description"] == c["preview"]["experiment"]
+        for kind, file, alt in (
+            ("lab", f'video/{c["id"]}.webp', c["preview"]["diagram"]),
+            ("project", f'plots/{c["id"]:02}.png', c["observed"]),
+            ("chapter", f'art/{c["id"]}.webp', c["preview"]["cover"]),
+        ):
+            page = pages[c["paths"][kind]]
+            assert page.meta["og:image"] == SITE + file
+            assert page.meta["og:image:alt"] == alt
     print(f"Verified {len(public)} discoverable pages, {len(pages)-len(public)} private views and {checked} internal references without JavaScript.")
     print(f"Every public page is reachable in {max(depth.values())} links or fewer from home.")
 

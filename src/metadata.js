@@ -1,5 +1,6 @@
 import {
   tutorialById,
+  pad,
   chapters,
   chapter,
   lessonById,
@@ -165,15 +166,10 @@ function describe(key) {
         c.libraries.slice(0, 2).join(" and ") +
         ".",
     ];
-  if (kind === "lab")
-    return [
-      lab + " · Interactive lab",
-      c.lab.question + " Try the controls and follow the worked calculation.",
-    ];
+  if (kind === "lab") return [lab + " · Lab", c.preview.experiment];
   if (kind === "case")
     return [c.caseStudy.topic + " · Python case study", c.caseStudy.summary];
-  if (kind === "project")
-    return [project + " · Python project", c.projectDescription];
+  if (kind === "project") return [project + " · Project", c.projectDescription];
   const l = lessonById.get(slug);
   return [l.concept.title, l.concept.definition];
 }
@@ -250,23 +246,28 @@ export function metadata(key) {
     return { title, description, indexable: false };
   const item = byKey.get(key),
     url = absolute(key);
-  const tutorial = key.startsWith("tutorial/")
-    ? tutorialById.get(key.split("/")[1])
-    : null;
-  const image = tutorial
-    ? site + "plots/tutorials/" + tutorial.slug + ".png"
-    : site + "art/" + (item?.id ?? "atlas") + ".webp";
+  const [kind, slug] = key.split("/");
+  const c = item && chapter(item.id);
+  let image = site + "art/" + (item?.id ?? "atlas") + ".webp";
+  let imageAlt =
+    c?.preview.cover ?? "A field robot reads a book above an alpine lake.";
+  if (kind === "tutorial") {
+    image = site + "plots/tutorials/" + slug + ".png";
+    imageAlt = tutorialById.get(slug).alt;
+  } else if (kind === "lab") {
+    image = site + "video/" + c.id + ".webp";
+    imageAlt = c.preview.diagram;
+  } else if (kind === "project") {
+    image = site + "plots/" + pad(c.id) + ".png";
+    imageAlt = c.observed;
+  }
   return {
     title,
     description,
     indexable: true,
     url,
     image,
-    imageAlt: tutorial
-      ? tutorial.alt
-      : item
-        ? chapter(item.id).title + " chapter illustration"
-        : "A field robot reads a book above an alpine lake",
+    imageAlt,
     type: item ? "article" : "website",
     schema: schema(key, label, description, url, image),
   };

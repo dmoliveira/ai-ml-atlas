@@ -3,6 +3,7 @@ from pathlib import Path
 import runpy
 
 from .outcomes import OUTCOMES
+from .previews import PREVIEWS
 from .addresses import paths
 from .coding import exercises
 from .concepts.bank import lookup
@@ -32,7 +33,7 @@ def chapters():
         addresses = paths(number)
         addresses["case"] = f"case-studies/{case['slug']}/"
         yield dict(id=number, paths=addresses, projectDescription=PROJECTS[number-1],
-                   caseStudy=case,
+                   caseStudy=case, preview=PREVIEWS[number],
                    observed=observed, extension=extension, year=(number - 1) // 4 + 1,
                    semester=(number - 1) // 2 + 1,
                    capstone=CAPSTONES[number // 2 - 1] if number % 2 == 0 else None,

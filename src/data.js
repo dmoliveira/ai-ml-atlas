@@ -65,7 +65,7 @@ export const items = chapters.flatMap((c) =>
       key: "lab/" + c.id,
       title: c.lab.name,
       description: c.lab.question,
-      more: c.lab.spatial ? "3D spatial" : "2D",
+      more: (c.lab.spatial ? "3D spatial " : "2D ") + c.preview.experiment,
     },
     {
       type: "Case study",
