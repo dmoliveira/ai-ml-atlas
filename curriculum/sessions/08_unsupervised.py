@@ -64,7 +64,7 @@ for start in [(0, 5), (0, 12), (7, 12)]:
                 "At radius 1, point 1 sees [0, 1, 2] and point 5 sees [4, 5, 6]. Each is core. Points 0, 2, 4 and 6 each see two observations and are borders. Point 12 is noise.",
                 "There is no core edge between 1 and 5. Two groups form, [0, 1, 2] and [4, 5, 6]. The point at 12 remains outside.",
                 "At radius 2, the first six points each see at least three observations. The points at 2 and 4 see one another and become connected cores. The first six now form a single group.",
-                "The two ends of the new group are six units apart. The chain of dense neighborhoods, rather than a distance from a single center, makes the group connected.",
+                "The two ends of the new group are six units apart. A chain of overlapping neighborhoods connects them through the core points.",
             ],
             "A point marked noise can be an important rare event. Treat its classification as evidence about the chosen neighborhood rule and inspect the original measurement before removing it.",
         ),

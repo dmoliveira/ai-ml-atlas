@@ -186,30 +186,36 @@ while heap:
             "Once the goal is at the front with h = 0, a cheaper unfinished route would have a frontier prefix with a lower bound below the goal cost. This argument assumes the search retains such prefixes, including improved paths that need reopening.",
         ),
         experiment(
-            "What does the heuristic weight buy?",
-            "Two branches lead to the goal. Through A the costs are 2 then 6. Through B they are 4 then 2. Use exact remaining costs multiplied by a weight. Find when the first goal can be too expensive.",
-            """for weight in [0, 0.5, 1, 2, 4]:
-    a = 2 + 6*weight
-    b = 4 + 2*weight
-    first = "A" if a <= b else "B"
-    # After the first expansion, the other branch competes with G.
-    if first == "A":
-        result = 6 if b < 8 else 8
-    else:
-        result = 6
-    print(weight, first, f"{min(a, b):g}", result, sep=" | ")""",
-            ("Weight", "First", "Priority", "Cost"),
-            [(0, "A", 2, 6), (0.5, "A", 5, 6), (1, "B", 6, 6),
-             (2, "B", 8, 6), (4, "B", 12, 6)],
-            "The exact estimate favors B at weight one. Larger weights overestimate both remaining costs here but still find the best route on this tiny graph. Successful runs alone cannot establish a guarantee. Try making the estimates uneven to expose the failure.",
-            "Change a to 2 + weight and b to 4 + 5*weight. At weight one, follow the order and verify the returned cost. Which estimate violates admissibility? Check the graph in the chapter discussion.",
+            "When does a larger heuristic weight hide a cheaper path?",
+            "Two paths reach the goal G. The costs are 2 then 6 through A, and 4 then 2 through B. Compare a perfect estimate at A with an underestimate of 1. Both versions use 2 at B. At equal priority choose the goal first, then A before B.",
+            """from heapq import heapify, heappop, heappush
+
+def first_goal(weight, estimate_a):
+    # The second field breaks ties. G comes first.
+    queue = [(2 + weight * estimate_a, 1, "A", 2),
+             (4 + weight * 2, 2, "B", 4)]
+    heapify(queue)
+    while queue:
+        _, _, node, paid = heappop(queue)
+        if node == "G":
+            return paid
+        cost = paid + (6 if node == "A" else 2)
+        heappush(queue, (cost, 0, "G", cost))
+
+for w in [0, 0.5, 1, 2, 3]:
+    print(w, first_goal(w, 6), first_goal(w, 1),
+          sep=" | ")""",
+            ("Weight", "Exact h", "Lower h at A"),
+            [(0, 6, 6), (0.5, 6, 6), (1, 6, 6), (2, 6, 8), (3, 6, 8)],
+            "With the lower estimate and weight one, A comes first at priority 3. Its goal costs 8, so B still gets a turn at priority 6. At weight two the priorities are 4 for A and 8 for B. The goal wins the tie, so the search returns 8 before exploring B. The weighted estimate at B is 4 for a remaining cost of 2.",
+            "Try weights just below and above two. Then replace the estimate of 1 at A with 4. Explain why B now takes priority at large weights.",
         ),
         problem(
             "When a diagonal shortcut appears",
             "Move from (0, 0) to (3, 4). Horizontal and vertical moves cost 1. Diagonal moves now cost 1.5. Evaluate the Manhattan estimate, find the best path cost on an empty grid and give an admissible replacement.",
             "A diagonal can reduce both coordinate differences at once. Compare its cost with the two straight moves it replaces.",
-            "Manhattan distance gives 7. Three diagonals plus one straight move cost 3 × 1.5 + 1 = 5.5, so the old estimate is too high. To prove optimality, start with the minimum of seven units of coordinate change. Each useful diagonal can save at most 0.5 over two straight moves, and at most three can reduce both differences.",
-            "For a general displacement, count min(|Δx|, |Δy|) diagonals and the remaining difference in straight moves. Equivalently, use max(|Δx|, |Δy|) + 0.5 min(|Δx|, |Δy|). This is the empty-grid cost. Adding obstacles without cheaper moves can only increase the true cost.",
+            "Manhattan distance gives 7. Three diagonals plus one straight move cost 3 × 1.5 + 1 = 5.5, so the old estimate is too high. For a lower bound, let m be the number of moves and d the number of diagonals. The vertical displacement requires m ≥ 4. Each straight move changes one coordinate by one unit, while a diagonal changes two. The total displacement requires m + d ≥ 7.",
+            "The cost is m + 0.5d = 0.5m + 0.5(m + d) ≥ 0.5 × 4 + 0.5 × 7 = 5.5. The exhibited path attains the bound. For any displacement, the same argument gives max(|Δx|, |Δy|) + 0.5 min(|Δx|, |Δy|). Obstacles can only increase the cost if the move prices stay fixed.",
         ),
     ),
     "constraints": session(

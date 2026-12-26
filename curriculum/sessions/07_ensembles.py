@@ -66,7 +66,7 @@ for cut in range(1, len(labels)):
                 "At α = 4 the original scores 22 and the replacement scores 19. The single leaf wins. At α = 3 both score 18, so a preference for fewer leaves breaks the tie.",
                 "Suppose a two-leaf alternative scores 9 before penalties. At α = 3 it scores 15, lower than both candidates above. Comparing only the largest and smallest trees could miss the best compromise.",
             ],
-            "A pruning path supplies candidate models. Compare those candidates on validation data. An objective value computed with one penalty strength is not a validation score for another strength.",
+            "A pruning path supplies candidate models. Compare those candidates on validation data. Score each candidate on the same held-out rows using a common metric.",
         ),
         experiment(
             "Which candidate survives each penalty?",
@@ -77,7 +77,7 @@ for alpha in [0, 1, 1.5, 3, 6, 8]:
     print(alpha, leaves, f"{score:g}", sep=" | ")""",
             ("Price", "Leaves", "Score"),
             [(0, 4, 6), (1, 4, 10), (1.5, 2, 12), (3, 2, 15), (6, 1, 21), (8, 1, 23)],
-            "At 1.5 the four-leaf tree ties the two-leaf tree. At 6 the two-leaf tree ties the single leaf. Python compares the second tuple entry when scores tie. The jump from four leaves to one skips an important range of prices.",
+            "At 1.5 the four-leaf tree ties the two-leaf tree. At 6 the two-leaf tree ties the single leaf. Python compares the second tuple entry when scores tie. The two-leaf tree wins for every price from 1.5 up to, but excluding, 6.",
             "Add a three-leaf tree with loss 7. Calculate its break-even prices against both neighboring trees. Then try a loss of 8 and see whether the new candidate ever wins.",
         ),
         problem(

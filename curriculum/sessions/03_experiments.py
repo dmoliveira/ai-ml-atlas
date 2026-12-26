@@ -168,7 +168,7 @@ for t in [1, 0.9, 0.75, 0.4, 0.2]:
             "A calibrated model assigns four cases probabilities 0.8, 0.5, 0.25 and 0.1. A missed fault costs 9 and an unnecessary inspection costs 3. Find the optimal rule without capacity constraints. If only two inspections are possible, choose the two and calculate the expected total cost.",
             "For each case, compare 9p for leaving it alone with 3(1 − p) for inspecting. Rank cases by the expected savings.",
             "The cutoff is 3/(9 + 3) = 0.25. The first two cases benefit from inspection. The third has equal expected cost under either action. The last should pass. With no capacity limit you can inspect the first three or just the first two.",
-            "The savings from inspection are 12p − 3, giving 6.6, 3, 0 and −1.8. Select the first two. The expected total is 0.6 + 1.5 + 2.25 + 0.9 = 5.25. This is an expectation across possible labels. It is not a guarantee about one batch.",
+            "The savings from inspection are 12p − 3, giving 6.6, 3, 0 and −1.8. Select the first two. The expected total is 0.6 + 1.5 + 2.25 + 0.9 = 5.25. The realized cost of a particular batch will depend on its actual labels.",
         ),
     ),
     "cross-validation": session(
@@ -176,7 +176,7 @@ for t in [1, 0.9, 0.75, 0.4, 0.2]:
         explain(
             "What happens when you rotate the held-out data?",
             "In k-fold cross-validation, partition the training collection into k folds. For each fold, fit on the other k − 1 folds and predict the held-out rows. Every observation receives one prediction from a fit that excluded it. These are out-of-fold predictions. A final model trained on all available data can differ from any of those fits.",
-            "For a fair comparison, give both candidates the same folds. Then inspect the paired differences and the predictions on difficult rows. The rows inside a held-out group may be strongly related. Choose the splitting unit to match deployment. For forecasting, use past data to predict later measurements instead of rotating future observations into training.",
+            "For a fair comparison, give both candidates the same folds. Then inspect the paired differences and the predictions on difficult rows. The rows inside a held-out group may be strongly related. Choose the splitting unit to match deployment. For forecasting, make each training window end before the measurements you predict.",
             "Averaging fold scores gives each fold equal influence. Pooling the individual errors gives each row equal influence. For a mean loss these approaches agree when all folds have the same size. For nonlinear metrics such as F1, even equal fold sizes need not make the two calculations agree.",
         ),
         worked(
