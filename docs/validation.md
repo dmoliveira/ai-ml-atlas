@@ -1,5 +1,20 @@
 # Verification record
 
+## The 96 expanded lessons · 26 December 2026
+
+Local checks covered [the lesson material and browser changes](https://github.com/dmoliveira/ai-ml-atlas/compare/bc2a771...a88d019). Each chapter now has six worked walkthroughs, six Python experiments and six problems with hints and solutions. The complete reading is in the first HTML response. The interactive course loads the six sessions of a chapter together, about 9–11 KB compressed per chapter in this build.
+
+| Check | Observed result |
+| --- | --- |
+| `npm test` | Passed 28 JavaScript tests. Python ran all 96 introductory examples and compared all 390 rows from the 96 experiments with the reference tables. Verified 384 numerical answers, 96 coding tasks and 297 test cases. |
+| `npm run build` and `npm run test:discovery` | Checked 196 public pages, two private views and 13,563 local references. Compared the explanations, steps, experiments, hints and solutions with the generated HTML and printable chapters. |
+| `npm run test:browser` | Chromium, Firefox and WebKit ran all 96 experiments and function solutions in Pyodide. Checked the 170 course pages at 320 px with experiment tables, hints and solutions open. Tested switching between drafts, sharing a section link, going back and reloading. |
+| `npm run test:reader` | Checked 321 archive entries, 2,108 local links, 96 audio introductions and 16 caption tracks. Followed links between problems, experiments and answers in an offline browser with scripting disabled. |
+| `npm run test:a11y` and `npm run test:media` | axe found zero violations in 44 page and theme combinations, including the opened experiment results and worked solutions. FFmpeg decoded all 96 introductions and 16 videos. |
+| Python 3.12 on CPU | Ran all 16 project notebooks and decoded their plots. Checked the 192 lesson cells in notebook order and matched the 390 reference rows. Verified that both notebook editions include all 96 prompts, hints and solutions. The ten tutorials also matched their 30 outputs and ten follow-up experiments. |
+
+The browser tests used Chromium 161, Firefox 162 and WebKit 27.2. The [lesson checks](../tests/exercises.py) and [browser tests](../tests/browser.js) compare printed output with the displayed reference values. The [numerical checks](../tests/drills.py) independently recompute the short practice answers.
+
 ## Searchable course, Python cases, tutorials and discussions · 26 December 2026
 
 The publication workflow passed for the [direct URLs and glossary](https://github.com/dmoliveira/ai-ml-atlas/actions/runs/51901511660), [case studies](https://github.com/dmoliveira/ai-ml-atlas/actions/runs/51903808504), [library tutorials](https://github.com/dmoliveira/ai-ml-atlas/actions/runs/51906409858) and [chapter discussions and mobile changes](https://github.com/dmoliveira/ai-ml-atlas/actions/runs/51908249308). These checks cover the course served at [4c1fc1f](https://github.com/dmoliveira/ai-ml-atlas/tree/4c1fc1fda7587d1cde18fbce91cfc349a9f99264). Earlier results below are snapshots of smaller releases.
