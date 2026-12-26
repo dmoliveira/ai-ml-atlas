@@ -21,7 +21,10 @@ PACK = "ai-ml-atlas-offline.zip"
 def a(path, label, css=""):
     download = ""
     if not path.startswith("https:") and path.endswith((".ipynb", ".py", ".md")):
-        download = f' download="{esc(path.split("/")[-1])}"'
+        name = path.split("/")[-1]
+        if "/cases/" in path or "/practice/" in path:
+            name = path.split("/")[-2] + "-" + name
+        download = f' download="{esc(name)}"'
     return f'<a href="{esc(path)}" class="{css}"{download}>{esc(label)}</a>'
 
 
@@ -78,6 +81,7 @@ def index(units, root=False):
 <p class="tag">Year {c['year']} · Chapter {n:02}</p>
 <h2>{a(f'{reading}{n:02}.html', c['title'])}</h2><p>{esc(c['summary'])}</p>
 <p>{a(f'{reading}{n:02}.html#lab', 'Lab')} · {a(f'{reading}{n:02}.html#project','Project')} ·
+{a(f'{reading}{n:02}.html#case-study',c['caseStudy']['topic'])} ·
 {a(f'{media}notebooks/practice/{n:02}.ipynb','Practice notebook')}</p>
 </section>""")
     terms = sorted((l["concept"]["term"], l["concept"]["definition"], c["id"], l["slug"])
@@ -90,12 +94,12 @@ def index(units, root=False):
 <p class="intro">Six lessons per chapter, from your first Python prediction to a release decision.
 Try the problems on paper, then check the answer key at the end of each chapter.</p>
 <aside><strong>Studying offline</strong>
-<p>Read, print and play the local recordings in a browser. Open the practice notebooks in Jupyter with a Python 3 kernel.
+<p>Read, print and play the local recordings in a browser. Open the case study and practice notebooks in Jupyter with a Python 3 kernel.
 The larger experiments need their {a(media+'python/requirements-all.txt','Python packages')} installed in advance.
 The online course adds live controls, a Python editor, bookmarks and progress tracking.
 The reader does not change your online record.</p></aside>
 <nav aria-label="Guide"><a href="#chapters">16 chapters</a><a href="#semesters">8 semester challenges</a><a href="#glossary">Glossary</a>
-<a href="{URL}{PACK}">Download offline ZIP · 37 MB ↗</a>
+<a href="{URL}{PACK}">Download offline ZIP · 37.5 MB ↗</a>
 <a href="{URL}guide/">Interactive study guide ↗</a></nav>
 <div id="chapters" class="chapters">{''.join(cards)}</div>
 <section id="semesters" class="unit"><h2>Semester challenges</h2>
@@ -190,6 +194,29 @@ From the unpacked course directory with the environment active, run</p>
 </section>"""
 
 
+def case_study(c, references):
+    n, d = c["id"], c["caseStudy"]
+    rows = "".join(f'<tr><th scope="row">{esc(label)}</th><td>{value:,.8g}</td></tr>'
+                   for label, value in d["rows"])
+    links = " · ".join(a(*references[s]) for s in d["lessons"])
+    source, address = d["source"]
+    return f"""<section class="unit" id="case-study">
+<p class="tag">Case study · {esc(d['topic'])}</p><h2>{esc(d['title'])}</h2>
+<p><strong>{esc(d['question'])}</strong></p><p>{esc(d['context'])}</p>
+<p>Review the concepts · {links}</p>
+<h3>Make a prediction</h3><p>{esc(d['method'])}</p>
+{pre(d['rule'], 'math')}
+<div class="actions">{a(f'../python/cases/{n:02}.py','Case script')}{a(f'../notebooks/cases/{n:02}.ipynb','Case notebook')}
+{a(URL+c['paths']['case'],'Run in the browser ↗')}</div>
+{pre(d['code'])}
+<table><caption>Reference run · {esc(d['unit'])}</caption><tbody>{rows}</tbody></table>
+<p>{esc(d['result'])}</p><h3>Make a decision</h3><p>{esc(d['decision'])}</p>
+<aside><b>Limitations</b><p>{esc(d['caution'])}</p></aside>
+<h3>Change one thing</h3><p>{esc(d['change'])}</p>
+<p>{a('#case-answer','Check your reasoning')} · {a(address, source)}</p>
+</section>"""
+
+
 def chapter(c, lab, count, references):
     n = c["id"]
     items = c["lessons"]
@@ -205,14 +232,17 @@ def chapter(c, lab, count, references):
 <p class="intro">{esc(c['summary'])}</p></div><img src="../art/{n}.webp" alt=""></div>
 <nav id="contents" aria-label="Chapter contents"><div><h2>In this chapter</h2>
 {ordered((a('#'+item['slug'],item['title']) for item in items),'grid')}
-<div class="actions">{a('#lab','Visual lab')}{a('#project','Project')}{a('#answers','Answer key')}
+<div class="actions">{a('#lab','Visual lab')}{a('#project','Project')}{a('#case-study','Case study')}{a('#answers','Answer key')}
 {a(URL+paths(n)['chapter'],'Interactive chapter ↗')}</div></div></nav>
 {''.join(sections)}
 {experiment(n,lab)}
 {project(c)}
+{case_study(c, references)}
 <section class="unit solutions" id="answers"><h2>Answer key</h2>
 <p>Compare your reasoning as well as your results. Try a new input that would expose a mistake in a plausible implementation.</p>
-{''.join(keys)}</section>
+{''.join(keys)}
+<div id="case-answer"><h3>Case study · {esc(c['caseStudy']['topic'])}</h3>
+<p>{esc(c['caseStudy']['answer'])}</p>{a('#case-study','Back to the case study')}</div></section>
 <nav class="last" aria-label="Other chapters">{''.join(neighbors)}</nav>""", unit=c)
 
 
@@ -242,7 +272,7 @@ Extract the entire archive and open index.html in a browser. No server is requir
 Keep the directories together. Print a chapter to get the exercises and its answer key.
 The interactive editor, tracking and live labs are online at {URL}
 
-The practice notebooks use the Python standard library in a Jupyter kernel.
+The case study and practice notebooks use the Python standard library in a Jupyter kernel.
 For larger projects install the dependencies before going offline. Read Python code
 before running it. Scripts write their figures into runs/ in the working directory.
 

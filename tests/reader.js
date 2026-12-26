@@ -67,6 +67,12 @@ try {
     assert.equal(await page.locator(".solutions article").count(), 6);
     assert.equal(await page.locator(".cases").count(), 6);
     assert.equal(await page.locator(".check").count(), 6);
+    assert.ok((await page.locator("#case-study tr").count()) >= 2);
+    assert.equal(await page.locator("#case-study [download]").count(), 2);
+    assert.equal(
+      await page.locator("#case-answer a").getAttribute("href"),
+      "#case-study",
+    );
     assert.equal(await page.locator("video track").count(), 1);
     assert.ok(
       await page.evaluate(

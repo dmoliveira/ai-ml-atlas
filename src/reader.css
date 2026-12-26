@@ -297,6 +297,27 @@ aside p:last-child {
 header .pill {
   font-size: 0.95rem;
 }
+table {
+  border-collapse: collapse;
+  width: 100%;
+  break-inside: avoid;
+  text-align: left;
+  font-variant-numeric: tabular-nums;
+}
+caption {
+  text-align: left;
+  font-weight: 700;
+  color: var(--ink);
+}
+th,
+td {
+  padding: 0.5rem;
+  border-bottom: 1px solid var(--border);
+}
+td {
+  text-align: right;
+}
+#case-answer,
 .solutions article + article {
   margin-top: 2rem;
   border-top: 1px solid var(--border);
