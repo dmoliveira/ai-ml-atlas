@@ -197,7 +197,7 @@ def audit():
             lesson = pages["lessons/" + slug + "/"]
             content = lesson.data["main"]
             session = sessions[slug]
-            assert "session" not in l and l["goal"] == session["goal"]
+            assert "session" not in l and "goal" not in l
             assert l["activity"] == session["experiment"]["title"]
             assert {"problem", "experiment"}.issubset(lesson.ids)
             assert {"problem-" + slug, "answer-" + slug}.issubset(reader.ids)

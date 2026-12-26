@@ -38,6 +38,7 @@ test("All lessons and lab links resolve in the right year and chapter", () => {
     c.lessons.forEach((l) => assert.equal(lessons[l.idx].slug, l.slug));
   }
   assert.equal(findItems("attENtion")[0].key, "lesson/attention");
+  assert.equal(findItems("how sharply")[0].key, "lesson/attention");
   assert.equal(findItems("FAISS")[0].id, 13);
   assert.equal(findItems("gradient DESCENT 3D")[0].key, "lab/2");
   assert.equal(findItems("no-such-library").length, 0);

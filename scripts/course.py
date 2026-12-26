@@ -24,7 +24,6 @@ def compile_course():
         sessions = {}
         for lesson in chapter["lessons"]:
             session = lesson.pop("session")
-            lesson["goal"] = session["goal"]
             lesson["activity"] = session["experiment"]["title"]
             sessions[lesson["slug"]] = session
         write(f"sessions/{chapter['id']}.json", sessions)

@@ -61,7 +61,6 @@ export const items = chapters.flatMap((c) =>
         l.why,
         l.exercise.goal,
         l.exercise.entry,
-        l.goal,
         l.activity,
       ].join(" "),
     })),
