@@ -29,6 +29,13 @@ The prebuild steps compile the Python-authored course and copy the pinned Pyodid
 - Define one controlled change in [bank.py](curriculum/cases/bank.py). Calculate both sets of answers independently and cover the new outcome in [the case tests](tests/cases.py). Run `npm run notebooks` and include the matching Python scripts and case notebooks. The case browser check runs both programs in WebAssembly and verifies that each draft survives switching.
 - Keep published URLs stable in [the chapter map](curriculum/addresses.py) and the case and lesson slugs. Add static content and structured data for every new public route. [The discovery checks](tests/discovery.py) inspect the produced HTML without scripts, compare it with the curriculum, and follow links from the homepage.
 
+## Write a library tutorial
+
+- Pick one behavior a student can reproduce on a CPU. Put three percent cells in [the tutorial scripts](public/python/tutorials). Keep inputs small enough to trace by hand. Use a fixed seed where needed and state the package constraints.
+- Add to [the tutorial bank](curriculum/tutorials). Include the starting problem, each step’s purpose and observed output, a wrong-answer hint, one controlled change, a worked solution and a link to the primary documentation. Choose two lessons that lead naturally into the experiment.
+- Draw the result in [tutorial_figures.py](scripts/tutorial_figures.py). Describe the comparison in words in [the figure metadata](curriculum/tutorials/bank.py). The same figure appears in the article, reading edition and link preview. Run `python scripts/tutorial_figures.py` in the project environment and inspect small and large renderings.
+- Run `npm run notebooks` to update the four notebook series. The normal checks compare notebook cells with their sources. Run `npm run test:tutorials` with the full Python environment active to execute the three examples and the follow-up cell for each library and compare stdout with the displayed answers.
+
 ## Maintain the worksheets and reading edition
 
 - Edit [the investigation briefs](curriculum/capstones.py) and run `npm run briefs` to regenerate the Markdown worksheets. Each one pairs two chapters. Keep the examples compatible with the corresponding Python projects.
@@ -57,6 +64,7 @@ source .venv/bin/activate
 python -m pip install -r public/python/requirements-all.txt
 python tests/projects.py 7 12 13
 python tests/projects.py
+python tests/tutorials.py --execute
 ```
 
 ## Update a lab or recording
@@ -86,4 +94,4 @@ Use stable lesson IDs. The identifiers in [the route map](src/urls.js) also iden
 
 Write one [glossary entry](curriculum/concepts) per lesson with a short definition, searchable aliases, a realistic mistake, two possible repairs, a worked explanation and a different lesson to follow. Supply the effective repair first. The renderer varies the displayed order in all editions. Regenerate notebooks after editing a lesson or glossary entry.
 
-Run `npm run build` followed by `npm run test:discovery` to check the built HTML, project-relative asset paths, structured data, sitemap, old fragment links, browser history and no-script navigation. The [search review](docs/search-review.md) describes the baseline. A title or summary should help someone choosing between lessons. Avoid promises about grades, rankings or measured performance without evidence.
+Run `npm run build` followed by `npm run test:discovery` to check the built HTML, project-relative asset paths, structured data, sitemap, old fragment links, browser history and no-script navigation. The [search review](docs/search-review.md) describes the baseline and verification. Maintain the [lab descriptions and image text](curriculum/previews.py) alongside the corresponding experiments. A title or summary should help someone choosing between lessons. Avoid promises about grades, rankings or measured performance without evidence.

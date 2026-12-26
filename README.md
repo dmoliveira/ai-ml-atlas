@@ -12,7 +12,7 @@
 <p align="center">
   <a href="https://github.com/dmoliveira/ai-ml-atlas/actions/workflows/pages.yml"><img alt="Course checks and deployment" src="https://github.com/dmoliveira/ai-ml-atlas/actions/workflows/pages.yml/badge.svg"></a>
   <a href="https://dmoliveira.github.io/ai-ml-atlas/curriculum/"><img alt="96 lessons" src="https://img.shields.io/badge/lessons-96-006e63"></a>
-  <a href="public/notebooks"><img alt="48 Python notebooks" src="https://img.shields.io/badge/Python-48_notebooks-296791?logo=python&amp;logoColor=white"></a>
+  <a href="public/notebooks"><img alt="58 Python notebooks" src="https://img.shields.io/badge/Python-58_notebooks-296791?logo=python&amp;logoColor=white"></a>
   <a href="LICENSE"><img alt="License MIT" src="https://img.shields.io/badge/license-MIT-356b49"></a>
 </p>
 
@@ -20,15 +20,30 @@ How many bikes will students borrow tomorrow? [Start with three numbers](https:/
 
 **Free, self-paced and open source.** Follow the [eight-semester study guide](https://dmoliveira.github.io/ai-ml-atlas/guide/) alongside a degree, or jump directly into a project. The lessons need no installation, account, GPU or API key.
 
-**[Read and print the chapters](https://dmoliveira.github.io/ai-ml-atlas/reader/)** · **[Download the offline course (37.5 MB ZIP)](https://dmoliveira.github.io/ai-ml-atlas/ai-ml-atlas-offline.zip)**
+**[Read and print the chapters](https://dmoliveira.github.io/ai-ml-atlas/reader/)** · **[Download the offline course (38.1 MB ZIP)](https://dmoliveira.github.io/ai-ml-atlas/ai-ml-atlas-offline.zip)**
 
-Unzip the entire folder and open `index.html`. The reading edition includes the 96 lessons, answer keys, worked lab calculations, 96 narrated introductions, 16 captioned videos, 16 case studies, 48 notebooks, Python projects and eight semester worksheets. Reading and playback work offline without JavaScript. Install Jupyter and any project libraries before disconnecting if you plan to run code.
+Unzip the entire folder and open `index.html`. The reading edition includes the 96 lessons, answer keys, worked lab calculations, 96 narrated introductions, 16 captioned videos, 16 case studies, ten library tutorials, 58 notebooks, Python projects and eight semester worksheets. Reading and playback work offline without JavaScript. Install Jupyter and any project libraries before disconnecting if you plan to run code.
 
 ## 📖 Find a term and test your reasoning
 
 Look up [96 definitions in the glossary](https://dmoliveira.github.io/ai-ml-atlas/glossary/). Each entry leads to a worked example and a decision with two possible corrections. Try the [base rate problem](https://dmoliveira.github.io/ai-ml-atlas/lessons/conditional-probability/?practice=diagnosis), [attention weights](https://dmoliveira.github.io/ai-ml-atlas/lessons/attention/?practice=diagnosis) or [FAISS distance units](https://dmoliveira.github.io/ai-ml-atlas/lessons/flat-index/?practice=diagnosis). Use **Unsolved only** to return to open questions.
 
-Every lesson, chapter, case study, project and lab has a direct URL that you can bookmark or share. You can read the lesson and check answers before JavaScript loads. Enable JavaScript to run Python, manipulate experiments and save progress.
+Every lesson, chapter, case study, library tutorial, project and lab has a direct URL that you can bookmark or share. You can read the lesson and check answers before JavaScript loads. Enable JavaScript to run Python, manipulate experiments and save progress.
+
+## 🧰 Learn a Python library by debugging a result
+
+Why does one join turn 42 minutes into 72? [Investigate the pandas merge](https://dmoliveira.github.io/ai-ml-atlas/tutorials/pandas-merge-validation/). Trace each input row through the join and check the result before revealing the repair.
+
+[![A duplicated station A multiplies two rides and adds 30 minutes](public/plots/tutorials/pandas-merge-validation.png)](https://dmoliveira.github.io/ai-ml-atlas/tutorials/pandas-merge-validation/)
+
+The [ten illustrated tutorials](https://dmoliveira.github.io/ai-ml-atlas/tutorials/) pair three short code cells with expected outputs, a quiz and an experiment. Open the [notebooks](public/notebooks/tutorials) or [Python scripts](public/python/tutorials) to try a change.
+
+| Work with | Try these examples |
+| --- | --- |
+| Data and plots | [NumPy broadcasting](https://dmoliveira.github.io/ai-ml-atlas/tutorials/numpy-broadcasting/) · [pandas merge validation](https://dmoliveira.github.io/ai-ml-atlas/tutorials/pandas-merge-validation/) · [Matplotlib error bars](https://dmoliveira.github.io/ai-ml-atlas/tutorials/matplotlib-error-bars/) |
+| Uncertainty and testing | [SciPy paired bootstrap](https://dmoliveira.github.io/ai-ml-atlas/tutorials/scipy-paired-bootstrap/) · [scikit-learn GroupKFold](https://dmoliveira.github.io/ai-ml-atlas/tutorials/scikit-learn-groupkfold/) |
+| Graphs and trees | [NetworkX weighted paths](https://dmoliveira.github.io/ai-ml-atlas/tutorials/networkx-weighted-paths/) · [XGBoost early stopping](https://dmoliveira.github.io/ai-ml-atlas/tutorials/xgboost-early-stopping/) |
+| Neural networks and retrieval | [PyTorch cross-entropy](https://dmoliveira.github.io/ai-ml-atlas/tutorials/pytorch-cross-entropy/) · [Transformers padding masks](https://dmoliveira.github.io/ai-ml-atlas/tutorials/transformers-padding-mask/) · [FAISS cosine search](https://dmoliveira.github.io/ai-ml-atlas/tutorials/faiss-cosine-search/) |
 
 ## 📊 Investigate a decision with Python
 
@@ -109,7 +124,7 @@ python public/python/01.py
 Open `runs/01.png` and compare it with the [reference run](public/plots/01.png). On Windows PowerShell, activate with `.venv\Scripts\Activate.ps1`.
 
 - The base environment includes NumPy, pandas, SciPy, Matplotlib, scikit-learn and NetworkX.
-- For all 16 projects, install `python -m pip install -r public/python/requirements-all.txt` to add XGBoost, PyTorch, Hugging Face Transformers and FAISS CPU. The scripts generate their data or use bundled samples. They train without downloading pretrained weights.
+- For all 16 projects and ten tutorials, install `python -m pip install -r public/python/requirements-all.txt` to add XGBoost, PyTorch, Hugging Face Transformers and FAISS CPU. The scripts generate their data or use bundled samples. They train without downloading pretrained weights.
 - Inspect the [observed results](curriculum/outcomes.py), [dataset credits](public/plots/CREDITS.md) and [validation record](docs/validation.md).
 
 ## 🛠️ Run the website
