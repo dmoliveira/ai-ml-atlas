@@ -1,12 +1,99 @@
-<a href="https://dmoliveira.github.io/ai-ml-atlas/"><img src="public/art/atlas.webp" width="100%" alt="A small field robot reading an orange book by an alpine lake"></a>
+<a href="https://dmoliveira.github.io/ai-ml-atlas/"><img src="public/art/atlas.webp" width="100%" alt="A field robot reading an orange book above an alpine lake and an observatory"></a>
 
 <h1 align="center">🧭 AI/ML Atlas</h1>
-<p align="center"><strong>Artificial intelligence and machine learning for computer science and engineering students</strong></p>
 
-Learn an idea, predict what a model will do, run a Python experiment and explain the difference. Follow a [four-year route](docs/plan.md) or pick a topic you need for a project.
+<p align="center"><strong>An open, interactive AI and machine learning course for computer science and engineering students</strong></p>
 
-## 💙 Support the project
+<p align="center">
+  <a href="https://dmoliveira.github.io/ai-ml-atlas/"><img alt="Open the course" src="https://img.shields.io/badge/Start_learning-GitHub_Pages-006e63?style=for-the-badge&amp;logo=githubpages&amp;logoColor=white"></a>
+  <a href="https://github.com/dmoliveira/ai-ml-atlas/discussions"><img alt="Join GitHub Discussions" src="https://img.shields.io/badge/Join_the_community-18445b?style=for-the-badge&amp;logo=github&amp;logoColor=white"></a>
+  <a href="https://buy.stripe.com/8x200i8bSgVe3Vl3g8bfO00"><img alt="Support via Stripe" src="https://img.shields.io/badge/Support_the_project-635BFF?style=for-the-badge&amp;logo=stripe&amp;logoColor=white"></a>
+</p>
+<p align="center">
+  <a href="https://github.com/dmoliveira/ai-ml-atlas/actions/workflows/pages.yml"><img alt="Course checks and deployment" src="https://github.com/dmoliveira/ai-ml-atlas/actions/workflows/pages.yml/badge.svg"></a>
+  <a href="https://dmoliveira.github.io/ai-ml-atlas/#/curriculum"><img alt="96 lessons" src="https://img.shields.io/badge/lessons-96-006e63"></a>
+  <a href="public/notebooks"><img alt="16 Python notebooks" src="https://img.shields.io/badge/Python-16_notebooks-296791?logo=python&amp;logoColor=white"></a>
+  <a href="LICENSE"><img alt="License MIT" src="https://img.shields.io/badge/license-MIT-356b49"></a>
+</p>
 
-All learning materials are free. [Optional donations via Stripe](https://buy.stripe.com/8x200i8bSgVe3Vl3g8bfO00) help maintain the lessons and fund new open education projects.
+How many bikes will students borrow tomorrow? [Start with three numbers](https://dmoliveira.github.io/ai-ml-atlas/#/lesson/first-model) and run your first forecast in a browser. By the end of the course you can train a small transformer, benchmark a vector index and decide whether a model should ship.
 
-[MIT](LICENSE) · Diego Marinho · [Artwork](docs/art.md)
+**Free, self-paced and open source.** Follow the [eight-semester study guide](https://dmoliveira.github.io/ai-ml-atlas/#/guide) alongside a degree, or jump directly into a project. The lessons need no installation, account, GPU or API key.
+
+## 🔬 Try an experiment
+
+| [Rotate a loss surface](https://dmoliveira.github.io/ai-ml-atlas/#/lab/2?v=0.65,8) | [Look inside attention](https://dmoliveira.github.io/ai-ml-atlas/#/lab/12?v=3,1,0) |
+| --- | --- |
+| [![Teal 3D objective with an orange starting point](public/video/2.webp)](https://dmoliveira.github.io/ai-ml-atlas/#/lab/2?v=0.65,8) | [![Token attention heatmap and the selected row](public/video/12.webp)](https://dmoliveira.github.io/ai-ml-atlas/#/lab/12?v=3,1,0) |
+| Keep eight steps. Increase the learning rate from 0.65 to 1.05. Which coordinate stops converging first? | Select “sees” and turn on the causal mask. Where does the weight assigned to future tokens go? |
+
+Each of the [16 labs](https://dmoliveira.github.io/ai-ml-atlas/#/labs) has live controls, a numerical table, a short narrated video with captions, four replayable settings and a way to save and compare runs. Take the chart as a PNG, analyze its CSV with pandas or send a classmate an exact settings link.
+
+## 🗺️ Choose a route
+
+| Year | Four chapters | A project to try |
+| --- | --- | --- |
+| [1 · Foundations](https://dmoliveira.github.io/ai-ml-atlas/#/curriculum?year=1) | Python and data, linear algebra and probability, evaluation, classical AI search | [Audit a fault detector](https://dmoliveira.github.io/ai-ml-atlas/#/project/3). How does the score change when every test device is new? |
+| [2 · Machine learning](https://dmoliveira.github.io/ai-ml-atlas/#/curriculum?year=2) | Regression, classification, trees and boosting, clustering and dimensionality reduction | [Benchmark tree ensembles](https://dmoliveira.github.io/ai-ml-atlas/#/project/7). Compare a tree, a forest and XGBoost on identical splits. |
+| [3 · Deep learning](https://dmoliveira.github.io/ai-ml-atlas/#/curriculum?year=3) | Neural networks, computer vision, time series and sequences, transformers | [Train a tiny BERT model](https://dmoliveira.github.io/ai-ml-atlas/#/project/12). Remove the informative context and test it again. |
+| [4 · Advanced AI](https://dmoliveira.github.io/ai-ml-atlas/#/curriculum?year=4) | Retrieval and vector search, generative models, reinforcement learning, responsible ML systems | [Build a FAISS index](https://dmoliveira.github.io/ai-ml-atlas/#/project/13). Compare retrieval relevance with approximate search fidelity. |
+
+### 🧠 Make an idea stick
+
+1. **Predict.** Read or listen to a short explanation, trace the worked example and predict the output.
+2. **Change one thing.** Run real Python in the page, edit it and explain what changed. Each lesson includes a programming prompt, a concept check and four numerical variants.
+3. **Revisit.** Solve a numerical problem to schedule a [review](https://dmoliveira.github.io/ai-ml-atlas/#/review). A missed or revealed answer stays due. Correct reviews gradually extend the interval.
+4. **Build.** Run a [chapter project](https://dmoliveira.github.io/ai-ml-atlas/#/projects), reproduce the reference plot and test a change. Each semester ends with an open challenge and a peer review.
+
+Use **⌘K / Ctrl+K** to search. Bookmark a chapter, lesson, experiment or project. [My learning](https://dmoliveira.github.io/ai-ml-atlas/#/learning) keeps your completion, solved checks, review dates, notes, project milestones and the last eight saved runs per lab in your browser.
+
+> [!TIP]
+> Export your JSON record before switching devices, browsers or sites, or clearing local data. Import previews the counts before replacing the current record. Keep that file private. Save edited Python separately with the download button.
+
+## 🐍 Run a Python project
+
+The lesson editor loads a self-hosted [Pyodide](https://github.com/pyodide/pyodide/tree/314.0.8) runtime on first use. It runs the standard-library examples in a fresh worker. Only execute code you trust.
+
+For larger experiments, open a notebook directly in Colab or use Python 3.12 locally. The [notebooks](public/notebooks) start with the six chapter examples and finish with an end-to-end CPU experiment. Install any missing dependencies using the commented setup cell.
+
+[![Open the bike forecast in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/dmoliveira/ai-ml-atlas/blob/main/public/notebooks/01.ipynb) &nbsp; [Bike forecast](public/python/01.py) · [PyTorch vision](public/python/10.py) · [Diffusion](public/python/14.py) · [Release audit](public/python/16.py)
+
+```bash
+git clone https://github.com/dmoliveira/ai-ml-atlas.git
+cd ai-ml-atlas
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r public/python/requirements.txt
+python public/python/01.py
+```
+
+Open `runs/01.png` and compare it with the [reference run](public/plots/01.png). On Windows PowerShell, activate with `.venv\Scripts\Activate.ps1`.
+
+- The base environment includes NumPy, pandas, SciPy, Matplotlib, scikit-learn and NetworkX.
+- For all 16 projects, install `python -m pip install -r public/python/requirements-all.txt` to add XGBoost, PyTorch, Hugging Face Transformers and FAISS CPU. The scripts generate their data or use bundled samples. They train without downloading pretrained weights.
+- Inspect the [observed results](curriculum/outcomes.py), [dataset credits](public/plots/CREDITS.md) and [validation record](docs/validation.md).
+
+## 🛠️ Run the website
+
+Use Node.js 24 or later, npm and Python 3.12. The website build itself uses only Python’s standard library.
+
+```bash
+npm ci
+npm run dev
+```
+
+The development server prints its local URL. `npm run build` creates the static `dist/` site and `npm run preview` serves it. GitHub Actions tests a production build and publishes that artifact to GitHub Pages on pushes to `main`.
+
+See the [contributor guide](CONTRIBUTING.md) for checks, authoring, audio and video generation.
+
+## 💬 Learn together
+
+[Ask a question](https://github.com/dmoliveira/ai-ml-atlas/discussions/categories/q-a) · [Share a replication](https://github.com/dmoliveira/ai-ml-atlas/discussions/categories/show-and-tell) · [Find a study group](https://github.com/dmoliveira/ai-ml-atlas/discussions/categories/general) · [Report a correction](https://github.com/dmoliveira/ai-ml-atlas/issues/new/choose)
+
+Bring a prediction, the settings you tried and one surprising result. A clear negative result is useful. Follow the [community guidelines](CODE_OF_CONDUCT.md).
+
+## 💙 Support open education
+
+[Donate via Stripe](https://buy.stripe.com/8x200i8bSgVe3Vl3g8bfO00) to help Diego maintain the course, refresh the experiments and create more accessible learning material. [Support is optional](docs/support-the-project.md). All activities remain free.
+
+Created by [Diego Marinho](https://github.com/dmoliveira) · [MIT license](LICENSE) · [Illustrations and GPT Image prompts](docs/art.md) · [Media and third-party notices](docs/credits.md)
