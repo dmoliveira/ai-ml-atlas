@@ -5,6 +5,7 @@ summary = "Explore sampling, latent variables and denoising on small datasets."
 libraries = ["PyTorch", "NumPy", "Matplotlib"]
 requires = [8, 9, 12]
 reading = [
+    ["Holtzman et al. · Nucleus sampling", "https://arxiv.org/abs/1904.09751"],
     ["Kingma & Welling · Auto-Encoding Variational Bayes", "https://arxiv.org/abs/1312.6114"],
     ["Goodfellow et al. · Generative Adversarial Nets", "https://arxiv.org/abs/1406.2661"],
     ["Ho et al. · Denoising Diffusion Probabilistic Models", "https://arxiv.org/abs/2006.11239"],
