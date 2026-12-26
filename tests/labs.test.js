@@ -94,3 +94,39 @@ test("ranking, diffusion recovery, reward propagation and slice gates", () => {
   assert.equal(simulate(16, [0.45, 0]).ok, true);
   assert.equal(simulate(16, [0.45, 0.32]).ok, false);
 });
+import { readings, dataCSV } from "../src/labs/tables.js";
+test("Every lab has a numerical alternative with reproducible CSV rows", () => {
+  labs.forEach((l, j) => {
+    for (const [values] of l.shots) {
+      const data = simulate(j + 1, values);
+      const { caption, columns, rows } = readings(j + 1, data);
+      assert.ok(rows.length && columns.length && caption);
+      rows.forEach((row) => {
+        assert.equal(row.length, columns.length);
+        row.forEach((v) =>
+          assert.ok(typeof v === "string" || Number.isFinite(v)),
+        );
+      });
+      const csv = dataCSV(j + 1, data, values)
+        .trim()
+        .split("\r\n");
+      assert.equal(csv.length, rows.length + 1);
+      assert.ok(
+        csv.slice(1).every((row) => row.endsWith("," + values.join(","))),
+      );
+      if (j === 9)
+        close(
+          rows.reduce((s, r) => s + r[4], 0),
+          data.metrics.Response,
+        );
+      if (j === 10) rows.forEach((r) => close(r[2], r[3]));
+      if (j === 11)
+        rows.forEach((r) =>
+          close(
+            r.slice(1).reduce((s, x) => s + x, 0),
+            1,
+          ),
+        );
+    }
+  });
+});
