@@ -13,6 +13,8 @@ from scripts.casebooks import case_book, script
 from scripts.practice import practice_book, verify_practice
 
 site = "https://dmoliveira.github.io/ai-ml-atlas/"
+base = [line.strip() for line in (root / "public/python/requirements.txt").read_text().splitlines()
+        if line.strip() and not line.startswith("#")]
 extras = {7: "xgboost>=3,<4", 9: "torch>=2.5,<3", 10: "torch>=2.5,<3",
           11: "torch>=2.5,<3", 12: "torch>=2.5,<3 transformers>=4.48,<5",
           13: "faiss-cpu>=1.10,<2", 14: "torch>=2.5,<3"}
@@ -69,8 +71,7 @@ def notebook(c, practice=False, case=False):
         "\n".join(f"{j}. {task}" for j, task in enumerate(c["milestones"], 1)) +
         "\n\nInstall missing packages in your own notebook kernel. The next cell is commented out by default. "
         "Restart the kernel after changing existing package versions. Use Python 3.12 for the tested environment.")
-    deps = ["numpy>=2,<3", "matplotlib>=3.9,<4", "pandas>=2.2,<4", "scipy>=1.14,<2",
-            "scikit-learn>=1.6,<2", "networkx>=3.2,<4"] + extras.get(i, "").split()
+    deps = base + extras.get(i, "").split()
     add("# %pip install " + " ".join(f'"{s}"' for s in deps), True)
     script = (root/"public/python"/f"{i:02}.py").read_text()
     for block in re.split(r"^# %% ", script, flags=re.MULTILINE)[1:]:

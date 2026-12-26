@@ -1,6 +1,7 @@
 # Python 3.12 is the tested interpreter. Base projects: 01–06, 08, 15, 16.
 numpy>=2.0,<3
-scipy>=1.14,<2
+# The paired bootstrap tutorial uses the rng argument added in SciPy 1.15.
+scipy>=1.15,<2
 pandas>=2.2,<4
 matplotlib>=3.9,<4
 scikit-learn>=1.6,<2
