@@ -43,10 +43,17 @@ def notebook(c, practice=False):
         add(f"## {j}. {lesson['title']}\n\n{lesson['lead']}\n\n{lesson['why']}\n\n"
             f"**Rule**\n\n{lesson['rule']}\n\n**Worked example**\n\n{lesson['worked']}")
         add(lesson["code"], True)
+        concept = lesson["concept"]
+        choices = concept["repairs"][::-1] if concept["reverse"] else concept["repairs"]
         prompt, result, reason = lesson["drills"][0]
         add(f"**Change one thing**\n\n{lesson['tryIt']}\n\n**Check your reasoning**\n\n{prompt}\n\n"
             f"<details><summary>Worked answer</summary>\n\n{reason} Answer = {result:g}.\n\n</details>\n\n"
-            f"[More practice]({site}lessons/{lesson['slug']}/)")
+            f"**{concept['term']}**\n\n{concept['definition']}\n\n"
+            f"**Spot the mistake**\n\n{concept['claim']}\n\n1. {choices[0]}\n2. {choices[1]}\n\n"
+            f"<details><summary>Check your diagnosis</summary>\n\n"
+            f"Choice {1+int(concept['reverse'])}. {concept['explanation']}\n\n</details>\n\n"
+            f"[More practice]({site}lessons/{lesson['slug']}/) · "
+            f"[Related concept]({site}lessons/{concept['related']}/)")
     add(f"## Project · {c['project']}\n\n{c['brief']}\n\n" +
         "\n".join(f"{j}. {task}" for j, task in enumerate(c["milestones"], 1)) +
         "\n\nInstall missing packages in your own notebook kernel. The next cell is commented out by default. "

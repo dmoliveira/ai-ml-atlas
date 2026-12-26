@@ -49,6 +49,10 @@ try {
   assert.ok(page.url().endsWith("#key-first-model"));
   await page.locator("header .identity").click();
   await page.locator(".entry").first().waitFor();
+  assert.equal(await page.locator("#glossary dt").count(),96);
+  await page.locator('#glossary a[href="12.html#attention"]').click();
+  assert.ok(page.url().endsWith("12.html#attention"));
+  assert.ok((await page.locator("#attention").textContent()).includes("Spot the mistake"));
   for (let i = 1; i <= 16; i++) {
     if (i === 1) await page.setViewportSize({ width: 320, height: 716 });
     const path = new URL(

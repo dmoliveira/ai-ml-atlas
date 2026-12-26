@@ -409,3 +409,6 @@ header .pill {
     text-decoration: none;
   }
 }
+#glossary dl { margin: 1.3em 0 0; }
+#glossary dt { margin-top: 1em; font-weight: 750; break-after: avoid; }
+#glossary dd { margin: .2em 0 0; break-inside: avoid; }

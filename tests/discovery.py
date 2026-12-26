@@ -160,6 +160,9 @@ def audit():
     for c in units:
         for l in c["lessons"]:
             content = pages["lessons/" + l["slug"] + "/"].data["main"]
+            for key in ("definition", "claim", "explanation"):
+                assert l["concept"][key] in content, (l["slug"], key)
+            assert pages["lessons/" + l["slug"] + "/"].meta["description"] == l["concept"]["definition"]
             for key in ("lead", "worked", "code", "question"):
                 assert " ".join(l[key].split()) in content, (l["slug"], key)
         assert c["observed"] in pages[c["paths"]["project"]].data["main"], c["id"]

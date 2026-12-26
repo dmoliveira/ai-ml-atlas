@@ -80,6 +80,10 @@ def index(units, root=False):
 <p>{a(f'{reading}{n:02}.html#lab', 'Lab')} · {a(f'{reading}{n:02}.html#project','Project')} ·
 {a(f'{media}notebooks/practice/{n:02}.ipynb','Practice notebook')}</p>
 </section>""")
+    terms = sorted((l["concept"]["term"], l["concept"]["definition"], c["id"], l["slug"])
+                   for c in units for l in c["lessons"])
+    glossary = "".join(f'<dt>{a(reading+f"{n:02}.html#"+slug, name)}</dt><dd>{esc(text)}</dd>'
+                       for name, text, n, slug in terms)
     return wrap("Course library", f"""
 <img class="banner" src="{media}art/atlas.webp" alt="A small field robot reads above an alpine lake">
 <p class="tag">Reading and print edition</p><h1>AI &amp; Machine Learning</h1>
@@ -90,7 +94,7 @@ Try the problems on paper, then check the answer key at the end of each chapter.
 The larger experiments need their {a(media+'python/requirements-all.txt','Python packages')} installed in advance.
 The online course adds live controls, a Python editor, bookmarks and progress tracking.
 The reader does not change your online record.</p></aside>
-<nav aria-label="Guide"><a href="#chapters">16 chapters</a><a href="#semesters">8 semester challenges</a>
+<nav aria-label="Guide"><a href="#chapters">16 chapters</a><a href="#semesters">8 semester challenges</a><a href="#glossary">Glossary</a>
 <a href="{URL}{PACK}">Download offline ZIP · 37 MB ↗</a>
 <a href="{URL}guide/">Interactive study guide ↗</a></nav>
 <div id="chapters" class="chapters">{''.join(cards)}</div>
@@ -98,12 +102,17 @@ The reader does not change your online record.</p></aside>
 <p>Work through two chapters over twelve weeks. Allow two more weeks to test one question and review the evidence.
 Open a Markdown worksheet with any text editor.</p>
 {ordered(a(media+f"semesters/atlas-semester-{c['semester']:02}.md",c["capstone"]["title"]) for c in units if c["capstone"])}
-</section>""", root)
+</section><section id="glossary" class="unit"><h2>AI and machine learning glossary</h2>
+<p>Open any term to read its worked example and try a diagnosis.</p>
+<dl>{glossary}</dl></section>""", root)
 
 
-def lesson(item, number, idx):
+def lesson(item, number, idx, references):
     slug = item["slug"]
     task = item["exercise"]
+    concept = item["concept"]
+    options = concept["repairs"][::-1] if concept["reverse"] else concept["repairs"]
+    destination, label = references[concept["related"]]
     correct = (idx * 7 + len(slug)) % 3
     choices = item["choices"][1:]
     choices.insert(correct, item["choices"][0])
@@ -115,6 +124,8 @@ def lesson(item, number, idx):
 <p class="intro">{esc(item['lead'])}</p><p>{esc(item['why'])}</p>
 {pre(item["rule"],"math")}
 <h3>Worked example</h3><p>{esc(item['worked'])}</p>
+<aside><strong>{esc(concept['term'])}</strong><p>{esc(concept['definition'])}</p>
+{a('index.html#glossary','Full glossary')}</aside>
 <h3>Predict the output</h3>{pre(item["code"])}
 <p>{esc(item['tryIt'])}</p>
 <h3>Write a function</h3><p>{esc(task['goal'])}</p>{pre(task["starter"])}
@@ -124,6 +135,8 @@ def lesson(item, number, idx):
 {ordered(esc(choice) for choice in choices)}
 <h3>Numerical practice</h3>
 {ordered(esc(prompt) for prompt, _, _ in item["drills"])}
+<h3>Spot the mistake</h3><p>{esc(concept['claim'])}</p><p>Which correction would you make?</p>
+{ordered(esc(option) for option in options)}
 </div><div class="actions">{a('#key-'+slug,'Check answers')}
 {a(URL+'lessons/'+slug+'/?exercise=1','Run tests online ↗')}{a('#contents','Chapter contents')}</div></article>"""
     drills = (f"{esc(reason)} <b>Answer = {answer:g}</b>" for _, answer, reason in item["drills"])
@@ -131,6 +144,8 @@ def lesson(item, number, idx):
 <h3>{number}. {esc(item['title'])}</h3>
 <p><strong>Choice {correct+1} · {esc(item['choices'][0])}.</strong> {esc(item['reason'])}</p>
 {ordered(drills)}
+<p><strong>Correction {1+int(concept["reverse"])} · {esc(concept['repairs'][0])}</strong> {esc(concept['explanation'])}</p>
+<p>Connect with {a(destination, label)}.</p>
 <strong>One working implementation</strong>{pre(task['solution'])}
 <p class="online">{a('#'+slug,'Back to this lesson')}</p></article>"""
     return content, answers
@@ -175,10 +190,10 @@ From the unpacked course directory with the environment active, run</p>
 </section>"""
 
 
-def chapter(c, lab, count):
+def chapter(c, lab, count, references):
     n = c["id"]
     items = c["lessons"]
-    sections, keys = zip(*(lesson(item, i+1, (n-1)*6+i) for i,item in enumerate(items)))
+    sections, keys = zip(*(lesson(item, i+1, (n-1)*6+i, references) for i,item in enumerate(items)))
     neighbors = []
     if n > 1:
         neighbors.append(a(f"{n-1:02}.html", "← Previous chapter"))
@@ -214,8 +229,10 @@ def build(output):
     models = json.loads(subprocess.check_output(["node", "scripts/reader-data.js"], cwd=ROOT))
     assert len(units) == len(models)
     pages = {"index.html": index(units), "reader.css": (ROOT / "src/reader.css").read_text()}
+    references = {l["slug"]: (f"{c['id']:02}.html#{l['slug']}", l["concept"]["term"])
+                  for c in units for l in c["lessons"]}
     for c, model in zip(units, models):
-        pages[f"{c['id']:02}.html"] = chapter(c, model, len(units))
+        pages[f"{c['id']:02}.html"] = chapter(c, model, len(units), references)
     reading = output / "reader"
     reading.mkdir(exist_ok=True, parents=True)
     for name, text in pages.items():
