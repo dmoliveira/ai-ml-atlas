@@ -8,7 +8,7 @@
   },
   "scripts": {
     "dev": "vite",
-    "build": "vite build && python3 scripts/assets.py && python3 scripts/reader.py",
+    "build": "vite build && python3 scripts/assets.py && python3 scripts/reader.py && node scripts/pages.js",
     "preview": "vite preview",
     "test": "node --test tests/*.test.js && python3 tests/exercises.py && python3 tests/drills.py && python3 tests/coding.py && python3 scripts/notebooks.py --check && python3 scripts/briefs.py --check",
     "test:reader": "python3 tests/reader.py --browser",

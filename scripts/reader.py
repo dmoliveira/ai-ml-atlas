@@ -33,12 +33,27 @@ def ordered(strings, css=""):
     return f'<ol class="{css}">' + "".join(f"<li>{s}</li>" for s in strings) + "</ol>"
 
 
-def wrap(title, content, root=False):
+def wrap(title, content, root=False, unit=None):
     media, reading = ("", "reader/") if root else ("../", "")
+    canonical = URL + "reader/" + (f"{unit['id']:02}.html" if unit else "")
+    heading = (title + " · Exercises and solutions" if unit else "Printable AI and machine learning course") + " | AI/ML Atlas"
+    image = str(unit["id"]) if unit else "atlas"
+    description = (unit["summary"] + " Read six lessons with Python exercises, worked answers and a lab transcript."
+                   if unit else "Read and print 16 chapters with Python exercises, answer keys and lab calculations. Download a complete offline edition with audio and video.")
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{esc(title)} · AI/ML Atlas reader</title>
+<title>{esc(heading)}</title>
+<meta name="description" content="{esc(description)}">
+<link rel="canonical" href="{canonical}">
+<meta property="og:title" content="{esc(heading)}">
+<meta property="og:description" content="{esc(description)}">
+<meta property="og:url" content="{canonical}">
+<meta property="og:type" content="{'article' if unit else 'website'}">
+<meta property="og:site_name" content="AI/ML Atlas">
+<meta property="og:image" content="{URL}art/{image}.webp">
+<meta property="og:image:alt" content="{esc(title)} illustration">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="{reading}reader.css">
 <link rel="icon" href="{media}icon.svg" type="image/svg+xml"></head>
 <body><a class="skip" href="#main">Skip to main content</a>
@@ -183,7 +198,7 @@ def chapter(c, lab, count):
 <section class="unit solutions" id="answers"><h2>Answer key</h2>
 <p>Compare your reasoning as well as your results. Try a new input that would expose a mistake in a plausible implementation.</p>
 {''.join(keys)}</section>
-<nav class="last" aria-label="Other chapters">{''.join(neighbors)}</nav>""")
+<nav class="last" aria-label="Other chapters">{''.join(neighbors)}</nav>""", unit=c)
 
 
 def add(z, name, data):

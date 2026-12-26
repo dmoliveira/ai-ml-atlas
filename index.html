@@ -5,22 +5,9 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <base href="/" />
     <meta name="theme-color" content="#00675f" />
-    <meta
-      name="description"
-      content="Learn AI and machine learning with 96 interactive lessons, visual experiments and Python projects for computer science and engineering students."
-    />
-    <meta property="og:title" content="AI/ML Atlas · An interactive course" />
-    <meta
-      property="og:description"
-      content="Explore four years of AI and machine learning in the browser. Learn with code, visual labs, narrated lessons and projects."
-    />
-    <meta
-      property="og:image"
-      content="https://dmoliveira.github.io/ai-ml-atlas/art/atlas.webp"
-    />
-    <meta property="og:type" content="website" />
+    <link rel="sitemap" type="application/xml" href="./sitemap.xml" />
     <link rel="icon" type="image/svg+xml" href="./icon.svg" />
-    <title>AI/ML Atlas · Interactive machine learning</title>
+    <title data-page>AI/ML Atlas</title>
     <script>
       try {
         if (localStorage.getItem("aiml-atlas-theme") === "dark")
@@ -29,23 +16,12 @@
     </script>
     <script type="module" src="/src/main.js"></script>
   </head>
-  <body>
+  <body class="unhydrated">
     <a class="skip" href="#main">Skip to main content</a>
     <header id="header"></header>
     <main id="main" tabindex="-1"></main>
     <footer id="footer"></footer>
     <dialog id="dialog" aria-labelledby="dialog-title"></dialog>
     <div id="toast" role="status" aria-live="polite"></div>
-    <noscript>
-      <h1>AI/ML Atlas</h1>
-      <p>
-        Read the complete course without JavaScript or enable it for the
-        interactive labs and study record.
-      </p>
-      <a href="./reader/">Read and print all 16 chapters</a> ·
-      <a href="./ai-ml-atlas-offline.zip" download
-        >Download the offline course (37 MB)</a
-      >
-    </noscript>
   </body>
 </html>

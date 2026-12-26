@@ -1,3 +1,4 @@
+import { setHead } from "./metadata.js";
 import { readRoute, routeOf } from "./urls.js";
 import "./styles.css";
 import "./reading.css";
@@ -148,21 +149,6 @@ function closeMenu() {
   b.setAttribute("aria-label", "Open navigation");
   b.innerHTML = i("Menu");
 }
-function titleFor(path) {
-  return (
-    byKey.get(path)?.title ||
-    {
-      curriculum: "Curriculum",
-      labs: "Interactive labs",
-      projects: "Projects",
-      community: "Community",
-      learning: "My learning",
-      review: "Review practice",
-      guide: "Study guide",
-      "": "Interactive machine learning",
-    }[path]
-  );
-}
 export async function render(keepPosition = false) {
   delete document.documentElement.dataset.ready;
   cleanup?.();
@@ -177,11 +163,9 @@ export async function render(keepPosition = false) {
   route = path;
   const main = $("#main");
   shell(path);
-  const title = titleFor(path);
-  document.title =
-    typeof title === "string"
-      ? title + " · AI/ML Atlas"
-      : "Page not found · AI/ML Atlas";
+  setHead(path);
+  $(".skip").href = location.pathname + location.search + "#main";
+  document.body.classList.remove("unhydrated");
   if (!keepPosition) {
     window.scrollTo(0, 0);
     main.focus({ preventScroll: true });
@@ -198,7 +182,8 @@ export async function render(keepPosition = false) {
     cleanup = lesson(lessonById.get(id), params);
   else if (byKey.has(path) && kind === "project") project(chapter(id));
   else if (byKey.has(path) && kind === "lab") {
-    main.innerHTML = '<p class="empty" role="status">Opening experiment…</p>';
+    if (!main.querySelector(".initial.lab-page"))
+      main.innerHTML = '<p class="empty" role="status">Opening experiment…</p>';
     try {
       const { lab } = await import("./views/lab.js");
       if (token === serial) cleanup = lab(chapter(id), params);

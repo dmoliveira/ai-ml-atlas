@@ -22,6 +22,7 @@ class Page(HTMLParser):
         self.ids = set()
         self.paths = []
         self.captions = []
+        self.canonicals = []
         self.feed(data.decode("utf-8"))
         self.close()
 
@@ -31,6 +32,9 @@ class Page(HTMLParser):
         if "id" in attrs:
             assert attrs["id"] not in self.ids, attrs["id"]
             self.ids.add(attrs["id"])
+        if tag == "link" and attrs.get("rel") == "canonical":
+            self.canonicals.append(attrs["href"])
+            return  # Reference only. The reader must never fetch an external asset.
         if tag == "track":
             assert attrs["src"].startswith("data:text/vtt;base64,")
             self.captions.append(b64decode(attrs["src"].split(",", 1)[1], validate=True))
@@ -72,6 +76,9 @@ def main():
         for name in names - {"index.html", "LICENSE", "README.txt"}:
             assert z.read(name) == (dist / name).read_bytes(), name
         pages = {p: Page(z.read(p)) for p in names if p.endswith(".html")}
+        for name, page in pages.items():
+            leaf = "" if name.endswith("index.html") else name.split("/")[-1]
+            assert page.canonicals == ["https://dmoliveira.github.io/ai-ml-atlas/reader/" + leaf]
         n = check_links(pages, names)
         for c in units:
             i = c["id"]
