@@ -12,6 +12,31 @@ import {
   link,
 } from "../ui.js";
 
+export function codeBox() {
+  return (
+    '<div class="editor"><div class="editor-top"><span>' +
+    i("CodeXml", 18) +
+    '<span id="filename"></span></span><span>' +
+    iconbtn("copy-code", "Copy", "Copy Python code", "", 17) +
+    iconbtn("download-code", "Download", "Download Python file", "", 17) +
+    iconbtn("reset-code", "RotateCcw", "Reset code", "", 17) +
+    "</span></div>" +
+    '<textarea id="python" aria-label="Editable Python code" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" wrap="off" rows="8"></textarea>' +
+    '<div class="editor-bar"><small id="editor-label">Python · Runs in this tab</small>' +
+    button(
+      "run-code",
+      i("Play", 16) + " Run code",
+      "btn primary small",
+      'id="run-code" title="Ctrl or Command + Enter" aria-keyshortcuts="Meta+Enter Control+Enter"',
+    ) +
+    "</div>" +
+    '<pre class="output" id="output" role="status" tabindex="0" hidden></pre></div>' +
+    '<p class="hint">' +
+    i("Info", 16) +
+    "<span>First run loads about 13 MB of Python. Use the standard library and only run code you trust. Download edits to keep them after closing this tab.</span></p>"
+  );
+}
+
 export function editor(l) {
   const t = l.exercise;
   return (
@@ -36,26 +61,7 @@ export function editor(l) {
     '<details class="code-tip"><summary>Get a hint</summary><p>' +
     esc(t.hint) +
     "</p></details></div>" +
-    '<div class="editor"><div class="editor-top"><span>' +
-    i("CodeXml", 18) +
-    '<span id="filename"></span></span><span>' +
-    iconbtn("copy-code", "Copy", "Copy Python code", "", 17) +
-    iconbtn("download-code", "Download", "Download Python file", "", 17) +
-    iconbtn("reset-code", "RotateCcw", "Reset code", "", 17) +
-    "</span></div>" +
-    '<textarea id="python" aria-label="Editable Python code" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" wrap="off" rows="8"></textarea>' +
-    '<div class="editor-bar"><small id="editor-label">Python · Runs in this tab</small>' +
-    button(
-      "run-code",
-      i("Play", 16) + " Run code",
-      "btn primary small",
-      'id="run-code" title="Ctrl or Command + Enter" aria-keyshortcuts="Meta+Enter Control+Enter"',
-    ) +
-    "</div>" +
-    '<pre class="output" id="output" role="status" tabindex="0" hidden></pre></div>' +
-    '<p class="hint">' +
-    i("Info", 16) +
-    "<span>First run loads about 13 MB of Python. Use the standard library and only run code you trust. Download edits to keep them after closing this tab.</span></p>" +
+    codeBox() +
     '<div class="try"><b>' +
     i("Lightbulb", 19) +
     " Your turn</b><p>" +
@@ -84,7 +90,12 @@ export function editor(l) {
 
 // Keep drafts in this tab, separate from portable study records. Code never runs on import or selection.
 function draftsFor(l) {
-  const originals = [l.code, l.exercise.starter];
+  const originals = [
+    l.code,
+    l.exercise
+      ? l.exercise.starter
+      : l.code.replace(l.edit.before, () => l.edit.after),
+  ];
   const key = (mode) => "atlas-draft-" + l.slug + "-" + mode;
   const values = originals.map((v, j) => {
     try {
@@ -113,7 +124,7 @@ function draftsFor(l) {
     },
   };
 }
-export function setupEditor(l, openExercise) {
+export function setupEditor(l, openExercise, onReport) {
   const task = l.exercise,
     drafts = draftsFor(l);
   const input = $("#python"),
@@ -128,7 +139,9 @@ export function setupEditor(l, openExercise) {
       ? i("CircleCheck", 16) + " Exercise passed"
       : "";
   };
-  const filename = () => l.slug + (mode ? "-exercise" : "") + ".py";
+  const testing = () => mode && !!task;
+  const filename = () =>
+    l.slug + (mode ? (task ? "-exercise" : "-changed") : "") + ".py";
   function tests(rows) {
     const cases = task.cases,
       passed = rows?.filter((r) => r.passed).length;
@@ -181,7 +194,7 @@ export function setupEditor(l, openExercise) {
     worker?.terminate();
     worker = null;
     clearTimeout(timer);
-    run.innerHTML = i("Play", 16) + (mode ? " Run tests" : " Run code");
+    run.innerHTML = i("Play", 16) + (testing() ? " Run tests" : " Run code");
     run.classList.remove("stopping");
   };
   function finish(text, failed = false) {
@@ -203,11 +216,18 @@ export function setupEditor(l, openExercise) {
         ? "Python · Runs in this tab"
         : "Edited draft in this tab";
     result.hidden = true;
-    tests();
+    if (task) tests();
+    onReport?.(null);
   }
   function select(next, writeURL = true) {
     mode = next;
     stop();
+    if (!task) {
+      $("[data-act=baseline]").setAttribute("aria-pressed", String(!mode));
+      $("[data-act=variant]").setAttribute("aria-pressed", String(!!mode));
+      hydrate();
+      return;
+    }
     $("[data-act=example]").setAttribute("aria-pressed", String(!mode));
     $("[data-act=exercise]").setAttribute("aria-pressed", String(!!mode));
     $("#exercise-intro").hidden = $("#exercise-checks").hidden = !mode;
@@ -224,7 +244,8 @@ export function setupEditor(l, openExercise) {
       finish("Run stopped.");
       return;
     }
-    if (mode) tests();
+    if (testing()) tests();
+    onReport?.(null);
     result.hidden = false;
     result.classList.remove("failed");
     result.textContent = "Preparing Python…";
@@ -239,7 +260,7 @@ export function setupEditor(l, openExercise) {
       w.onmessage = ({ data }) => {
         if (worker !== w) return;
         if (data?.ready) {
-          result.textContent = mode ? "Checking test cases…" : "Running…";
+          result.textContent = testing() ? "Checking test cases…" : "Running…";
           clearTimeout(timer);
           timer = setTimeout(
             () =>
@@ -249,10 +270,13 @@ export function setupEditor(l, openExercise) {
               ),
             12000,
           );
-        } else if (mode && Array.isArray(data?.tests))
+        } else if (testing() && Array.isArray(data?.tests))
           record(data.tests, data.output);
-        else if (typeof data?.output === "string")
-          finish(data.output.slice(0, 16000), !!data.error);
+        else if (typeof data?.output === "string") {
+          const text = data.output.slice(0, 16000);
+          finish(text, !!data.error);
+          if (!data.error) onReport?.(text);
+        }
       };
       w.onerror = () => {
         if (worker === w)
@@ -270,7 +294,7 @@ export function setupEditor(l, openExercise) {
         90000,
       );
       w.postMessage(
-        mode
+        testing()
           ? {
               source: input.value,
               task: { entry: task.entry, cases: task.cases },
@@ -288,7 +312,8 @@ export function setupEditor(l, openExercise) {
   input.oninput = () => {
     if (worker) stop();
     result.hidden = true;
-    if (mode) tests();
+    if (testing()) tests();
+    onReport?.(null);
     const saved = drafts.update(mode, input.value);
     $("#editor-label").textContent = !saved
       ? "Download to keep edits"
@@ -337,6 +362,16 @@ export function setupEditor(l, openExercise) {
     hydrate();
     input.focus();
   };
+  if (!task) {
+    $("[data-act=baseline]").onclick = () => {
+      if (mode) select(0);
+    };
+    $("[data-act=variant]").onclick = () => {
+      if (!mode) select(1);
+    };
+    select(0);
+    return stop;
+  }
   $("[data-act=exercise]").onclick = () => {
     if (!mode) select(1);
   };
