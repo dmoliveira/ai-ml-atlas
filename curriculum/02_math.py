@@ -42,7 +42,7 @@ for row in X:
            for col in zip(*W)])""",
       "Add a third column to W that subtracts the second feature from the first. Verify every output row manually.",
       ("An input has 5 features. How should a weight matrix for 3 scores per row be shaped?", "5 rows and 3 columns", "3 rows and 5 columns", "5 rows and 5 columns", "The input width of five pairs with five rows of weights. Each of the three columns emits a score."),
-      [(f"A {n} × 4 batch multiplies a 4 × {p} matrix. How many scalar outputs are there?", n*p, f"The inner fours contract. The output contains {n} rows of {p} scores.") for n,p in ((2,5),(8,3),(7,1),(12,4))]),
+      [(f"Multiply a batch of shape {n} × 4 by a matrix of shape 4 × {p}. How many scalar outputs are there?", n*p, f"The inner fours contract. The output contains {n} rows of {p} scores.") for n,p in ((2,5),(8,3),(7,1),(12,4))]),
 
     L("conditional-probability", "Conditional probability and Bayes",
       "A machine beeps when a package might be damaged. How often is a beeping package actually damaged? That question reverses the usual detector specification. The answer depends on how common damage is before you hear the beep.",
@@ -56,7 +56,7 @@ beep = prior*sensitivity + (1-prior)*false_alarm
 print(round(prior*sensitivity / beep, 3))""",
       "Increase the prior to 0.2 without changing the detector. Explain why a beep now means something different.",
       ("Which group belongs in the denominator of P(damaged | beep)?", "All packages that beep", "All damaged packages", "All packages", "The condition after the vertical bar defines the reference group. Swapping the events changes that group."),
-      [(f"Of {a+b} beeps, {a} are damaged and {b} are intact. What percentage of beeps indicate damage?", 100*a/(a+b), f"Use all {a+b} beeps. Compute 100 × {a}/{a+b}.") for a,b in ((6,14),(15,5),(8,32),(22,28))]),
+      [(f"A sensor beeps for {a+b} items. Of these, {a} are damaged and {b} are intact. What percentage of flagged items are damaged?", 100*a/(a+b), f"Use all {a+b} beeps. Compute 100 × {a}/{a+b}.") for a,b in ((6,14),(15,5),(8,32),(22,28))]),
 
     L("spread", "Variance and standardization",
       "The mean describes a center. Variance measures how far values spread around it by averaging squared deviations. Standard deviation brings this result back into the original units, making it useful for comparing measurements on different scales.",

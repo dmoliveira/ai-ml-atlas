@@ -70,7 +70,7 @@ for width, stride in [(3,1), (2,2), (3,1)]:
     print("Field:", r, "spacing:", jump)""",
       "Move pooling to the first layer and compare final spacing and field size. Test max pooling on a single bright pixel that crosses a window boundary.",
       ("What is lost by returning only the largest activation in a window?", "Its exact location within that window", "The value of the maximum", "All evidence that a strong activation occurred", "Two windows with the same maximum in different positions have identical max-pooled outputs unless indices are also stored."),
-      [(f"A field currently spans {r} pixels and adjacent outputs are {j} pixels apart. Add a width-three layer. What is the new field size?", r+2*j, f"Two extra intervals of {j} pixels extend the field of {r}.") for r,j in ((3,1),(4,2),(8,4),(7,2))]),
+      [(f"A receptive field spans {r} pixels. Adjacent outputs are {j} pixel{'' if j == 1 else 's'} apart. Add a width-three layer. What is the new field size?", r+2*j, f"The new field covers two extra steps of size {j} beyond its original {r} pixels.") for r,j in ((3,1),(4,2),(8,4),(7,2))]),
 
     L("augmentation", "Augment without changing the answer",
       "Training images rarely cover every camera angle or lighting condition. Augmentation creates controlled variations. The key assumption is that the chosen transformation preserves the label, or that you can transform the label along with the image.",

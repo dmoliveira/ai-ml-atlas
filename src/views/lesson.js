@@ -172,7 +172,7 @@ function setupDrill(l, reviewMode = false, initial) {
       esc(prompt) +
       "</h3>" +
       '<form id="number-form"><label><span class="sr">Your numeric answer</span><input id="number" type="text" inputmode="text" required maxlength="45" placeholder="Your answer" autocomplete="off"></label><button class="btn primary" type="submit">Check answer</button></form>' +
-      '<p class="hint">Use decimals, with at least three places if needed. For 25%, enter 25.</p>' +
+      '<p class="hint">Round to three decimal places if needed. Enter 25 for a percentage of 25% and 0.25 for the same probability as a decimal.</p>' +
       '<p id="number-feedback" role="status" hidden></p><div class="q-links">' +
       button("reveal", "Show solution", "text-link") +
       button("variant", "New problem " + i("RefreshCw", 15), "more") +

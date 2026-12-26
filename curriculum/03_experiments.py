@@ -28,7 +28,7 @@ print("Shared after alternating:", sorted(set(train) & set(test)))
 print("Shared after grouping:", sorted(set(ids[:4]) & set(ids[4:])))""",
       "Add a fourth machine. Reserve one whole machine for validation and one for testing. Assert all three pairwise intersections are empty.",
       ("You adjust the model after each look at the test score. What has the test set become?", "Another validation set", "A larger training sample automatically", "An unbiased final estimate", "The choices now depend on those test labels. Reserve fresh cases to estimate the selected model’s performance."),
-      [(f"Each of {n} devices yields 12 clips. Reserve {m} devices for validation and 2 for testing. How many training clips remain?", (n-m-2)*12, f"Keep devices together. There are {n-m-2} training devices with 12 clips each.") for n,m in ((8,1),(12,3),(10,2),(15,4))]),
+      [(f"Each of {n} devices yields 12 clips. Reserve {m} device{'' if m == 1 else 's'} for validation and 2 for testing. How many training clips remain?", (n-m-2)*12, f"Keep devices together. There are {n-m-2} training devices with 12 clips each.") for n,m in ((8,1),(12,3),(10,2),(15,4))]),
 
     L("pipeline", "Fit preprocessing once",
       "Preprocessing learns from data too. Even when the labels are hidden, a mean calculated on future observations can leak information. A pipeline binds the transformation and estimator together so the same fitting boundary applies to both.",
@@ -72,7 +72,7 @@ for cut in [0.3, 0.5, 0.8]:
     print(cut, "cost", 5*miss + false)""",
       "Change the false alarm cost from 1 to 8. Which threshold now wins? Try a cutoff exactly equal to a score.",
       ("With fixed scores and a ≥ rule, lowering the cutoff can do what?", "Increase or preserve recall", "Always increase precision", "Turn a current positive decision into a negative", "Every previously flagged example remains flagged. Recall cannot fall when there are actual positives. Precision can move either way."),
-      [(f"A miss costs {a} points. Each false alarm costs 2. There are {m} misses and 3 false alarms. What is the total cost?", a*m+6, f"Misses cost {a*m} and false alarms cost 6. Add the two contributions.") for a,m in ((5,2),(8,3),(3,4),(10,1))]),
+      [(f"A miss costs {a} points. Each false alarm costs 2. The detector records {m} miss{'' if m == 1 else 'es'} and 3 false alarms. What is the total cost?", a*m+6, f"Misses cost {a*m} and false alarms cost 6. Add the two contributions.") for a,m in ((5,2),(8,3),(3,4),(10,1))]),
 
     L("cross-validation", "Cross-validation and uncertainty",
       "One split can flatter a model by chance. In cross validation, a different fold takes the validation role each round. Evaluating two models on the same folds lets you compare them under the same easy and difficult conditions.",
