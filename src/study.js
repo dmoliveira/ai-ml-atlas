@@ -1,4 +1,11 @@
-import { byKey, lessonById, chapter, chapters, lessons } from "./data.js";
+import {
+  byKey,
+  lessonById,
+  chapter,
+  chapters,
+  lessons,
+  semesters,
+} from "./data.js";
 export const key = "aiml-atlas-study-v1";
 const validLesson = (s) => typeof s === "string" && lessonById.has(s);
 const validId = (id) => chapters.some((c) => String(c.id) === id);
@@ -13,6 +20,7 @@ export function fresh() {
     saved: [],
     solved: [],
     coding: [],
+    capstones: [],
     recent: [],
     notes: {},
     reviews: {},
@@ -64,10 +72,14 @@ export function parseRecord(input) {
     demand(Array.isArray(obj[k]) && obj[k].every(allowed));
     out[k] = [...new Set(obj[k])];
   }
-  // Early v1 exports predate the coding exercises.
-  if (Object.hasOwn(obj, "coding")) {
-    demand(Array.isArray(obj.coding) && obj.coding.every(validLesson));
-    out.coding = [...new Set(obj.coding)];
+  // These two activities were added after the first v1 records.
+  for (const [field, allowed] of Object.entries({
+    coding: validLesson,
+    capstones: (n) => semesters.some((s) => s.id === n),
+  })) {
+    if (!Object.hasOwn(obj, field)) continue;
+    demand(Array.isArray(obj[field]) && obj[field].every(allowed));
+    out[field] = [...new Set(obj[field])];
   }
   out.recent = out.recent.slice(0, 8);
   for (const k of ["notes", "reviews", "runs"]) demand(isObj(obj[k]));

@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {
   chapters,
+  semesters,
   byKey,
   lessons,
   lessonById,
@@ -99,6 +100,7 @@ test("Export and restore preserve notes, bookmarks, reviews, milestones and runs
   s.recent = [first];
   s.done = [first];
   s.coding = [first];
+  s.capstones = [1, 8];
   s.notes[first] = "User text </textarea> λ & π";
   s.milestones = ["1:0", "16:2"];
   answer(s, first, "number", true, 3, 1234);
@@ -114,6 +116,9 @@ test("Invalid versions, study IDs, timestamps, controls and unsafe field names f
   for (const fields of [
     { version: 3 },
     { coding: ["unknown"] },
+    { capstones: ["1"] },
+    { capstones: [9] },
+    { capstones: [0] },
     { done: ["alien"] },
     { saved: ["javascript:alert(1)"] },
     { solved: [first + ":no"] },
@@ -136,9 +141,32 @@ test("Invalid versions, study IDs, timestamps, controls and unsafe field names f
   assert.throws(() => parseRecord("{"));
 });
 
-test("Earlier study backups gain an empty coding record without losing progress", () => {
+test("Earlier study backups gain empty coding and semester records without losing progress", () => {
   const record = fresh();
   record.done.push(first);
-  const { coding, ...legacy } = record;
+  const { coding, capstones, ...legacy } = record;
   assert.deepEqual(parseRecord(JSON.stringify(legacy)), record);
+});
+
+test("Each challenge closes a pair of chapters and has unique evidence and peer review prompts", () => {
+  assert.deepEqual(
+    semesters.map((s) => s.id),
+    [1, 2, 3, 4, 5, 6, 7, 8],
+  );
+  for (const s of semesters) {
+    const pair = chapters.filter((c) => c.semester === s.id);
+    assert.equal(pair.length, 2);
+    assert.ok(pair.every((c) => c.year === s.year));
+  }
+  for (const key of [
+    "title",
+    "question",
+    "prepare",
+    "experiment",
+    "evidence",
+    "peer",
+    "extend",
+  ]) {
+    assert.equal(new Set(semesters.map((s) => s[key])).size, semesters.length);
+  }
 });

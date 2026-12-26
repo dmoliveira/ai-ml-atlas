@@ -20,6 +20,13 @@ export const chapters = units.map((u) => ({
     idx: (u.id - 1) * 6 + n,
   })),
 }));
+export const semesters = chapters
+  .filter((c) => c.capstone)
+  .map((c) => ({
+    id: c.semester,
+    year: c.year,
+    ...c.capstone,
+  }));
 export const lessons = chapters.flatMap((c) => c.lessons);
 export const lessonById = new Map(lessons.map((l) => [l.slug, l]));
 export const chapter = (id) => chapters[+id - 1];
