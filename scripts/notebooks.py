@@ -7,6 +7,7 @@ from pathlib import Path
 root = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(root))
 from curriculum import chapters
+from scripts.practice import practice_book, verify_practice
 
 site = "https://dmoliveira.github.io/ai-ml-atlas/"
 extras = {7: "xgboost>=3,<4", 9: "torch>=2.5,<3", 10: "torch>=2.5,<3",
@@ -14,7 +15,7 @@ extras = {7: "xgboost>=3,<4", 9: "torch>=2.5,<3", 10: "torch>=2.5,<3",
           13: "faiss-cpu>=1.10,<2", 14: "torch>=2.5,<3"}
 
 
-def notebook(c):
+def notebook(c, practice=False):
     cells = []
 
     def add(source, code=False):
@@ -24,6 +25,14 @@ def notebook(c):
         if code:
             cell.update(execution_count=None, outputs=[])
         cells.append(cell)
+
+    book = dict(nbformat=4, nbformat_minor=5, cells=cells, metadata={
+        "kernelspec": {"name": "python3", "display_name": "Python 3", "language": "python"},
+        "language_info": {"name": "python"}})
+    if practice:
+        practice_book(c, add)
+        verify_practice(c, cells)
+        return book
 
     i = c["id"]
     add(f"# {i:02} · {c['title']}\n\n{c['summary']}\n\n[Chapter]({site}#/chapter/{i}) · "
@@ -58,23 +67,25 @@ def notebook(c):
         "### References\n\n" + "\n".join(f"- [{title}]({url})" for title,url in c['reading']))
     if i in (8, 10):
         add((root/"public/plots/CREDITS.md").read_text().splitlines()[-1])
-    return dict(nbformat=4, nbformat_minor=5, cells=cells, metadata={
-        "kernelspec": {"name": "python3", "display_name": "Python 3", "language": "python"},
-        "language_info": {"name": "python"}})
+    return book
+
+
+def write(path, data):
+    for cell in data["cells"]:
+        if cell["cell_type"] == "code":
+            compile("".join(cell["source"]), path.name, "exec")
+    text = json.dumps(data, ensure_ascii=False, indent=1) + "\n"
+    if "--check" in sys.argv:
+        if path.read_text() != text:
+            raise SystemExit(f"Out of date: {path}. Run npm run notebooks.")
+    elif not path.exists() or path.read_text() != text:
+        path.parent.mkdir(exist_ok=True, parents=True)
+        path.write_text(text)
 
 
 if __name__ == "__main__":
     for c in chapters():
-        path = root/f"public/notebooks/{c['id']:02}.ipynb"
-        nb = notebook(c)
-        data = json.dumps(nb, ensure_ascii=False, indent=1) + "\n"
-        for cell in nb["cells"]:
-            if cell["cell_type"] == "code":
-                compile("".join(cell["source"]), path.name, "exec")
-        if "--check" in sys.argv:
-            if path.read_text() != data:
-                raise SystemExit(f"Out of date: {path}. Run npm run notebooks.")
-        else:
-            path.parent.mkdir(exist_ok=True, parents=True)
-            path.write_text(data)
-    print("Notebook sources and executable cells verified.")
+        name = f"{c['id']:02}.ipynb"
+        write(root/"public/notebooks"/name, notebook(c))
+        write(root/"public/notebooks/practice"/name, notebook(c, practice=True))
+    print("Verified notebook sources, code cells and solved and unsolved practice books.")
