@@ -3,6 +3,10 @@ import { routes, personal, absolute } from "./urls.js";
 import { esc } from "./ui.js";
 
 const pages = {
+  "case-studies": [
+    "16 AI and machine learning case studies in Python",
+    "Run small Python experiments on data leakage, model evaluation, transformer memory and more. Compare results, inspect the evidence and decide what to do.",
+  ],
   glossary: [
     "AI and machine learning glossary with examples",
     "Look up 96 AI and machine learning terms, from baseline models to RAG. See a Python example and diagnose a common mistake for each concept.",
@@ -151,6 +155,8 @@ function describe(key) {
       lab + " · Interactive lab",
       c.lab.question + " Try the controls and follow the worked calculation.",
     ];
+  if (kind === "case")
+    return [c.caseStudy.topic + " · Python case study", c.caseStudy.summary];
   if (kind === "project")
     return [project + " · Python project", c.projectDescription];
   const l = lessonById.get(slug);
@@ -162,6 +168,7 @@ function trail(key) {
   const path = [["", "Home"]];
   if (kind === "lesson" || kind === "chapter")
     path.push(["curriculum", "Curriculum"]);
+  if (kind === "case") path.push(["case-studies", "Case studies"]);
   if (kind === "project") path.push(["projects", "Projects"]);
   if (kind === "lab") path.push(["labs", "Labs"]);
   if (kind === "lab" || kind === "lesson")
@@ -208,7 +215,7 @@ function schema(key, title, description, url, image) {
         isPartOf: { "@id": courseId },
         educationalLevel: "Undergraduate",
         learningResourceType: item.type,
-        teaches: item.title,
+        teaches: item.type === "Case study" ? item.description : item.title,
       }
     : { "@type": key === "community" ? "WebPage" : "CollectionPage", ...info };
   return {

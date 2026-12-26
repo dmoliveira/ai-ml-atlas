@@ -43,6 +43,7 @@ export const items = chapters.flatMap((c) =>
       key: "lesson/" + l.slug,
       title: l.title,
       description: c.title + " · " + l.concept.term,
+      aliases: l.concept.aliases,
       more: [
         l.concept.aliases,
         l.concept.definition,
@@ -59,6 +60,18 @@ export const items = chapters.flatMap((c) =>
       title: c.lab.name,
       description: c.lab.question,
       more: c.lab.spatial ? "3D spatial" : "2D",
+    },
+    {
+      type: "Case study",
+      key: "case/" + c.id,
+      title: c.caseStudy.title,
+      description: c.caseStudy.topic,
+      more: [
+        "Python",
+        c.caseStudy.slug,
+        c.caseStudy.summary,
+        c.caseStudy.question,
+      ].join(" "),
     },
     {
       type: "Project",
@@ -105,7 +118,13 @@ export function findItems(query, rows = items) {
                 : 0,
       );
       const exact =
-        title === terms.join(" ") || item.key.split("/")[1] === terms.join("-");
+        title === terms.join(" ") ||
+        item.key.split("/")[1] === terms.join("-") ||
+        (terms.length === 1 &&
+          terms[0].length <= 5 &&
+          normalize(item.aliases || "")
+            .split(" ")
+            .includes(terms[0]));
       return {
         item,
         score: scores.includes(0)

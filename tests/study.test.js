@@ -24,7 +24,9 @@ const first = lessons[0].slug;
 const day = 86400000;
 test("All lessons and lab links resolve in the right year and chapter", () => {
   assert.equal(chapters.length, 16);
-  assert.equal(items.length, 144);
+  assert.equal(items.length, 160);
+  assert.equal(findItems("kv cache")[0].key, "case/12");
+  assert.equal(findItems("Simpson’s paradox")[0].key, "case/1");
   assert.equal(byKey.size, items.length);
   for (const c of chapters) {
     assert.equal(c.year, Math.ceil(c.id / 4));
@@ -102,6 +104,7 @@ test("Export and restore preserve notes, bookmarks, reviews, milestones and runs
   s.done = [first];
   s.coding = [first];
   s.capstones = [1, 8];
+  s.cases = [1, 16];
   s.notes[first] = "User text </textarea> λ & π";
   s.milestones = ["1:0", "16:2"];
   answer(s, first, "number", true, 3, 1234);
@@ -117,6 +120,9 @@ test("Invalid versions, study IDs, timestamps, controls and unsafe field names f
   for (const fields of [
     { version: 3 },
     { coding: ["unknown"] },
+    { cases: ["1"] },
+    { cases: [0] },
+    { cases: [17] },
     { capstones: ["1"] },
     { capstones: [9] },
     { capstones: [0] },
@@ -143,10 +149,10 @@ test("Invalid versions, study IDs, timestamps, controls and unsafe field names f
   assert.throws(() => parseRecord("{"));
 });
 
-test("Earlier study backups gain empty coding and semester records without losing progress", () => {
+test("Earlier study backups gain empty activity records without losing progress", () => {
   const record = fresh();
   record.done.push(first);
-  const { coding, capstones, diagnosed, ...legacy } = record;
+  const { coding, capstones, diagnosed, cases, ...legacy } = record;
   assert.deepEqual(parseRecord(JSON.stringify(legacy)), record);
 });
 
@@ -234,9 +240,11 @@ test("A diagnosis survives an unrelated edit in another tab and a backup", () =>
     a = fresh(),
     b = fresh();
   a.diagnosed.push(first);
+  a.cases.push(8);
   b.notes[first] = "Keep the evaluation independent.";
   const next = mergeEdits(earlier, a, b);
   assert.deepEqual(next.diagnosed, [first]);
+  assert.deepEqual(next.cases, [8]);
   assert.equal(next.notes[first], b.notes[first]);
   assert.deepEqual(parseRecord(JSON.stringify(next)), next);
 });

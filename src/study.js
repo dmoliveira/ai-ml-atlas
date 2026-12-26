@@ -21,6 +21,7 @@ export function fresh() {
     solved: [],
     coding: [],
     diagnosed: [],
+    cases: [],
     capstones: [],
     recent: [],
     notes: {},
@@ -77,6 +78,7 @@ export function parseRecord(input) {
   for (const [field, allowed] of Object.entries({
     coding: validLesson,
     diagnosed: validLesson,
+    cases: (n) => chapters.some((c) => c.id === n),
     capstones: (n) => semesters.some((s) => s.id === n),
   })) {
     if (!Object.hasOwn(obj, field)) continue;
@@ -162,6 +164,7 @@ export function mergeEdits(before, local, latest) {
     "done",
     "coding",
     "diagnosed",
+    "cases",
     "solved",
     "capstones",
     "milestones",

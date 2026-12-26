@@ -9,6 +9,7 @@ for (const name of [
   "guide",
   "community",
   "glossary",
+  "case-studies",
   "learning",
   "review",
 ])
