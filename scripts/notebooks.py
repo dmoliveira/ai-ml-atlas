@@ -7,6 +7,7 @@ from pathlib import Path
 root = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(root))
 from curriculum import chapters
+from scripts.casebooks import case_book, script
 from scripts.practice import practice_book, verify_practice
 
 site = "https://dmoliveira.github.io/ai-ml-atlas/"
@@ -15,7 +16,7 @@ extras = {7: "xgboost>=3,<4", 9: "torch>=2.5,<3", 10: "torch>=2.5,<3",
           13: "faiss-cpu>=1.10,<2", 14: "torch>=2.5,<3"}
 
 
-def notebook(c, practice=False):
+def notebook(c, practice=False, case=False):
     cells = []
 
     def add(source, code=False):
@@ -29,6 +30,9 @@ def notebook(c, practice=False):
     book = dict(nbformat=4, nbformat_minor=5, cells=cells, metadata={
         "kernelspec": {"name": "python3", "display_name": "Python 3", "language": "python"},
         "language_info": {"name": "python"}})
+    if case:
+        case_book(c, add, site)
+        return book
     if practice:
         practice_book(c, add)
         verify_practice(c, cells)
@@ -82,6 +86,10 @@ def write(path, data):
         if cell["cell_type"] == "code":
             compile("".join(cell["source"]), path.name, "exec")
     text = json.dumps(data, ensure_ascii=False, indent=1) + "\n"
+    write_text(path, text)
+
+
+def write_text(path, text):
     if "--check" in sys.argv:
         if path.read_text() != text:
             raise SystemExit(f"Out of date: {path}. Run npm run notebooks.")
@@ -95,4 +103,6 @@ if __name__ == "__main__":
         name = f"{c['id']:02}.ipynb"
         write(root/"public/notebooks"/name, notebook(c))
         write(root/"public/notebooks/practice"/name, notebook(c, practice=True))
-    print("Verified notebook sources, code cells and solved and unsolved practice books.")
+        write(root/"public/notebooks/cases"/name, notebook(c, case=True))
+        write_text(root/"public/python/cases"/f"{c['id']:02}.py", script(c))
+    print("Verified project, practice and case notebooks, their code cells and the standalone cases.")

@@ -5,6 +5,7 @@ from math import isclose, isfinite, isinf
 from pathlib import Path
 from urllib.parse import urlsplit
 import re
+import json
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -55,6 +56,17 @@ def check():
         assert urlsplit(d["source"][1]).scheme == "https"
         code = d["code"]
         data = run(code, d["slug"])
+        stem = f"{c['id']:02}"
+        program = (ROOT / f"public/python/cases/{stem}.py").read_text()
+        assert run(program, stem)["rows"] == data["rows"]
+        book = json.loads((ROOT / f"public/notebooks/cases/{stem}.ipynb").read_text())
+        cells = ["".join(cell["source"]) for cell in book["cells"] if cell["cell_type"] == "code"]
+        assert len(cells) == 4 and cells[0] == code.strip()
+        with redirect_stdout(StringIO()):
+            ns = {}
+            for cell in cells:
+                exec(compile(cell, stem, "exec"), ns)
+            assert ns["reference"] == dict(data["rows"])
         assert len(data["rows"]) == len(d["rows"])
         for (k, v), (label, value) in zip(data["rows"], d["rows"]):
             assert k == label and isclose(v, value, rel_tol=1e-8), d["slug"]
