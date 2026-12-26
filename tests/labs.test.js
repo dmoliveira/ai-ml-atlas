@@ -1,0 +1,96 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { labs } from "../src/labs/catalog.js";
+import { simulate, network } from "../src/labs/models.js";
+const close = (a, b) =>
+  assert.ok(Math.abs(a - b) < 1e-8, a + " differs from " + b);
+test("every preset is reproducible, reachable with the controls and finite", () => {
+  assert.equal(labs.length, 16);
+  labs.forEach((l, i) => {
+    assert.equal(l.shots.length, 4);
+    for (const [values, caption] of [
+      ...l.shots,
+      [l.controls.map((c) => c[4]), l.name],
+    ]) {
+      assert.equal(values.length, l.controls.length);
+      assert.ok(caption);
+      values.forEach((v, j) => {
+        const [, lo, hi, step] = l.controls[j];
+        assert.ok(v >= lo && v <= hi);
+        close((v - lo) / step, Math.round((v - lo) / step));
+      });
+      const metrics = simulate(i + 1, values).metrics;
+      assert.deepEqual(metrics, simulate(i + 1, values).metrics);
+      assert.doesNotMatch(JSON.stringify(metrics), /null|NaN|Infinity/);
+    }
+  });
+});
+test("outliers and quadratic stability", () => {
+  assert.equal(simulate(1, [38, 7]).median, 7);
+  assert.ok(
+    simulate(1, [38, 7]).metrics.MAE < simulate(1, [38, 11]).metrics.MAE,
+  );
+  close(simulate(2, [0.5, 1]).metrics.Loss, 1.125);
+  assert.ok(simulate(2, [1.15, 15]).metrics.Loss > 100);
+});
+test("cost-sensitive classification and optimal paths match control cases", () => {
+  assert.equal(simulate(3, [0.5, 8]).metrics.Cost, 27);
+  assert.equal(simulate(3, [1, 2]).metrics.Precision, "No alarms");
+  assert.deepEqual(simulate(4, [5, 0]).metrics, {
+    "Route cost": 15,
+    Moves: 15,
+    Expanded: 102,
+  });
+  assert.deepEqual(simulate(4, [5, 1]).metrics, {
+    "Route cost": 15,
+    Moves: 15,
+    Expanded: 42,
+  });
+  for (let price = 1; price <= 8; price++)
+    for (let h = 0; h <= 10; h++)
+      assert.equal(
+        simulate(4, [price, h / 10]).metrics["Route cost"],
+        Math.min(15, 11 + 6 * (price - 1)),
+      );
+});
+test("fit, local vote, residual fitting and PCA energy", () => {
+  close(simulate(5, [1, 1.5]).metrics.MSE, 2.38 / 9);
+  assert.deepEqual(
+    labs[5].shots.map(([v]) => simulate(6, v).winner),
+    [1, 0, 1, 1],
+  );
+  let last = Infinity;
+  for (let round = 0; round <= 30; round++) {
+    const mse = simulate(7, [round, 0.5]).metrics["Train MSE"];
+    assert.ok(mse <= last);
+    last = mse;
+  }
+  assert.equal(simulate(8, [32, 0]).metrics["Energy retained"], "100%");
+  assert.equal(simulate(8, [122, 0]).metrics["Energy retained"], "0%");
+});
+test("network, filters, sampling and causal attention", () => {
+  close(network(0.4, 2).value, 1.6);
+  assert.deepEqual(
+    labs[9].shots.map(([v]) => simulate(10, v).metrics.Response),
+    [3, 0, 3, 1],
+  );
+  assert.equal(simulate(11, [7, 10]).apparent, 3);
+  const { weights } = simulate(12, [4, 0.3, 1]);
+  weights.forEach((row, i) => {
+    close(
+      row.reduce((a, b) => a + b, 0),
+      1,
+    );
+    assert.ok(row.slice(i + 1).every((p) => p === 0));
+  });
+});
+test("ranking, diffusion recovery, reward propagation and slice gates", () => {
+  assert.notEqual(
+    simulate(13, [20, 0]).matches[0].key,
+    simulate(13, [20, 1]).matches[0].key,
+  );
+  close(simulate(14, [0.04, 0]).metrics["Reconstruction RMSE"], 0);
+  close(simulate(15, [8, 0.9]).V[0], 10 * 0.9 ** 7 - (1 - 0.9 ** 7));
+  assert.equal(simulate(16, [0.45, 0]).ok, true);
+  assert.equal(simulate(16, [0.45, 0.32]).ok, false);
+});
