@@ -1,5 +1,24 @@
 # Verification record
 
+## Searchable course, Python cases, tutorials and discussions · 26 December 2026
+
+The publication workflow passed for the [direct URLs and glossary](https://github.com/dmoliveira/ai-ml-atlas/actions/runs/51901511660), [case studies](https://github.com/dmoliveira/ai-ml-atlas/actions/runs/51903808504), [library tutorials](https://github.com/dmoliveira/ai-ml-atlas/actions/runs/51906409858) and [chapter discussions and mobile changes](https://github.com/dmoliveira/ai-ml-atlas/actions/runs/51908249308). These checks cover the course served at [4c1fc1f](https://github.com/dmoliveira/ai-ml-atlas/tree/4c1fc1fda7587d1cde18fbce91cfc349a9f99264). Earlier results below are snapshots of smaller releases.
+
+| Check | Observed result |
+| --- | --- |
+| `npm test` | Passed 28 JavaScript tests, including every k-NN background cell for the six allowed values of k. Ran 96 examples, checked 96 coding tasks with 297 test cases and negative controls, and recalculated 384 numerical answers. Verified both versions of every case study and checked quantities in 32 discussion rounds. Checked the notebook sources and eight semester worksheets. |
+| `npm run build` and `npm run test:discovery` | Built 181 application pages, 17 printable pages, one error page and 329 explicitly listed assets. Verified 196 sitemap URLs, two excluded personal views and 12,699 internal references. Tested 15 page templates with scripts disabled, classroom links, browser history, glossary filters and the new discussion links. |
+| `npm run test:reader` | Verified 321 ZIP entries, 1,724 internal references, the 96 MP3 introductions and 16 caption tracks. Read the unpacked chapters and played audio, H.264 video and captions in an offline browser without JavaScript. |
+| `npm run test:media` | Decoded all 96 MP3 files (51.1 minutes) and 16 captioned MP4s (6.9 minutes). Verified cue order and final timing. The checked-in [duration list](../src/data/durations.json) lets students see audio length before playback. |
+| `npm run test:browser` | Passed in local Chromium 161, Firefox 162 and WebKit 27.2. Each run covered the 170 course items at 320 px, all 96 Python examples and reference solutions in WebAssembly, 32 case executions, tutorial hints, downloads, saved drafts, backups and storage restrictions. |
+| `npm run test:a11y` | axe reported zero violations across 20 application views and two reader views in both themes, including open answer panels and interactive results. Also checked Mac and Linux keyboard hints. |
+| Public browser run | With `ATLAS_URL=https://dmoliveira.github.io/ai-ml-atlas/` and `FULL_COURSE=1`, Chromium passed the entry tests and all 170 course items on GitHub Pages. No browser errors or failing requests were reported. |
+| `python3 tests/published.py --assets` | Matched all 541 deployed files byte for byte (94,898,868 bytes), including the 38,103,214-byte offline archive. An unknown nested URL returned HTTP 404 and the error template. |
+
+The full-library runs used Python 3.12 on Apple silicon. The standard website build needs no ML package installation. Run `python tests/projects.py` in the full environment for CPU project cells and `python tests/tutorials.py --execute` for library examples. The 16 project notebooks executed and produced decodable plots. All 30 library steps and ten follow-up cells matched their published outputs. The project tests used two batches because the restricted process could not run the native PyTorch compiler. The second batch completed with local native execution. The tested library set included NumPy 2.5.5, pandas 3.1.2, SciPy 1.18.1, Matplotlib 3.11.2, NetworkX 3.7, scikit-learn 1.10.0, XGBoost 3.5.0, PyTorch 2.16.0, Transformers 4.57.6 and faiss-cpu 1.16.1. Hosted Colab execution was outside this check.
+
+The [search review](search-review.md) includes the mobile measurements, scope and limitations. A separate Chromium comparison of two gradient-descent settings and two k-NN settings produced byte-identical PNGs before and after caching. Automated accessibility checks cover the sampled states. Work with students and assistive technology users to evaluate the reading experience in practice.
+
 ## Coding, lab challenges and offline edition · 26 December 2026
 
 [The offline Pages build](https://github.com/dmoliveira/ai-ml-atlas/actions/runs/51894210282) for [91dfe87](https://github.com/dmoliveira/ai-ml-atlas/commit/91dfe877a524be0350ff548a6ed7fa32f5d8d1b9) passed on Linux with Node 24. A separate comparison fetched all 279 public files and matched the local production build byte for byte, including the ZIP. The same local tools listed below were used for the following checks.
