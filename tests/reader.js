@@ -1,0 +1,80 @@
+// The Python test extracts the verified archive to a temporary folder with spaces.
+import { chromium } from "playwright";
+import assert from "node:assert/strict";
+import { pathToFileURL } from "node:url";
+import { resolve } from "node:path";
+const root = pathToFileURL(resolve(process.argv[2], "index.html")).href;
+const browser = await chromium.launch();
+try {
+  const context = await browser.newContext({
+    offline: true,
+    javaScriptEnabled: false,
+    viewport: { width: 1260, height: 960 },
+  });
+  const page = await context.newPage();
+  page.setDefaultTimeout(45000);
+  const problems = [];
+  page.on("pageerror", (e) => problems.push(e.message));
+  page.on("request", (r) => {
+    if (/^https?:/.test(r.url())) problems.push(r.url());
+  });
+  await page.goto(root);
+  assert.equal(await page.locator(".entry").count(), 16);
+  await page.locator(".entry h2 a").first().click();
+  await page.locator("#first-model").waitFor();
+  assert.equal(await page.locator("audio").count(), 6);
+  const play = async (el) => {
+    await el.evaluate(async (e) => {
+      e.muted = true;
+      await e.play();
+    });
+    await page.waitForFunction(
+      (e) => e.currentTime > 0,
+      await el.elementHandle(),
+    );
+    await el.evaluate((e) => e.pause());
+  };
+  await play(page.locator("audio").first());
+  const video = page.locator("video");
+  const h264 = await video.evaluate(
+    (e) => !!e.canPlayType('video/mp4; codecs="avc1.64001f, mp4a.40.2"'),
+  );
+  if (h264) {
+    await play(video);
+    await page.waitForFunction(
+      () => document.querySelector("video").textTracks[0]?.cues?.length > 0,
+    );
+  }
+  await page.locator('[href="#key-first-model"]').click();
+  assert.ok(page.url().endsWith("#key-first-model"));
+  await page.locator("header .identity").click();
+  await page.locator(".entry").first().waitFor();
+  for (let i = 1; i <= 16; i++) {
+    if (i === 1) await page.setViewportSize({ width: 320, height: 716 });
+    const path = new URL(
+      "reader/" + String(i).padStart(2, "0") + ".html",
+      root,
+    );
+    await page.goto(path.href);
+    assert.equal(await page.locator(".solutions article").count(), 6);
+    assert.equal(await page.locator(".cases").count(), 6);
+    assert.equal(await page.locator(".check").count(), 6);
+    assert.equal(await page.locator("video track").count(), 1);
+    assert.ok(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth + 1,
+      ),
+      "Overflow in " + path,
+    );
+  }
+  await page.emulateMedia({ media: "print" });
+  assert.ok(await page.locator("audio").first().isHidden());
+  assert.ok(await page.locator("#answers").isVisible());
+  assert.deepEqual(problems, []);
+  console.log(
+    "Offline, script-free file navigation, answer links, audio and print styles passed at 320 px. H.264 and captions",
+    h264 ? "passed" : "unavailable on this engine",
+  );
+} finally {
+  await browser.close();
+}

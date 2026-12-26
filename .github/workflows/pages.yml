@@ -29,6 +29,8 @@ jobs:
       - run: npm run build
       - name: Install Chromium for the published build
         run: npx playwright install --with-deps chromium --only-shell
+      - name: Read and play the offline archive without JavaScript or a network
+        run: npm run test:reader
       - name: Walk every lesson, experiment and project
         run: npm run test:browser
       - name: Check key pages in both color schemes

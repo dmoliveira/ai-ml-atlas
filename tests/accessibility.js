@@ -66,6 +66,23 @@ try {
       console.log(theme, path || "home", r.violations.length, "axe violations");
     }
   }
+  for (const theme of ["light", "dark"]) {
+    await page.emulateMedia({ colorScheme: theme });
+    for (const path of ["reader/index.html", "reader/12.html"]) {
+      await page.goto(server.resolvedUrls.local[0] + path);
+      await page.locator("main h1").waitFor();
+      const r = await new AxeBuilder({ page }).analyze();
+      for (const v of r.violations)
+        issues.push({
+          path,
+          theme,
+          id: v.id,
+          selector: v.nodes[0].target,
+          issue: v.nodes[0].failureSummary,
+        });
+      console.log(theme, path, r.violations.length, "axe violations");
+    }
+  }
   // Both accelerator strings must be readable, even when only the icon fits.
   for (const platform of ["MacIntel", "Linux x86_64"]) {
     const context = await browser.newContext({ reducedMotion: "reduce" });
