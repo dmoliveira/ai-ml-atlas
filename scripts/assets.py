@@ -6,6 +6,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from curriculum import chapters
+from curriculum.tutorials.bank import TUTORIALS
 
 PUBLIC = ROOT / "public"
 OUTPUT = ROOT / "dist"
@@ -18,6 +19,11 @@ def materials(units):
     yield "python/requirements.txt"
     yield "python/requirements-all.txt"
     yield "python/grader.py"
+    for t in TUTORIALS:
+        slug = t["slug"]
+        yield f"plots/tutorials/{slug}.png"
+        yield f"notebooks/tutorials/{slug}.ipynb"
+        yield f"python/tutorials/{slug}.py"
     for c in units:
         n = c["id"]
         yield f"art/{n}.webp"
