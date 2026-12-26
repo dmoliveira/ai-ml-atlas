@@ -336,6 +336,7 @@ function attention([query, T, causal]) {
     max = Math.max(...row);
   return {
     tokens,
+    vectors,
     weights,
     query: query - 1,
     causal,

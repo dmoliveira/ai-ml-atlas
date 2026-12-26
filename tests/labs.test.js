@@ -1,3 +1,4 @@
+import { calculate } from "../src/labs/calculations.js";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { targets } from "../src/labs/targets.js";
@@ -162,4 +163,49 @@ test("each lab target is reachable and requires a change from the starting contr
     assert.equal(reached(simulate(id, start), start), false, goal);
     assert.equal(reached(simulate(id, solution), solution), true, goal);
   });
+});
+
+test("Worked calculations are well-defined at every preset, control limit and midpoint", () => {
+  labs.forEach((lab, j) => {
+    const points = lab.controls.reduce(
+      (rows, [, lo, hi, step, start]) => {
+        const sample = new Set([
+          lo,
+          hi,
+          start,
+          Number((lo + step * Math.round((hi - lo) / (2 * step))).toFixed(6)),
+        ]);
+        return rows.flatMap((row) => [...sample].map((v) => [...row, v]));
+      },
+      [[]],
+    );
+    for (const values of [...points, ...lab.shots.map((s) => s[0])]) {
+      const id = j + 1,
+        m = simulate(id, values);
+      const steps = calculate(id, m, values);
+      assert.ok(steps.length >= 3);
+      for (const row of steps) {
+        assert.equal(row.length, 3);
+        assert.ok(
+          row.every((x) => typeof x === "string" && x.trim().length > 0),
+        );
+        assert.doesNotMatch(row.join(" "), /NaN|Infinity|\[object Object\]/);
+      }
+      if (id !== 3 || m.tp + m.fp > 0)
+        assert.doesNotMatch(JSON.stringify(steps), /undefined/);
+    }
+  });
+});
+test("Calculations explain edge cases and align with the displayed experiment", () => {
+  const describe = (id, values) =>
+    calculate(id, simulate(id, values), values).flat().join(" ");
+  assert.match(describe(2, [0.5, 1]), /1\.125/);
+  assert.match(describe(3, [1, 5]), /Precision = undefined/);
+  assert.match(describe(7, [0, 0.5]), /zero rounds/);
+  assert.match(describe(10, [4, 1, 0]), /≈ -3/);
+  assert.match(describe(11, [7, 10]), /= 3 Hz/);
+  assert.match(describe(12, [3, 0.2, 1]), /87\.866%/);
+  assert.match(describe(14, [1, 0.5]), /b\/a ≈ 0/);
+  assert.match(describe(15, [0, 0.9]), /preview/);
+  assert.match(describe(16, [0.2, 0.24]), /Pass/);
 });
