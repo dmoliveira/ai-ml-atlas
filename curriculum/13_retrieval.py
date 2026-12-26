@@ -7,6 +7,7 @@ requires = [6, 8, 12]
 reading = [
     ["FAISS · Getting started", "https://github.com/facebookresearch/faiss/wiki/Getting-started"],
     ["FAISS · Index metrics and distances", "https://github.com/facebookresearch/faiss/wiki/MetricType-and-distances"],
+    ["FAISS · Index families and search parameters", "https://github.com/facebookresearch/faiss/wiki/Faiss-indexes"],
     ["Lewis et al. · Retrieval-Augmented Generation", "https://arxiv.org/abs/2005.11401"],
 ]
 project = "Build a searchable course index"
