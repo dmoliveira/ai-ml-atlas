@@ -19,7 +19,8 @@
     "pretest": "python3 scripts/course.py",
     "prevideos": "python3 scripts/course.py",
     "test:media": "python3 scripts/check-media.py",
-    "test:projects": "python3 tests/projects.py"
+    "test:projects": "python3 tests/projects.py",
+    "test:a11y": "node tests/accessibility.js"
   },
   "dependencies": {
     "@fontsource-variable/dm-sans": "^6.0.0",

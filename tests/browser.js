@@ -1,0 +1,424 @@
+// Run after npm run build. ATLAS_URL can point the same tests at the Pages site.
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import { chromium, firefox, webkit } from "playwright";
+import { preview } from "vite";
+import { chapters, lessons, byKey } from "../src/data.js";
+import { key } from "../src/study.js";
+import { labs } from "../src/labs/catalog.js";
+
+const engine = process.env.BROWSER || "chromium";
+const browser = await { chromium, firefox, webkit }[engine].launch();
+const server = process.env.ATLAS_URL
+  ? null
+  : await preview({
+      base: "/ai-ml-atlas/",
+      preview: { host: "127.0.0.1", port: 4587 },
+    });
+const base = process.env.ATLAS_URL || server.resolvedUrls.local[0];
+const errors = [];
+try {
+  const context = await browser.newContext({
+    viewport: { width: 1360, height: 930 },
+    reducedMotion: "reduce",
+  });
+  const page = await context.newPage();
+  console.log("Testing", base, "in", engine, browser.version());
+  page.setDefaultTimeout(25000);
+  page.on("pageerror", (err) => errors.push(page.url() + " " + err.stack));
+  page.on("response", (res) => {
+    if (res.status() >= 400) errors.push(res.status() + " " + res.url());
+  });
+  const $ = (s) => page.locator(s);
+  const click = (s) => $(s).click();
+  const act = (a) => click('[data-act="' + a + '"]');
+  const record = () =>
+    page.evaluate((k) => JSON.parse(localStorage.getItem(k)), key);
+  const entered = async (selector) => $(selector).waitFor({ state: "visible" });
+  async function checkWidth(tag) {
+    const diff = await page.evaluate(
+      () => document.documentElement.scrollWidth - innerWidth,
+    );
+    assert.ok(diff <= 1, tag + " overflowed by " + diff + "px");
+  }
+  async function visit(path, heading = byKey.get(path)?.title) {
+    await page.goto(base + "#/" + path, { waitUntil: "domcontentloaded" });
+    if (heading)
+      await page
+        .getByRole("heading", { level: 1, name: heading, exact: true })
+        .waitFor();
+    else await entered("#main h1");
+    await checkWidth(path);
+  }
+  async function getFile(trigger, name) {
+    const [file] = await Promise.all([
+      page.waitForEvent("download"),
+      trigger(),
+    ]);
+    assert.match(file.suggestedFilename(), name);
+    return readFile(await file.path());
+  }
+  await visit("", "AI & Machine Learning");
+  assert.equal(await $(".chapter-card").count(), 4);
+  assert.ok(
+    await $(".hero img").evaluate(async (el) => {
+      await el.decode();
+      return el.naturalWidth >= 1700;
+    }),
+  );
+  assert.equal(
+    await page.evaluate(() =>
+      performance
+        .getEntriesByType("resource")
+        .some((x) => /runtime\/|\.mp4|\.mp3/.test(x.name)),
+    ),
+    false,
+  );
+  await click('[data-year="4"]');
+  await click('[data-key="chapter/13"]');
+  await page.reload();
+  assert.ok((await record()).saved.includes("chapter/13"));
+  await act("theme");
+  await page.reload();
+  assert.equal(await $("html").getAttribute("data-theme"), "dark");
+  await act("theme");
+  await click('.wide-nav a[href="#/curriculum"]');
+  await entered("#filter-query");
+  assert.equal(await $(".lesson-link").count(), 96);
+  await click('[data-year="2"]');
+  assert.equal(await $(".lesson-link").count(), 24);
+  await $("#filter-query").fill("xgboost");
+  await entered('.unit-head a[href="#/chapter/7"]');
+  assert.ok((await $(".unit-row").count()) < 4);
+  await page.keyboard.press("Control+k");
+  await $("#course-query").fill("attention");
+  await page.keyboard.press("ArrowDown");
+  assert.equal(
+    await page.evaluate(() => document.activeElement.hash),
+    "#/lesson/attention",
+  );
+  await page.keyboard.press("Enter");
+  await entered("#python");
+  assert.equal(await $("#dialog").evaluate((el) => el.open), false);
+  await visit("projects", "Projects");
+  await $("#filter-kind").selectOption("PyTorch");
+  assert.equal(
+    await $(".project-card").count(),
+    chapters.filter((c) => c.libraries.includes("PyTorch")).length,
+  );
+  await visit("labs", "Interactive labs");
+  await $("#filter-kind").selectOption("3D");
+  assert.equal(
+    await $(".lab-card").count(),
+    labs.filter((l) => l.spatial).length,
+  );
+  console.log("Navigation, filters, search, theme and bookmarks passed");
+
+  await visit("lesson/first-model");
+  await click("#speech-toggle");
+  await page.waitForFunction(
+    () => document.querySelector("audio").currentTime > 0,
+  );
+  await $("#speed").selectOption("1.5");
+  assert.equal(await $("audio").evaluate((el) => el.playbackRate), 1.5);
+  await click("#speech-toggle");
+  assert.ok(await $("audio").evaluate((el) => el.paused));
+  await act("bookmark");
+  await click('[data-to="code"]');
+  async function run(source) {
+    if (source !== undefined) await $("#python").fill(source);
+    await click("#run-code");
+    await $("#run-code:not(.stopping)").waitFor({ timeout: 106000 });
+    return $("#output").textContent();
+  }
+  assert.match(await run(), /Prediction: 8\.0\s+Absolute error: 3\.0/);
+  assert.match(await run("print(6 * 7)"), /^42$/);
+  assert.match(await run("print(1 / 0)"), /ZeroDivisionError/);
+  await $("#python").fill("while True: pass");
+  await click("#run-code");
+  await click("#run-code.stopping");
+  assert.equal(await $("#output").textContent(), "Run stopped.");
+  // Each lesson executes in a fresh namespace. A sentinel ensures the last one ran.
+  const batch = lessons
+    .map((l) => "exec(" + JSON.stringify(l.code) + ", {})")
+    .join("\n");
+  const result = await run(batch + '\nprint("ALL EXAMPLES OK")');
+  assert.ok(result.endsWith("ALL EXAMPLES OK"), result.slice(-500));
+  page.once("dialog", (dlg) => dlg.accept());
+  await act("reset-code");
+  assert.equal(await $("#python").inputValue(), lessons[0].code);
+  const source = await getFile(() => act("download-code"), /^first-model\.py$/);
+  assert.equal(source.toString(), lessons[0].code);
+  console.log(
+    "Narration, editable Python, cancellation, errors and all 96 examples passed",
+  );
+
+  await click('[data-choice="1"]');
+  await entered("#quiz-feedback.retry");
+  await click('[data-choice="0"]');
+  await entered("#quiz-feedback.good");
+  await $("#number").fill("18");
+  await click("#number-form button");
+  await entered("#number-feedback.retry");
+  assert.equal(await $(".study-link .bubble").textContent(), "1");
+  const note = "My <prediction> & error. </textarea><b>Not markup</b> 🧭";
+  await $("#note").fill(note);
+  await click("#complete");
+  await page.reload();
+  assert.equal(await $("#note").inputValue(), note);
+  assert.equal(await $("#complete").getAttribute("aria-pressed"), "true");
+  assert.match(await $("#drill h3").textContent(), /8, 10 and 15/);
+  await visit("review", "Review practice");
+  await act("reveal");
+  assert.match(await $("#number-feedback").textContent(), /11/);
+  await act("variant");
+  await $("#number").fill("15");
+  await click("#number-form button");
+  await entered("#number-feedback.good");
+  assert.equal(await $("#review-count").textContent(), "0 due");
+  const prior = await record();
+  assert.deepEqual(prior.solved, ["first-model:quiz", "first-model:number"]);
+  await page.reload();
+  await $("#number").fill("28");
+  await click("#number-form button");
+  await entered("#number-feedback.good");
+  assert.equal(
+    (await record()).reviews["first-model"].due,
+    prior.reviews["first-model"].due,
+  );
+  await visit("", "AI & Machine Learning");
+  assert.equal(
+    await $(".hero .primary").getAttribute("href"),
+    "#/lesson/python-loops",
+  );
+  console.log(
+    "Quiz, numerical practice, notes, schedule, resume and reload passed",
+  );
+
+  await visit("lab/2?v=0.5,1", labs[1].name);
+  assert.equal(await $("#out-0").textContent(), "0.5");
+  assert.equal(await $(".readouts strong").first().textContent(), "1.125");
+  const scene = () => $("#scene").evaluate((c) => c.toDataURL());
+  const before = await scene();
+  await $("#scene").press("ArrowRight");
+  assert.ok(before !== (await scene()));
+  await act("save-run");
+  await act("reset");
+  await act("save-run");
+  assert.equal(await $(".saved-run").count(), 2);
+  await click('[data-load="1"]');
+  assert.equal(await $("#out-1").textContent(), "1");
+  await click('[data-remove="1"]');
+  assert.equal(await $(".saved-run").count(), 1);
+  await act("undo-run");
+  assert.equal(await $(".saved-run").count(), 2);
+  await act("enlarge");
+  await entered("#experiment.expanded");
+  await page.keyboard.press("Escape");
+  assert.equal(await $("#experiment.expanded").count(), 0);
+  const plot = await getFile(() => act("save-plot"), /atlas-lab-02\.png/);
+  assert.ok(plot.length > 10000);
+  await click("#live-data summary");
+  await entered(".data-grid table");
+  assert.equal(await $(".data-grid tbody tr").count(), 2);
+  const csv = await getFile(() => act("csv"), /atlas-lab-02\.csv/);
+  assert.match(csv.toString(), /control_learning_rate,control_steps/);
+  assert.match(csv.toString(), /1\.125,0\.5,1/);
+  await act("animate");
+  await page.waitForFunction(
+    () => document.querySelector("#value-1").value !== "1",
+  );
+  await act("animate");
+  assert.equal(
+    await $("[data-act=animate]").getAttribute("aria-pressed"),
+    "false",
+  );
+  await click(".watch summary");
+  await click('[data-shot="3"]');
+  assert.equal(await $("#out-0").textContent(), "1.05");
+  assert.equal(await $("track").getAttribute("kind"), "captions");
+  const canWatch = await $("video").evaluate(
+    (el) => !!el.canPlayType('video/mp4; codecs="avc1.64001f, mp4a.40.2"'),
+  );
+  if (canWatch) {
+    await $("video").evaluate(async (el) => {
+      el.muted = true;
+      await el.play();
+    });
+    await page.waitForFunction(
+      () => document.querySelector("video").currentTime > 0,
+    );
+    await $("video").evaluate((el) => el.pause());
+    await page.waitForFunction(
+      () => document.querySelector("video").textTracks[0]?.cues?.length > 0,
+    );
+  }
+  console.log(
+    "3D, animation, history, plots, table, CSV and presets passed. H.264 playback",
+    canWatch ? "passed" : "unavailable on this engine",
+  );
+  await visit("project/7");
+  await click('[data-step="7:0"]');
+  await page.reload();
+  assert.ok(await $('[data-step="7:0"]').isChecked());
+  assert.equal(await $("#step-count").textContent(), "1 of 3");
+  const report = await getFile(() => act("report"), /atlas-project-07\.md/);
+  assert.match(report.toString(), /Baseline, metrics and controlled change/);
+  await $("#main figure img").evaluate((el) => el.decode());
+  assert.ok(
+    (await $(".downloads .primary").getAttribute("href")).endsWith(
+      "public/notebooks/07.ipynb",
+    ),
+  );
+  const nb = await getFile(
+    () => click('.downloads [download][href$="ipynb"]'),
+    /07\.ipynb/,
+  );
+  assert.equal(JSON.parse(nb.toString()).nbformat, 4);
+  await visit("learning", "My learning");
+  assert.equal(
+    await $(".stats progress").evaluateAll((els) =>
+      els.map((el) => el.value).join(","),
+    ),
+    "1,2,1,1",
+  );
+  const exportFile = await getFile(() => act("export"), /^ai-ml-atlas-.*json$/);
+  assert.deepEqual(JSON.parse(exportFile), await record());
+  await click('a[href="#/learning?tab=notes"]');
+  assert.equal(await $(".study-note p").textContent(), note);
+  assert.equal(await $(".study-note p b").count(), 0);
+  await click('a[href="#/learning?tab=log"]');
+  await entered('a[aria-current="page"][href="#/learning?tab=log"]');
+  assert.equal(await $(".study-note").count(), 2);
+  await click('a[href="#/learning?tab=saved"]');
+  await entered('[data-key="chapter/13"]');
+  await click('[data-key="chapter/13"]');
+  assert.equal((await record()).saved.length, 1);
+  const upload = (buffer) =>
+    $("#import-file").setInputFiles({
+      name: "record.json",
+      mimeType: "application/json",
+      buffer,
+    });
+  await upload(Buffer.from('{"version":1}'));
+  await entered("#dialog-title");
+  assert.match(await $("#dialog-title").textContent(), /Could not restore/);
+  await act("close-dialog");
+  assert.equal((await record()).saved.length, 1);
+  await upload(exportFile);
+  await entered("[data-act=restore]");
+  await click(".confirm [data-act=close-dialog]");
+  assert.equal((await record()).saved.length, 1);
+  await upload(exportFile);
+  await act("restore");
+  await entered('[data-key="chapter/13"]');
+  assert.deepEqual(await record(), JSON.parse(exportFile));
+  console.log("Milestones, notebook, report and backup round trip passed");
+
+  for (const [width, height] of [
+    [990, 840],
+    [1120, 875],
+    [768, 960],
+    [390, 844],
+    [320, 690],
+  ]) {
+    await page.setViewportSize({ width, height });
+    await visit("", "AI & Machine Learning");
+    await checkWidth("Home at " + width);
+  }
+  await act("menu");
+  await click('#menu [href="#/guide"]');
+  await entered(".guide > h1, .guide .page-head h1");
+  assert.equal(await $(".semester").count(), 8);
+  await visit("lesson/attention");
+  await act("chapter-menu");
+  await entered("#chapter-nav");
+  await click('.chapter-side a[href="#/lab/12"]');
+  await entered("#scene");
+  await checkWidth("Phone lab");
+  await visit("project/12");
+  await visit("learning", "My learning");
+  await visit("community", "Community");
+  assert.equal(await $('a[href*="discussions/categories"]').count(), 4);
+  await visit("unknown", "Page not found");
+
+  if (!process.env.ATLAS_URL || process.env.FULL_COURSE) {
+    const broken = new Set();
+    async function inspect(path) {
+      await visit(path);
+      for (const href of await page
+        .locator('a[href^="#/"]')
+        .evaluateAll((list) =>
+          list.map((el) => el.hash.slice(2).split("?")[0]),
+        )) {
+        if (
+          !byKey.has(href) &&
+          ![
+            "",
+            "curriculum",
+            "labs",
+            "projects",
+            "learning",
+            "review",
+            "guide",
+            "community",
+          ].includes(href)
+        )
+          broken.add(href);
+      }
+    }
+    for (const c of chapters) {
+      await inspect("chapter/" + c.id);
+      assert.equal(await $(".lesson-link").count(), 6);
+      await inspect("project/" + c.id);
+      assert.equal(await $("[data-step]").count(), 3);
+      await inspect("lab/" + c.id);
+      await entered("#scene");
+      assert.equal(await $("[data-control]").count(), c.lab.controls.length);
+      assert.equal(await $("[data-shot]").count(), 4);
+      assert.ok((await scene()).length > 8000);
+      await click("#live-data summary");
+      await entered(".data-grid table");
+      await checkWidth("Table " + c.id);
+      for (const l of c.lessons) {
+        await inspect("lesson/" + l.slug);
+        assert.equal(await $("#python").inputValue(), l.code);
+        assert.equal(await $(".answer").count(), 3);
+        assert.equal(
+          await $("#voice").getAttribute("src"),
+          "./audio/" + l.slug + ".mp3",
+        );
+      }
+    }
+    assert.deepEqual([...broken], []);
+    console.log(
+      "All 144 chapter, lesson, lab and project pages and internal links passed at 320px",
+    );
+  }
+  const limited = await context.newPage();
+  await limited.addInitScript(() =>
+    Object.defineProperty(window, "localStorage", {
+      get() {
+        throw new Error("Storage blocked");
+      },
+    }),
+  );
+  await limited.goto(base + "#/lesson/first-model");
+  await limited.locator("#storage-warning").waitFor();
+  await limited.locator("#complete").click();
+  assert.equal(
+    await limited.locator("#complete").getAttribute("aria-pressed"),
+    "true",
+  );
+  await limited.close();
+  assert.deepEqual(errors, []);
+  console.log(
+    "Small screens and temporary storage passed. No page errors or HTTP failures.",
+  );
+} catch (error) {
+  if (errors.length) console.error(errors.slice(0, 8));
+  throw error;
+} finally {
+  await browser.close();
+  await server?.close();
+}
