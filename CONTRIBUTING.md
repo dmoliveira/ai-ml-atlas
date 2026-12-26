@@ -1,0 +1,65 @@
+# Contributing to AI/ML Atlas
+
+A good correction gives the reader a way to test the claim. Report an error [in an issue](https://github.com/dmoliveira/ai-ml-atlas/issues/new/choose), ask questions and propose topics in [Discussions](https://github.com/dmoliveira/ai-ml-atlas/discussions), or send a focused pull request. Please follow our [community guidelines](CODE_OF_CONDUCT.md).
+
+## Work locally
+
+Use Node.js 24 or newer and Python 3.12. Run these commands in the checkout.
+
+```bash
+npm ci
+npm run dev
+```
+
+The prebuild steps compile the Python-authored course and copy the pinned Pyodide files to a local runtime directory. Do not commit those generated directories. Edit the source and restart the dev server after changing Python material.
+
+## Improve a lesson
+
+1. Find its module in [curriculum](curriculum). Keep its slug stable because bookmarks, notes, links and reviews use it. Write a concrete example, a rule with its assumptions and a change the student can test.
+2. Keep each lesson’s code self-contained. Use the Python standard library, bound loops and print the result. The browser starts each run in a fresh worker and stops long-running code. Large libraries belong in the chapter project.
+3. In `L(...)`, supply one concept question, a correct choice, two plausible distractors and an explanation. The client reorders the choices. Write four numerical problems with units, a numeric answer and a worked reason. Independently check the arithmetic and the displayed rounding. Use percentage points consistently.
+4. For a chapter project, edit the numbered [Python script](public/python). Each `# %% Heading` starts a notebook cell. State the dataset, seed, split and metric. Compare a baseline on the same examples and keep tuning out of the final test. Run the experiment and update [the observed results](curriculum/outcomes.py) and the relevant plot when needed.
+5. Run `npm run notebooks` and include the changed notebooks. If the opening two paragraphs change, rebuild the affected audio. If a lab changes, keep the chart, numerical table, captions, presets, motion and reference calculations consistent.
+
+## Test before submitting
+
+```bash
+npm test
+npm run build
+npx playwright install chromium --only-shell
+npm run test:browser
+npm run test:a11y
+```
+
+The browser tests serve the production site below a project subdirectory. Finish the build before starting a test. On Linux, add `--with-deps` if Chromium needs operating-system packages. For an optional cross-engine check, install Firefox or WebKit through Playwright and set `BROWSER=firefox` or `BROWSER=webkit` for the browser command. For a deployment, set `ATLAS_URL` to the site URL ending in a slash. Add `FULL_COURSE=1` to walk every unit remotely.
+
+For project changes, use a clean environment. The project test executes every notebook code cell in a separate process per notebook, writes into a temporary folder and checks the resulting plot. Run only code you have reviewed.
+
+```bash
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r public/python/requirements-all.txt
+python tests/projects.py 7 12 13
+python tests/projects.py
+```
+
+## Update a lab or recording
+
+- [catalog.js](src/labs/catalog.js) holds the controls, descriptions, four demonstration presets and narration. [models.js](src/labs/models.js) computes the values. [draw.js](src/labs/draw.js) projects the scene and [tables.js](src/labs/tables.js) supplies the accessible table and CSV.
+- Keep a numerical control for any point that can be moved by clicking a chart. Use a small case with a known answer in [the lab tests](tests/labs.test.js). Verify that keyboard interaction, saved runs, table rows and the settings link agree.
+- Rebuilding media is optional for normal development. Use FFmpeg with ffprobe, libmp3lame and libx264, the `cwebp` command, Chromium and a separate Python environment with `kokoro-onnx==0.6.1`. Supply the external files `kokoro-v1.0.int8.onnx` and `voices-v1.0.bin` from the [Kokoro ONNX releases](https://github.com/thewh1teagle/kokoro-onnx/releases) in a directory of your choice. Set `KOKORO_DIR` to that directory. The example below regenerates chapter two.
+
+```bash
+python scripts/narrate.py "$KOKORO_DIR" --chapters 2 --force
+python scripts/narrate.py "$KOKORO_DIR" --videos --chapters 2 --force
+npm run videos -- 2
+npm run test:media
+```
+
+The narrator skips existing recordings unless `--force` is given. The video command reads local cue WAVs in `.work/speech`, then writes an MP4, a VTT file and a WebP poster. Watch the changed clip with captions on and check mathematical labels against the live diagram. See [credits and licenses](docs/credits.md).
+
+## Review and publication
+
+Describe the learning goal, your change, the commands you ran and any limits. Include a narrow and wide screenshot for visible changes. Leave out tokens, model weights, personal directories, student notes and backup files. For a new dataset, document permission, attribution, transformations and reproducible access.
+
+The [Pages workflow](.github/workflows/pages.yml) tests changes on pull requests. Only a successful build of the default branch can publish to the configured Pages environment.
