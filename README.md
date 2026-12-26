@@ -12,13 +12,21 @@
 <p align="center">
   <a href="https://github.com/dmoliveira/ai-ml-atlas/actions/workflows/pages.yml"><img alt="Course checks and deployment" src="https://github.com/dmoliveira/ai-ml-atlas/actions/workflows/pages.yml/badge.svg"></a>
   <a href="https://dmoliveira.github.io/ai-ml-atlas/#/curriculum"><img alt="96 lessons" src="https://img.shields.io/badge/lessons-96-006e63"></a>
-  <a href="public/notebooks"><img alt="16 Python notebooks" src="https://img.shields.io/badge/Python-16_notebooks-296791?logo=python&amp;logoColor=white"></a>
+  <a href="public/notebooks"><img alt="32 Python notebooks" src="https://img.shields.io/badge/Python-32_notebooks-296791?logo=python&amp;logoColor=white"></a>
   <a href="LICENSE"><img alt="License MIT" src="https://img.shields.io/badge/license-MIT-356b49"></a>
 </p>
 
 How many bikes will students borrow tomorrow? [Start with three numbers](https://dmoliveira.github.io/ai-ml-atlas/#/lesson/first-model) and run your first forecast in a browser. By the end of the course you can train a small transformer, benchmark a vector index and decide whether a model should ship.
 
 **Free, self-paced and open source.** Follow the [eight-semester study guide](https://dmoliveira.github.io/ai-ml-atlas/#/guide) alongside a degree, or jump directly into a project. The lessons need no installation, account, GPU or API key.
+
+## 🧑‍💻 Write your first model
+
+[Complete the forecast function](https://dmoliveira.github.io/ai-ml-atlas/#/lesson/first-model?exercise=1). Can your function handle one observation, three observations and a fractional average? Run the tests, inspect any differences and open a hint if you get stuck.
+
+The [96 coding exercises](https://dmoliveira.github.io/ai-ml-atlas/#/learning?tab=code) include 297 visible test cases and a worked solution for each function. Add your own edge cases. Passing the examples is a starting point for reasoning about correctness.
+
+For offline study, download a [practice notebook](public/notebooks/practice) for any chapter. Each has six exercises with the same checks and runs in a standard Python 3 Jupyter kernel. [Try the first one in Colab](https://colab.research.google.com/github/dmoliveira/ai-ml-atlas/blob/main/public/notebooks/practice/01.ipynb).
 
 ## 🔬 Try an experiment
 
@@ -41,20 +49,20 @@ Each of the [16 labs](https://dmoliveira.github.io/ai-ml-atlas/#/labs) has live 
 ### 🧠 Make an idea stick
 
 1. **Predict.** Read or listen to a short explanation, trace the worked example and predict the output.
-2. **Change one thing.** Run real Python in the page, edit it and explain what changed. Each lesson includes a programming prompt, a concept check and four numerical variants.
+2. **Change one thing.** Run real Python in the page, edit it and explain what changed. Then write your own function, answer a concept question and work through one of four numerical variants.
 3. **Revisit.** Solve a numerical problem to schedule a [review](https://dmoliveira.github.io/ai-ml-atlas/#/review). A missed or revealed answer stays due. Correct reviews gradually extend the interval.
 4. **Build.** Run a [chapter project](https://dmoliveira.github.io/ai-ml-atlas/#/projects), reproduce the reference plot and test a change. Each semester ends with an open challenge and a peer review.
 
-Use **⌘K / Ctrl+K** to search. Bookmark a chapter, lesson, experiment or project. [My learning](https://dmoliveira.github.io/ai-ml-atlas/#/learning) keeps your completion, solved checks, review dates, notes, project milestones and the last eight saved runs per lab in your browser.
+Use **⌘K / Ctrl+K** to search. Bookmark a chapter, lesson, experiment or project. [My learning](https://dmoliveira.github.io/ai-ml-atlas/#/learning) keeps completed lessons, passed exercises, solved checks, review dates, notes, project milestones and the last eight saved runs per lab in your browser.
 
 > [!TIP]
-> Export your JSON record before switching devices, browsers or sites, or clearing local data. Import previews the counts before replacing the current record. Keep that file private. Save edited Python separately with the download button.
+> Export your JSON record before switching devices, browsers or sites, or clearing local data. Import previews the counts before replacing the current record. Keep that file private. Python drafts live in the current tab and are excluded from backups. Download your code to keep it. Offline notebook results stay in the notebook.
 
 ## 🐍 Run a Python project
 
 The lesson editor loads a self-hosted [Pyodide](https://github.com/pyodide/pyodide/tree/314.0.8) runtime on first use. It runs the standard-library examples in a fresh worker. Only execute code you trust.
 
-For larger experiments, open a notebook directly in Colab or use Python 3.12 locally. The [notebooks](public/notebooks) start with the six chapter examples and finish with an end-to-end CPU experiment. Install any missing dependencies using the commented setup cell.
+For larger experiments, open a notebook directly in Colab or use Python 3.12 locally. The [16 project notebooks](public/notebooks) start with the six chapter examples and finish with an end-to-end CPU experiment. Install any missing dependencies using the commented setup cell.
 
 [![Open the bike forecast in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/dmoliveira/ai-ml-atlas/blob/main/public/notebooks/01.ipynb) &nbsp; [Bike forecast](public/python/01.py) · [PyTorch vision](public/python/10.py) · [Diffusion](public/python/14.py) · [Release audit](public/python/16.py)
 
