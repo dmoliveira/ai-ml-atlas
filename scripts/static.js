@@ -1,3 +1,4 @@
+import { href } from "../src/urls.js";
 import { lessonTutorials, tutorialsMarkup } from "../src/views/tutorials.js";
 import { tutorialMarkup } from "../src/views/tutorial.js";
 import { casesMarkup, caseMarkup } from "../src/views/cases.js";
@@ -38,12 +39,18 @@ function lessonText(l) {
   const [prompt, answer, why] = l.drills[0];
   return `<div class="frame inner">
     ${crumb(["curriculum", "Curriculum"], ["chapter/" + c.id, c.title], [null, "Lesson " + l.no])}
-    <div class="lesson-layout"><aside class="chapter-side">${chapterNav(l)}</aside>
+    <div class="lesson-layout"><aside class="chapter-side">
+      ${link("chapter/" + c.id, "Chapter lessons", "btn outline")}${chapterNav(l)}
+    </aside>
     <article class="lesson initial">
-    ${eyebrow("Lesson " + pad(l.no) + " of 06 · Year " + c.year)}
+    <div class="topline">${eyebrow("Lesson " + pad(l.no) + " of 06 · Year " + c.year)}</div>
     <h1>${esc(l.title)}</h1>
+    <nav class="jumps" aria-label="In this lesson">
+      ${["Read", "Code", "Practice"].map((label) => `<a href="${href("lesson/" + l.slug)}#${label.toLowerCase()}">${label}</a>`).join("")}
+      <a href="./reader/${pad(c.id)}.html#${l.slug}">Print</a>
+    </nav>
     <section id="read">
-      <audio controls preload="none" aria-label="Listen to the explanation" src="./audio/${l.slug}.mp3"></audio>
+      <div class="listen"><audio controls preload="none" aria-label="Listen to the explanation" src="./audio/${l.slug}.mp3"></audio></div>
       ${explanation(l)}
     </section>
     <section id="code" class="lesson-section">

@@ -453,6 +453,16 @@ export function headerMarkup(route) {
         : ""),
     "btn study-link " + (active === "learning" ? "selected" : ""),
   );
+  const mobileNav =
+    '<nav class="mobile-nav frame" id="menu" aria-label="Mobile"' +
+    (staticPage ? ">" : " hidden>") +
+    navLinks +
+    link("learning", "My learning") +
+    link("guide", "Study guide") +
+    link("glossary", "Glossary") +
+    link("case-studies", "Case studies") +
+    link("tutorials", "Python tutorials") +
+    "</nav>";
   return (
     '<div class="frame topbar">' +
     brand() +
@@ -479,15 +489,14 @@ export function headerMarkup(route) {
       "Open navigation",
       'aria-expanded="false" aria-controls="menu"',
     ) +
-    "</div></div>" +
-    '<nav class="mobile-nav frame" id="menu" aria-label="Mobile" hidden>' +
-    navLinks +
-    link("learning", "My learning") +
-    link("guide", "Study guide") +
-    link("glossary", "Glossary") +
-    link("case-studies", "Case studies") +
-    link("tutorials", "Python tutorials") +
-    "</nav>" +
+    "</div>" +
+    (staticPage
+      ? '<details class="initial-menu"><summary>Menu</summary>' +
+        mobileNav +
+        "</details>"
+      : "") +
+    "</div>" +
+    (staticPage ? "" : mobileNav) +
     '<div id="storage-warning" role="status" ' +
     (isTemporary() ? "" : "hidden") +
     ">Progress is temporary in this tab. " +
