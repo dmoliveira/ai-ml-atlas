@@ -167,7 +167,8 @@ try {
   );
 
   await act("open-experiment");
-  const e = (await withSession(lessons[0])).session.experiment;
+  const expanded = await Promise.all(lessons.map(withSession));
+  const e = expanded[0].session.experiment;
   assert.equal(await $("#python").inputValue(), e.code);
   assert.match(page.url(), /\?experiment=1$/);
   assert.equal(await run(), e.rows.map((r) => r.join(" | ")).join("\n"));
@@ -185,6 +186,25 @@ try {
   await act("reset-code");
   await act("example");
   console.log("New experiment, reference table, edited draft and reset passed");
+
+  // Compare every reference run under the same Python runtime used by students.
+  const runs = expanded.map(({ slug, session: { experiment } }) => [
+    slug,
+    experiment.code,
+    experiment.rows.map((row) => row.join(" | ")),
+  ]);
+  const compare = `import io, contextlib
+for slug, source, expected in ${JSON.stringify(runs)}:
+    log = io.StringIO()
+    with contextlib.redirect_stdout(log):
+        exec(compile(source, slug, "exec"), {})
+    assert log.getvalue().splitlines() == expected, slug
+print("ALL EXPERIMENTS OK")`;
+  assert.equal(await run(compare), "ALL EXPERIMENTS OK");
+  page.once("dialog", (dlg) => dlg.accept());
+  await act("reset-code");
+  console.log("All 96 experiments matched their reference tables in Pyodide");
+
   const grade = await readFile("public/python/grader.py", "utf8");
   const tasks = lessons.map(({ exercise: t }) => [
     t.solution,
@@ -744,6 +764,27 @@ print("ALL CASES OK")`;
           await $("#voice").getAttribute("src"),
           "./audio/" + l.slug + ".mp3",
         );
+        const { goal, example, experiment, problem } = expanded[l.idx].session;
+        assert.equal(await $(".study-goal span").textContent(), goal);
+        assert.equal(
+          await $(".study-reading ol li").count(),
+          example.steps.length,
+        );
+        await act("experiment");
+        assert.equal(await $("#python").inputValue(), experiment.code);
+        await click("#experiment-results summary");
+        const rows = await $("#experiment-results tbody tr").evaluateAll(
+          (trs) =>
+            trs.map((tr) => Array.from(tr.cells, (cell) => cell.textContent)),
+        );
+        assert.deepEqual(rows, experiment.rows, l.slug);
+        await $("#problem summary").first().click();
+        assert.ok((await $("#problem").innerText()).includes(problem.hint));
+        await $("#problem summary").last().click();
+        assert.ok(
+          (await $("#problem").innerText()).includes(problem.solution[0]),
+        );
+        await checkWidth("Expanded lesson " + l.slug);
       }
     }
     for (const t of tutorials) {

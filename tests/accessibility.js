@@ -59,6 +59,12 @@ try {
           .first()
           .waitFor({ timeout: 106000 });
       }
+      if (path === "lesson/attention") {
+        await page.click("[data-act=open-experiment]");
+        await page.click("#experiment-results summary");
+        for (const summary of await page.locator("#problem summary").all())
+          await summary.click();
+      }
       if (path.includes("?practice")) await page.click('[data-repair="1"]');
       if (path.includes("?exercise")) {
         await page.locator("#exercise-intro").waitFor();

@@ -23,8 +23,6 @@ def compile_course():
     for chapter in items:
         sessions = {}
         for lesson in chapter["lessons"]:
-            if "session" not in lesson:
-                continue
             session = lesson.pop("session")
             lesson["goal"] = session["goal"]
             lesson["activity"] = session["experiment"]["title"]

@@ -79,6 +79,8 @@ try {
     );
     await page.goto(path.href);
     assert.equal(await page.locator(".solutions article").count(), 6);
+    assert.equal(await page.locator(".experiment-data").count(), 6);
+    assert.equal(await page.locator('h3[id^="problem-"]').count(), 6);
     assert.equal(await page.locator(".cases").count(), 6);
     assert.equal(await page.locator(".check").count(), 6);
     assert.ok((await page.locator("#case-study tr").count()) >= 2);

@@ -1,7 +1,6 @@
 """Long-form lesson material, keyed by the stable lesson slug."""
 
 from importlib import import_module
-from pathlib import Path
 
 
 def session(goal, theory, example, experiment, problem):
@@ -29,8 +28,6 @@ def problem(title, prompt, hint, *solution):
 
 def sessions_for(chapter, lessons):
     """Load the chapter's material and check its one-to-one correspondence."""
-    if not Path(__file__).with_name(chapter + ".py").exists():
-        return {}
     sessions = import_module(f"{__name__}.{chapter}").SESSIONS
     if sessions.keys() != {lesson["slug"] for lesson in lessons}:
         raise ValueError(f"Mismatched lesson identifiers in {chapter}")

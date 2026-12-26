@@ -30,8 +30,7 @@ def chapters():
         observed, extension = OUTCOMES[number-1]
         sessions = sessions_for(file.stem, fields["lessons"])
         for lesson in fields["lessons"]:
-            if sessions:
-                lesson["session"] = sessions[lesson["slug"]]
+            lesson["session"] = sessions[lesson["slug"]]
             lesson["exercise"] = coding[lesson["slug"]]
             lesson["concept"] = lookup(number, lesson["slug"])
         case = study(number)

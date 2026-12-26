@@ -1,7 +1,6 @@
 // One shared source for the initial HTML and the interactive lesson.
 // A visit downloads only the additional material for its chapter.
 export async function withSession(lesson) {
-  if (!lesson.goal) return lesson;
   const { default: sessions } = await import(
     `./data/sessions/${lesson.chapter}.json`,
     { with: { type: "json" } }

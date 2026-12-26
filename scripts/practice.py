@@ -42,8 +42,7 @@ def practice_book(c, add):
         fence = chr(96) * 3
         add("<details><summary>Compare with a working solution</summary>\n\n"
             f"{fence}python\n{t['solution']}{fence}\n\n</details>")
-        if "session" in lesson:
-            add(question(lesson["session"]["problem"]))
+        add(question(lesson["session"]["problem"]))
     add("## Reflect\n\nWhich input exposed a bug in your reasoning? Write a new test that "
         "distinguishes your first attempt from the corrected one. State one assumption your "
         "function makes about the input.")

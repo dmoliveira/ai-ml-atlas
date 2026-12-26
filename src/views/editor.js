@@ -40,22 +40,18 @@ export function codeBox() {
 
 export function editor(l) {
   const t = l.exercise;
-  const experiment = l.session?.experiment;
+  const experiment = l.session.experiment;
   return (
     '<section id="code" class="lesson-section"><h2>' +
     i("SquareTerminal", 23) +
     " Try it in Python</h2>" +
     '<div class="code-modes"><div class="tabs" role="group" aria-label="Python activity">' +
     button("example", "Example", "", "aria-pressed=true") +
-    (experiment
-      ? button("experiment", "Experiment", "", "aria-pressed=false")
-      : "") +
+    button("experiment", "Experiment", "", "aria-pressed=false") +
     button("exercise", "Coding exercise", "", "aria-pressed=false") +
     '</div><span id="code-credit"></span></div>' +
     '<p id="example-intro">Predict the output, run the code, then change one thing.</p>' +
-    (experiment
-      ? `<div id="experiment" hidden>${experimentIntro(experiment)}</div>`
-      : "") +
+    `<div id="experiment" hidden>${experimentIntro(experiment)}</div>` +
     '<div id="exercise-intro" hidden><p>' +
     esc(t.goal) +
     "</p>" +
@@ -70,17 +66,13 @@ export function editor(l) {
     esc(t.hint) +
     "</p></details></div>" +
     codeBox() +
-    (experiment
-      ? `<div id="experiment-results" hidden>${observations(experiment)}</div>`
-      : "") +
+    `<div id="experiment-results" hidden>${observations(experiment)}</div>` +
     '<div class="try"><b>' +
     i("Lightbulb", 19) +
     ' Your turn</b><p id="example-change">' +
     esc(l.tryIt) +
     "</p>" +
-    (experiment
-      ? `<p id="experiment-change" hidden>${esc(experiment.change)}</p>`
-      : "") +
+    `<p id="experiment-change" hidden>${esc(experiment.change)}</p>` +
     button(
       "start-exercise",
       "Write a function " + i("ArrowRight", 17),
@@ -111,7 +103,7 @@ function draftsFor(l) {
       : l.code.replace(l.edit.before, () => l.edit.after),
   ];
   // Keep the two original draft keys stable for existing tabs.
-  if (l.session) originals.push(l.session.experiment.code);
+  if (l.exercise) originals.push(l.session.experiment.code);
   const key = (mode) => "atlas-draft-" + l.slug + "-" + mode;
   const values = originals.map((v, j) => {
     try {
@@ -149,7 +141,7 @@ export function setupEditor(l, params, onReport) {
     section = $("#code");
   const openExercise = task && params.get("exercise") === "1";
   const openExperiment =
-    l.session &&
+    task &&
     (params.get("experiment") === "1" || location.hash === "#experiment");
   let mode = openExercise ? 1 : openExperiment ? 2 : 0,
     worker,
@@ -253,7 +245,7 @@ export function setupEditor(l, params, onReport) {
       "exercise",
       "experiment",
     ].entries()) {
-      $("[data-act=" + action + "]")?.setAttribute(
+      $("[data-act=" + action + "]").setAttribute(
         "aria-pressed",
         String(index === mode),
       );
@@ -261,12 +253,10 @@ export function setupEditor(l, params, onReport) {
     $("#exercise-intro").hidden = $("#exercise-checks").hidden = !testing();
     $(".try").hidden = testing();
     $("#example-intro").hidden = $("#example-change").hidden = mode !== 0;
-    if (l.session) {
-      $("#experiment").hidden =
-        $("#experiment-results").hidden =
-        $("#experiment-change").hidden =
-          mode !== 2;
-    }
+    $("#experiment").hidden =
+      $("#experiment-results").hidden =
+      $("#experiment-change").hidden =
+        mode !== 2;
     hydrate();
     credit();
     if (writeURL) {
@@ -421,15 +411,13 @@ export function setupEditor(l, params, onReport) {
       preventScroll: true,
     });
   };
-  if (l.session) {
-    $("[data-act=experiment]").onclick = () => {
-      if (mode !== 2) select(2);
-    };
-    $("[data-act=open-experiment]").onclick = () => {
-      if (mode !== 2) select(2);
-      show();
-    };
-  }
+  $("[data-act=experiment]").onclick = () => {
+    if (mode !== 2) select(2);
+  };
+  $("[data-act=open-experiment]").onclick = () => {
+    if (mode !== 2) select(2);
+    show();
+  };
   $("[data-act=start-exercise]").onclick = () => {
     select(1);
     show();

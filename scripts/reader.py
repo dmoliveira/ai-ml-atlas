@@ -118,9 +118,7 @@ Open a Markdown worksheet with any text editor.</p>
 
 
 def study_session(item):
-    session = item.get("session")
-    if not session:
-        return "", "", ""
+    session = item["session"]
     theory, example = session["theory"], session["example"]
     activity, task = session["experiment"], session["problem"]
     slug = item["slug"]

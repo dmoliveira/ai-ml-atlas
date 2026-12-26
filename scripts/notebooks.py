@@ -51,8 +51,7 @@ def notebook(c, practice=False, case=False):
     i = c["id"]
     add(f"# {i:02} · {c['title']}\n\n{c['summary']}\n\n[Chapter]({site}{c['paths']['chapter']}) · "
         f"[Live lab]({site}{c['paths']['lab']}) · [Project]({site}{c['paths']['project']})\n\n"
-        + ("Each lesson includes a short example and a second experiment using standard Python. "
-         if "session" in c["lessons"][0] else "The first six experiments use the Python standard library. ") +
+        "Each lesson includes a short example and a second experiment using standard Python. "
         "Predict each result before running it. "
         "Use the cells in order for the project. Save a copy for your work.")
     for j, lesson in enumerate(c["lessons"], 1):
@@ -70,8 +69,7 @@ def notebook(c, practice=False, case=False):
             f"Choice {1+int(concept['reverse'])}. {concept['explanation']}\n\n</details>\n\n"
             f"[More practice]({site}lessons/{lesson['slug']}/) · "
             f"[Related concept]({site}lessons/{concept['related']}/)")
-        if "session" in lesson:
-            study_session(lesson, add)
+        study_session(lesson, add)
     add(f"## Project · {c['project']}\n\n{c['brief']}\n\n" +
         "\n".join(f"{j}. {task}" for j, task in enumerate(c["milestones"], 1)) +
         "\n\nInstall missing packages in your own notebook kernel. The next cell is commented out by default. "

@@ -5,7 +5,6 @@ const paragraphs = (items) =>
   items.map((text) => `<p>${esc(text)}</p>`).join("");
 
 export function studyReading(lesson) {
-  if (!lesson.session) return "";
   const { goal, theory, example, experiment, problem } = lesson.session;
   const open = staticPage
     ? `<a href="${href("lesson/" + lesson.slug)}#experiment" class="more">Read the experiment</a>`
@@ -54,7 +53,6 @@ export function observations(e) {
 }
 
 export function transferProblem(lesson) {
-  if (!lesson.session) return "";
   const p = lesson.session.problem;
   return `<section id="problem" class="lesson-section study-problem" tabindex="-1">
     <h2>${i("PenLine", 21)}${esc(p.title)}</h2>

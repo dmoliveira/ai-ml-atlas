@@ -190,20 +190,27 @@ def audit():
             for key in ("title", "goal", "prompt", "change", "reasoning", "result"):
                 assert q[key] in pages[p].data["main"], (p, key)
         sessions = json.loads((ROOT / f'src/data/sessions/{c["id"]}.json').read_text())
+        assert sessions.keys() == {l["slug"] for l in c["lessons"]}
+        reader = pages[f'reader/{c["id"]:02}.html']
         for l in c["lessons"]:
-            lesson = pages["lessons/" + l["slug"] + "/"]
+            slug = l["slug"]
+            lesson = pages["lessons/" + slug + "/"]
             content = lesson.data["main"]
-            if l["slug"] in sessions:
-                session = sessions[l["slug"]]
-                assert l["goal"] == session["goal"] and "session" not in l
-                reader = pages[f'reader/{c["id"]:02}.html']
-                for name in ("theory", "example", "experiment", "problem"):
-                    for value in session[name].values():
-                        if isinstance(value, str):
-                            assert " ".join(value.split()) in content, (l["slug"], name, value)
-                            assert " ".join(value.split()) in reader.data["main"], (l["slug"], name, value)
-                assert {"problem", "experiment"}.issubset(lesson.ids)
-                assert {"problem-" + l["slug"], "answer-" + l["slug"]}.issubset(reader.ids)
+            session = sessions[slug]
+            assert "session" not in l and l["goal"] == session["goal"]
+            assert l["activity"] == session["experiment"]["title"]
+            assert {"problem", "experiment"}.issubset(lesson.ids)
+            assert {"problem-" + slug, "answer-" + slug}.issubset(reader.ids)
+            for part in ("theory", "example", "experiment", "problem"):
+                for field, value in session[part].items():
+                    if field == "rows":
+                        continue
+                    lines = [value] if isinstance(value, str) else value
+                    for line in lines:
+                        text = " ".join(line.split())
+                        assert text in content, (slug, part, field, line)
+                        assert text in reader.data["main"], (slug, part, field, line)
+            assert session["goal"] in content and session["goal"] in reader.data["main"]
             for key in ("definition", "claim", "explanation"):
                 assert l["concept"][key] in content, (l["slug"], key)
             assert pages["lessons/" + l["slug"] + "/"].meta["description"] == l["concept"]["definition"]

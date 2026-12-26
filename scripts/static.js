@@ -62,16 +62,12 @@ function lessonText(l) {
     <section id="code" class="lesson-section">
       <h2>Try it in Python</h2>
       ${code(l.code)}<p>${esc(l.tryIt)}</p>
-      ${
-        l.session
-          ? `<section id="experiment" class="study-program">
+      <section id="experiment" class="study-program">
         ${experimentIntro(l.session.experiment)}
         ${code(l.session.experiment.code)}
         ${observations(l.session.experiment)}
         <p>${esc(l.session.experiment.change)}</p>
-        </section>`
-          : ""
-      }
+      </section>
       <h3>Coding exercise</h3><p>${esc(t.goal)}</p>${code(t.starter)}
       <details><summary>See the test cases and a hint</summary>
       ${code(t.cases.map((x) => x.call + " → " + x.display).join("\n"))}<p>${esc(t.hint)}</p></details>
