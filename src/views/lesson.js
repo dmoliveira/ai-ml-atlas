@@ -1,3 +1,4 @@
+import durations from "../data/durations.json" with { type: "json" };
 import { lessonTutorials } from "./tutorials.js";
 import { diagnosis, definition, setupDiagnosis } from "./concepts.js";
 import { editor, setupEditor } from "./editor.js";
@@ -29,7 +30,7 @@ const displayTime = (t) =>
     : "0:00";
 function audioPlayer(l) {
   return (
-    '<section class="listen" aria-label="Listen to the explanation"><audio id="voice" preload="metadata" src="./audio/' +
+    '<section class="listen" aria-label="Listen to the explanation"><audio id="voice" preload="none" src="./audio/' +
     l.slug +
     '.mp3"></audio>' +
     '<button class="play-btn" type="button" aria-label="Play audio" id="speech-toggle">' +
@@ -59,25 +60,32 @@ function audioPlayer(l) {
     "</a></section>"
   );
 }
-function setupVoice() {
+// The small local manifest makes the track seekable before any MP3 is requested.
+// Use the actual stream duration as soon as the browser knows it.
+function setupVoice(l) {
+  let pending = null;
   const audio = $("#voice"),
     play = $("#speech-toggle"),
     seek = $("#seek"),
     time = $("#audio-time");
   const events = ["timeupdate", "loadedmetadata", "play", "pause", "ended"];
+  const duration = () =>
+    Number.isFinite(audio.duration) ? audio.duration : durations[l.slug];
   const paint = () => {
+    if (pending !== null && Number.isFinite(audio.duration)) {
+      audio.currentTime = pending * audio.duration;
+      pending = null;
+    }
+    const total = duration();
+    const current = pending === null ? audio.currentTime : pending * total;
     play.innerHTML = i(audio.paused ? "Play" : "Pause", 18);
     play.setAttribute(
       "aria-label",
       audio.paused ? "Play audio" : "Pause audio",
     );
-    time.textContent =
-      displayTime(audio.currentTime) +
-      (Number.isFinite(audio.duration)
-        ? " / " + displayTime(audio.duration)
-        : "");
-    seek.value = Math.round((1000 * audio.currentTime) / (audio.duration || 1));
-    seek.setAttribute("aria-valuetext", displayTime(audio.currentTime));
+    time.textContent = displayTime(current) + " / " + displayTime(total);
+    seek.value = Math.round((1000 * current) / total);
+    seek.setAttribute("aria-valuetext", displayTime(current));
   };
   play.onclick = async () => {
     if (audio.paused) {
@@ -94,8 +102,9 @@ function setupVoice() {
   };
   for (const ev of events) audio.addEventListener(ev, paint);
   seek.oninput = () => {
-    if (Number.isFinite(audio.duration))
-      audio.currentTime = (audio.duration * seek.value) / 1000;
+    pending = Number(seek.value) / 1000;
+    if (!Number.isFinite(audio.duration)) audio.preload = "metadata";
+    paint();
   };
   $("#speed").onchange = (e) => {
     audio.playbackRate = Number(e.target.value);
@@ -413,7 +422,7 @@ export function lesson(l, params) {
     i("BookText", 18) +
     " Print chapter</a>" +
     "</div></div></article></div></div>";
-  const voice = setupVoice(),
+  const voice = setupVoice(l),
     editorCleanup = setupEditor(l, params.get("exercise") === "1");
   setupQuiz(l);
   setupDrill(l);

@@ -20,9 +20,17 @@ def inspect(path, types):
                     "-f", "null", "-"], check=True)
     return duration
 
-lengths = [inspect(root/"public/audio"/(l["slug"]+".mp3"), {"audio"})
-           for c in chapters() for l in c["lessons"]]
-print(f"Decoded {len(lengths)} audio files, {sum(lengths)/60:.1f} minutes in total", flush=True)
+lengths = {lesson["slug"]: inspect(root/"public/audio"/(lesson["slug"]+".mp3"), {"audio"})
+           for chapter in chapters() for lesson in chapter["lessons"]}
+print(f"Decoded {len(lengths)} audio files, {sum(lengths.values())/60:.1f} minutes in total", flush=True)
+manifest = root / "src/data/durations.json"
+if "--write-durations" in sys.argv:
+    manifest.write_text(json.dumps({k: round(t, 3) for k, t in lengths.items()}, indent=2) + "\n")
+recorded = json.loads(manifest.read_text())
+assert recorded.keys() == lengths.keys()
+for slug, length in lengths.items():
+    assert abs(recorded[slug] - length) < .1, (slug, "Run npm run test:media -- --write-durations")
+
 if "--audio" not in sys.argv:
     movies = []
     for c in chapters():

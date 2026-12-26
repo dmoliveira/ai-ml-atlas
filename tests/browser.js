@@ -119,10 +119,18 @@ try {
   console.log("Navigation, filters, search, theme and bookmarks passed");
 
   await visit("lesson/first-model");
+  assert.match(await $("#audio-time").textContent(), /^0:00 \/ \d+:\d\d$/);
+  assert.equal(await $("#voice").getAttribute("preload"), "none");
+  assert.equal(await $("#voice").evaluate((el) => el.readyState), 0);
+  await $("#seek").evaluate((el) => {
+    el.value = "200";
+    el.dispatchEvent(new Event("input"));
+  });
   await click("#speech-toggle");
-  await page.waitForFunction(
-    () => document.querySelector("audio").currentTime > 0,
-  );
+  await page.waitForFunction(() => {
+    const el = document.querySelector("audio");
+    return !el.paused && el.currentTime > el.duration * 0.19;
+  });
   await $("#speed").selectOption("1.5");
   assert.equal(await $("audio").evaluate((el) => el.playbackRate), 1.5);
   await click("#speech-toggle");
