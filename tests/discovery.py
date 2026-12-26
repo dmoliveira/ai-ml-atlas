@@ -177,6 +177,15 @@ def audit():
             for key, value in cell.items():
                 assert " ".join(value.split()) in content, (path, key)
     for c in units:
+        q = c["discussion"]
+        hub = c["paths"]["chapter"]
+        assert pages[hub].meta["description"] == q["goal"]
+        assert MOUNT + hub + "#discussion" in pages["community/"].links
+        assert q["title"] in pages["community/"].data["main"]
+        for p in (hub, f'reader/{c["id"]:02}.html'):
+            assert "discussion" in pages[p].ids
+            for key in ("title", "goal", "prompt", "change", "reasoning", "result"):
+                assert q[key] in pages[p].data["main"], (p, key)
         for l in c["lessons"]:
             content = pages["lessons/" + l["slug"] + "/"].data["main"]
             for key in ("definition", "claim", "explanation"):

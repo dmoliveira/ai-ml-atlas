@@ -656,6 +656,19 @@ print("ALL CASES OK")`;
     for (const c of chapters) {
       await inspect("chapter/" + c.id);
       assert.equal(await $(".lesson-link").count(), 6);
+      assert(
+        (await $(".chapter-prep").boundingBox()).y <
+          (await $(".lesson-list").boundingBox()).y,
+      );
+      await click(".peer-start a");
+      await page.waitForURL("**/*#discussion");
+      const problem = $("#discussion");
+      assert.equal(await $("#peer-question").textContent(), c.discussion.title);
+      for (const summary of await problem.locator("summary").all())
+        await summary.click();
+      assert.equal(await problem.locator("details[open]").count(), 2);
+      assert.ok((await problem.innerText()).includes(c.discussion.result));
+      await checkWidth("Discussion " + c.id);
       await inspect("case/" + c.id);
       const d = c.caseStudy;
       assert.equal(await $(".measures dt").count(), d.rows.length);

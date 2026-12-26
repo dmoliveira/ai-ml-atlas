@@ -189,6 +189,52 @@ try {
   console.log(
     "Glossary search, diagnosis, retry, follow-up, progress and filters passed",
   );
+  for (const p of [read, page]) {
+    await p.goto(new URL(href("community"), base).href);
+    if (p === page)
+      await p.locator("html[data-ready]").waitFor({ state: "attached" });
+    const questions = p.locator(".peer-directory .topic-prompt");
+    assert.equal(await questions.count(), chapters.length);
+    await questions.first().click();
+    await p.waitForURL("**/*#discussion");
+    if (p === page)
+      await p
+        .locator('html[data-ready="chapter/1"]')
+        .waitFor({ state: "attached" });
+    await check(p, "chapter/1");
+    await p.evaluate(() => document.fonts.ready);
+    const start = await p.locator("#discussion").boundingBox();
+    assert.ok(
+      start.y >= 65 && start.y <= 150,
+      "Discussion not visible at " + start.y,
+    );
+    if (p === page) {
+      // Press the visible sticky button directly. Locator.click can scroll it first.
+      const target = await p.locator("[data-act=theme]").boundingBox();
+      const before = await p.locator("html").getAttribute("data-theme");
+      await p.mouse.click(
+        target.x + target.width / 2,
+        target.y + target.height / 2,
+      );
+      assert.notEqual(
+        await p.locator("html").getAttribute("data-theme"),
+        before,
+      );
+      assert.ok(
+        Math.abs((await p.locator("#discussion").boundingBox()).y - start.y) <
+          3,
+      );
+    }
+    await p.locator("#discussion summary").last().click();
+    assert.ok(
+      (await p.locator("#discussion").innerText()).includes(
+        chapters[0].discussion.result,
+      ),
+    );
+  }
+  console.log(
+    "Direct group links and both reading modes passed, including theme changes at the question.",
+  );
   assert.deepEqual(errors, []);
 } finally {
   await browser.close();

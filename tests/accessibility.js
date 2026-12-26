@@ -41,6 +41,10 @@ try {
     for (const path of paths) {
       await page.goto(new URL(href(path), server.resolvedUrls.local[0]).href);
       await page.locator("html[data-ready] #main h1").waitFor();
+      if (path.startsWith("chapter/")) {
+        for (const summary of await page.locator("#discussion summary").all())
+          await summary.click();
+      }
       if (path.startsWith("tutorial/")) {
         await page.click('[data-choice="1"]');
         await page.click("#try-a-change summary");
