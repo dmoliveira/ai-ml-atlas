@@ -36,7 +36,9 @@ export const items = chapters.flatMap((c) =>
       key: "lesson/" + l.slug,
       title: l.title,
       description: c.title,
-      more: l.lead + " " + l.rule + " " + l.why,
+      more: [l.lead, l.rule, l.why, l.exercise.goal, l.exercise.entry].join(
+        " ",
+      ),
     })),
     {
       type: "Lab",

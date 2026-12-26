@@ -12,6 +12,7 @@ export function fresh() {
     done: [],
     saved: [],
     solved: [],
+    coding: [],
     recent: [],
     notes: {},
     reviews: {},
@@ -62,6 +63,11 @@ export function parseRecord(input) {
   for (const [k, allowed] of Object.entries(valid)) {
     demand(Array.isArray(obj[k]) && obj[k].every(allowed));
     out[k] = [...new Set(obj[k])];
+  }
+  // Early v1 exports predate the coding exercises.
+  if (Object.hasOwn(obj, "coding")) {
+    demand(Array.isArray(obj.coding) && obj.coding.every(validLesson));
+    out.coding = [...new Set(obj.coding)];
   }
   out.recent = out.recent.slice(0, 8);
   for (const k of ["notes", "reviews", "runs"]) demand(isObj(obj[k]));

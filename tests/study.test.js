@@ -98,6 +98,7 @@ test("Export and restore preserve notes, bookmarks, reviews, milestones and runs
   s.saved = items.map((item) => item.key);
   s.recent = [first];
   s.done = [first];
+  s.coding = [first];
   s.notes[first] = "User text </textarea> λ & π";
   s.milestones = ["1:0", "16:2"];
   answer(s, first, "number", true, 3, 1234);
@@ -112,6 +113,7 @@ test("Export and restore preserve notes, bookmarks, reviews, milestones and runs
 test("Invalid versions, study IDs, timestamps, controls and unsafe field names fail closed", () => {
   for (const fields of [
     { version: 3 },
+    { coding: ["unknown"] },
     { done: ["alien"] },
     { saved: ["javascript:alert(1)"] },
     { solved: [first + ":no"] },
@@ -132,4 +134,11 @@ test("Invalid versions, study IDs, timestamps, controls and unsafe field names f
     assert.throws(() => parseRecord(JSON.stringify({ ...fresh(), ...fields })));
   assert.equal({}.x, undefined);
   assert.throws(() => parseRecord("{"));
+});
+
+test("Earlier study backups gain an empty coding record without losing progress", () => {
+  const record = fresh();
+  record.done.push(first);
+  const { coding, ...legacy } = record;
+  assert.deepEqual(parseRecord(JSON.stringify(legacy)), record);
 });

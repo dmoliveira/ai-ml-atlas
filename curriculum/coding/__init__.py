@@ -14,3 +14,10 @@ def task(signature, goal, hint, body, cases):
     return dict(entry=name, goal=goal, hint=hint, cases=checks,
                 starter=header + "    # Replace pass with your code.\n    pass\n",
                 solution=header + indent(cleandoc(body), "    ") + "\n")
+
+
+def exercises():
+    """Load course-year collections only after the shared task helper exists."""
+    from . import foundations, classical, deep, advanced
+    return {key: value for year in (foundations, classical, deep, advanced)
+            for key, value in year.EXERCISES.items()}
