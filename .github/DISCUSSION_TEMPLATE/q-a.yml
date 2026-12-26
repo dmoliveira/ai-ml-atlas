@@ -1,0 +1,22 @@
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A small example makes it easier to help. Please keep credentials, classmates’ details, study backups and restricted data private.
+  - type: input
+    id: activity
+    attributes:
+      label: Lesson, lab or project
+      description: Paste the course link or the lab settings link, if applicable.
+  - type: textarea
+    id: question
+    attributes:
+      label: What are you trying to understand?
+      description: Tell us what you predicted and what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: What have you tried?
+      description: Share a few reproducible steps, code, the error message and any relevant library versions. Mark spoilers.

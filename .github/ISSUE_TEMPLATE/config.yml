@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Ask a course question
+    url: https://github.com/dmoliveira/ai-ml-atlas/discussions/categories/q-a
+    about: Get help understanding an example, concept or result.
+  - name: Suggest a lesson or lab
+    url: https://github.com/dmoliveira/ai-ml-atlas/discussions/categories/ideas
+    about: Propose a topic and explain how you would like to explore it.

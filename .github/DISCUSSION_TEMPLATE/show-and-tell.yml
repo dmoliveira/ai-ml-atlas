@@ -1,0 +1,28 @@
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Negative results and small replications are welcome. Share only material that you can make public. Remove tokens, local paths, personal data and course backups.
+  - type: textarea
+    id: question
+    attributes:
+      label: What did you test?
+      description: Describe the question, baseline, controlled change and metric.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: What happened?
+      description: Include a plot or short table, a failure case and one limit on your conclusion.
+    validations:
+      required: true
+  - type: textarea
+    id: replicate
+    attributes:
+      label: How could a classmate reproduce it?
+      description: Include a lab settings link or notebook, the data source, split, seed and relevant versions.
+  - type: textarea
+    id: feedback
+    attributes:
+      label: Which part would you like a second opinion on?

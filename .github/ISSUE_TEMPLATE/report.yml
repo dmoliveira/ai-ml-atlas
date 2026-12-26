@@ -1,0 +1,30 @@
+name: Course correction or bug
+description: Report an incorrect result, unclear explanation, accessibility problem or broken interaction.
+body:
+  - type: markdown
+    attributes:
+      value: Please remove personal data, tokens and private paths. Never attach your study backup.
+  - type: input
+    id: page
+    attributes:
+      label: Which page or file is affected?
+      description: A link, file path or lesson name is enough.
+    validations:
+      required: true
+  - type: textarea
+    id: observed
+    attributes:
+      label: What went wrong?
+      description: Include the problem variant, settings or shortest steps that reproduce it.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What should happen?
+      description: For a correction, a small calculation or primary reference helps us verify it.
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment, if relevant
+      description: Browser, assistive technology, screen size, Python version or installed libraries.
