@@ -150,20 +150,96 @@ export function toggle(arr, id) {
   else arr.splice(index, 1);
   return index === -1;
 }
-export let state = fresh();
-let unavailable = false;
-try {
-  const data =
-    typeof window === "undefined" ? null : window.localStorage.getItem(key);
-  if (data) state = parseRecord(data);
-} catch {
-  unavailable = true;
+// A student can edit a lab and a lesson in different tabs. Apply just the
+// changes since this tab last read the record, preserving unrelated edits,
+// deletions and backups restored in another tab.
+export function mergeEdits(before, local, latest) {
+  const merged = { ...latest };
+  for (const field of [
+    "saved",
+    "done",
+    "coding",
+    "solved",
+    "capstones",
+    "milestones",
+  ]) {
+    const original = new Set(before[field]),
+      now = new Set(local[field]);
+    const kept = latest[field].filter((x) => !original.has(x) || now.has(x));
+    const added = local[field].filter((x) => !original.has(x));
+    merged[field] = [...new Set([...kept, ...added])];
+  }
+  if (local.recent[0] && local.recent[0] !== before.recent[0])
+    merged.recent = [...new Set([local.recent[0], ...latest.recent])].slice(
+      0,
+      8,
+    );
+  // A note or review is one edit. A later edit of the same entry wins.
+  for (const field of ["notes", "reviews"]) {
+    const base = before[field],
+      edit = local[field];
+    merged[field] = { ...latest[field] };
+    for (const id of new Set([...Object.keys(base), ...Object.keys(edit)])) {
+      if (JSON.stringify(base[id]) === JSON.stringify(edit[id])) continue;
+      if (Object.hasOwn(edit, id)) merged[field][id] = edit[id];
+      else delete merged[field][id];
+    }
+  }
+  merged.runs = { ...latest.runs };
+  for (const id of new Set([
+    ...Object.keys(before.runs),
+    ...Object.keys(local.runs),
+  ])) {
+    const was = before.runs[id] || [],
+      now = local.runs[id] || [];
+    if (JSON.stringify(was) === JSON.stringify(now)) continue;
+    const same = (a, b) => a.ts === b.ts && a.values.join() === b.values.join();
+    const added = now.filter((r) => !was.some((p) => same(p, r)));
+    const removed = was.filter((r) => !now.some((p) => same(p, r)));
+    const kept = (latest.runs[id] || []).filter(
+      (r) =>
+        !removed.some((p) => same(r, p)) &&
+        !added.some((n) => n.values.join() === r.values.join()),
+    );
+    merged.runs[id] = [...added, ...kept]
+      .sort((a, b) => b.ts - a.ts)
+      .slice(0, 8);
+  }
+  return merged;
 }
+
+export let state = fresh();
+let unavailable = false,
+  snapshot = null;
+const read = (raw) => (raw === null ? fresh() : parseRecord(raw));
+
+export function refresh() {
+  if (unavailable || typeof window === "undefined") return false;
+  try {
+    const latest = window.localStorage.getItem(key);
+    if (latest === snapshot) return false;
+    state = read(latest);
+    snapshot = latest;
+    return true;
+  } catch {
+    unavailable = true;
+    return false;
+  }
+}
+refresh();
 export const isTemporary = () => unavailable;
-export function save() {
+export function save(replace = false) {
   if (unavailable) return false;
   try {
-    globalThis.localStorage.setItem(key, JSON.stringify(state));
+    const storage = globalThis.localStorage;
+    if (!replace) {
+      const latest = storage.getItem(key);
+      if (latest !== snapshot)
+        state = mergeEdits(read(snapshot), state, read(latest));
+    }
+    const text = JSON.stringify(state);
+    if (replace || text !== snapshot) storage.setItem(key, text);
+    snapshot = text;
     return true;
   } catch {
     unavailable = true;
@@ -173,5 +249,5 @@ export function save() {
 export function restore(next) {
   state = parseRecord(JSON.stringify(next));
   unavailable = false;
-  return save();
+  return save(true);
 }

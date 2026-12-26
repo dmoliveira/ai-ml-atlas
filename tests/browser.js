@@ -492,6 +492,28 @@ try {
       "All 144 chapter, lesson, lab and project pages and internal links passed at 320px",
     );
   }
+  // A student can jump between a lesson, experiment and dashboard without
+  // a stale copy of the study record erasing a different tab's work.
+  const second = await context.newPage();
+  second.on("pageerror", (err) => errors.push(err.stack));
+  await visit("lesson/pipeline");
+  await second.goto(base + "#/lab/5");
+  await second.locator("#scene").waitFor();
+  await $("#note").fill("Training mean only.");
+  await second.locator('[data-act="save-run"]').click();
+  assert.equal((await record()).notes.pipeline, "Training mean only.");
+  await click("#complete");
+  assert.equal((await record()).runs[5].length, 1);
+  await second.goto(base + "#/learning?tab=notes");
+  await second.getByText("Training mean only.", { exact: true }).waitFor();
+  await $("#note").fill("Subtract the training mean.");
+  await second
+    .getByText("Subtract the training mean.", { exact: true })
+    .waitFor();
+  await second.close();
+  console.log(
+    "Separate lesson, experiment and dashboard tabs retained notes and runs",
+  );
   const limited = await context.newPage();
   await limited.addInitScript(() =>
     Object.defineProperty(window, "localStorage", {

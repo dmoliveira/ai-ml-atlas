@@ -8,7 +8,7 @@ import {
   pad,
   site,
 } from "../data.js";
-import { state, due, parseRecord, restore, toggle } from "../study.js";
+import { state, due, parseRecord, restore, toggle, refresh } from "../study.js";
 import {
   $,
   $$,
@@ -562,12 +562,14 @@ export function learning(params, redraw) {
     '</nav><div class="stack learn-tab">' +
     active[2]() +
     "</div></div>";
-  $('[data-act="export"]').onclick = () =>
+  $('[data-act="export"]').onclick = () => {
+    refresh();
     download(
       JSON.stringify(state, null, 2),
       "ai-ml-atlas-" + new Date().toISOString().slice(0, 10) + ".json",
       "application/json",
     );
+  };
   $('[data-act="import"]').onclick = () => $("#import-file").click();
   $("#import-file").onchange = (e) => {
     const f = e.target.files[0];

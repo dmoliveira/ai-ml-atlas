@@ -14,6 +14,7 @@ import {
   due,
   fresh,
   intervals,
+  mergeEdits,
   nextLesson,
   parseRecord,
   toggle,
@@ -169,4 +170,60 @@ test("Each challenge closes a pair of chapters and has unique evidence and peer 
   ]) {
     assert.equal(new Set(semesters.map((s) => s[key])).size, semesters.length);
   }
+});
+
+test("A stale tab applies only its own edits after another tab updates a study record", () => {
+  const base = fresh(),
+    other = lessons[1].slug;
+  base.done = [first];
+  base.saved = ["lab/2"];
+  base.notes[first] = "original";
+  base.runs[2] = [{ ts: 1, values: [0.35, 6] }];
+  const local = structuredClone(base),
+    latest = structuredClone(base);
+  latest.done = [];
+  latest.saved.push("project/7");
+  latest.notes[other] = "new note";
+  latest.coding.push(other);
+  latest.runs[2].unshift({ ts: 2, values: [0.5, 1] });
+  latest.recent = [other];
+  local.recent = [first];
+  local.saved = [];
+  local.capstones.push(8);
+  delete local.notes[first];
+  local.runs[2] = [{ ts: 3, values: [0.6, 5] }];
+  answer(local, first, "number", true, 1, 1);
+  const result = mergeEdits(base, local, latest);
+  assert.deepEqual(result.saved, ["project/7"]);
+  assert.deepEqual(result.coding, [other]);
+  assert.deepEqual(result.capstones, [8]);
+  assert.deepEqual(result.done, []);
+  assert.deepEqual(result.recent, [first, other]);
+  assert.deepEqual(result.notes, { [other]: "new note" });
+  assert.deepEqual(result.reviews, local.reviews);
+  assert.deepEqual(
+    result.runs[2].map((r) => r.ts),
+    [3, 2],
+  );
+  assert.deepEqual(parseRecord(JSON.stringify(result)), result);
+  assert.deepEqual(mergeEdits(base, base, fresh()), fresh());
+});
+test("Two labs keep a bounded history with one entry for a repeated setting", () => {
+  const base = fresh(),
+    local = fresh(),
+    latest = fresh();
+  latest.runs[2] = Array.from({ length: 8 }, (_, i) => ({
+    ts: 10 - i,
+    values: [0.2, i],
+  }));
+  local.runs[2] = [
+    { ts: 22, values: [0.2, 3] },
+    { ts: 21, values: [0.5, 2] },
+  ];
+  const result = mergeEdits(base, local, latest);
+  assert.deepEqual(
+    result.runs[2].map((r) => r.ts),
+    [22, 21, 10, 9, 8, 6, 5, 4],
+  );
+  assert.deepEqual(parseRecord(JSON.stringify(result)), result);
 });

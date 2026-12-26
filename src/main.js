@@ -8,7 +8,7 @@ import {
   lessonById,
   findItems,
 } from "./data.js";
-import { state, toggle } from "./study.js";
+import { state, toggle, refresh, key } from "./study.js";
 import {
   $,
   $$,
@@ -162,6 +162,7 @@ function titleFor(path) {
 export async function render(keepPosition = false) {
   cleanup?.();
   cleanup = null;
+  refresh();
   const token = ++serial;
   $("#dialog").close();
   const [path, query] = location.hash.replace(/^#\/?/, "").split("?");
@@ -306,6 +307,16 @@ window.addEventListener("keydown", (e) => {
   }
 });
 window.addEventListener("hashchange", () => render());
+// Refresh the dashboard without interrupting a lesson, lab or import preview.
+window.addEventListener("storage", (event) => {
+  if (
+    (event.key === key || event.key === null) &&
+    route === "learning" &&
+    !$("#dialog").open &&
+    refresh()
+  )
+    render(true);
+});
 window.addEventListener("pageshow", () => {
   if ($("#storage-warning") && !navigator.onLine)
     document.documentElement.classList.add("offline");
