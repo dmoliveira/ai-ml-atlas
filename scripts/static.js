@@ -1,3 +1,5 @@
+import { tutorialsMarkup } from "../src/views/tutorials.js";
+import { tutorialMarkup } from "../src/views/tutorial.js";
 import { casesMarkup, caseMarkup } from "../src/views/cases.js";
 // Unenhanced versions of the interactive workspaces. Build from the same models,
 // worked steps, exercises and transcripts as the live views. No browser at build time.
@@ -105,6 +107,10 @@ export function content(key) {
       return browseMarkup(kind);
     case "guide":
       return guideMarkup();
+    case "tutorials":
+      return tutorialsMarkup();
+    case "tutorial":
+      return tutorialMarkup(id);
     case "case-studies":
       return casesMarkup();
     case "case":

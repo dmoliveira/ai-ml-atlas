@@ -18,3 +18,18 @@ FIGURES = {
 for item in TUTORIALS:
     heading, description = FIGURES[item["library"]]
     item.update(figureTitle=heading, alt=description)
+
+HINTS = {
+    "NumPy": "Cross out the second dimension only. Which axis still describes the batch?",
+    "pandas": "Look at station C. Decide which table contains its key and where the uniqueness check runs.",
+    "SciPy": "Write (old + 100) − (new + 100) for that one pair before averaging.",
+    "Matplotlib": "Mark 7, 9 and 12 on a number line. Measure each gap from the new center.",
+    "NetworkX": "Add the revised climb to the five-minute descent. The three other links still cost 2, 2 and 3.",
+    "scikit-learn": "Could two visits from the same device have different row indices?",
+    "XGBoost": "Count how many integers are in range(0, 4). Is iteration 4 included?",
+    "PyTorch": "Factor exp(7) out of the numerator and denominator of the softmax probability.",
+    "Transformers": "Which of the three dimensions should reuse a single flag across all of its coordinates?",
+    "FAISS": "An inner product scales linearly in the query. Compare the norms before and after normalization.",
+}
+for item in TUTORIALS:
+    item["hint"] = HINTS[item["library"]]

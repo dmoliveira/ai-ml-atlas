@@ -1,3 +1,4 @@
+import { showTutorials } from "./views/tutorials.js";
 import { cases, showCase } from "./views/cases.js";
 import { glossary } from "./views/concepts.js";
 import { setHead } from "./metadata.js";
@@ -5,6 +6,7 @@ import { readRoute, routeOf } from "./urls.js";
 import "./styles.css";
 import "./reading.css";
 import "./cases.css";
+import "./tutorials.css";
 import {
   items,
   semesters,
@@ -39,6 +41,12 @@ let cleanup,
   route,
   serial = 0;
 const searchPages = [
+  {
+    type: "Page",
+    title: "Python library tutorials",
+    description: "Ten step-by-step examples with diagrams, code and notebooks",
+    key: "tutorials",
+  },
   {
     type: "Page",
     title: "Python case studies",
@@ -190,7 +198,28 @@ export async function render(keepPosition = false) {
     cleanup = browse(kind, params);
   else if (path === "glossary") glossary(params);
   else if (path === "case-studies") cases(params);
-  else if (byKey.has(path) && kind === "case") cleanup = showCase(chapter(id));
+  else if (path === "tutorials") showTutorials();
+  else if (byKey.has(path) && kind === "tutorial") {
+    // Preserve the ready-to-read initial HTML while loading the full walkthrough.
+    const initial = main.querySelector(".tutorial")?.dataset.tutorial === id;
+    if (!initial)
+      main.innerHTML =
+        '<p class="empty" role="status">Opening Python tutorial…</p>';
+    try {
+      const { showTutorial } = await import("./views/tutorial.js");
+      if (token !== serial) return;
+      showTutorial(id);
+    } catch (err) {
+      console.error(err);
+      if (token !== serial) return;
+      if (!initial)
+        main.innerHTML =
+          '<section class="empty"><h1>Could not open this tutorial</h1><p>Reload to retry or ' +
+          link("tutorials", "browse Python tutorials") +
+          ".</p></section>";
+    }
+  } else if (byKey.has(path) && kind === "case")
+    cleanup = showCase(chapter(id));
   else if (path === "community") community();
   else if (path === "guide") guide(params);
   else if (path === "learning") learning(params, () => render(true));
@@ -333,7 +362,16 @@ window.addEventListener("keydown", (e) => {
     search();
   }
 });
-window.addEventListener("popstate", () => render());
+window.addEventListener("popstate", () => {
+  // Native fragment scrolling should not clear an in-progress tutorial check.
+  if (
+    route?.startsWith("tutorial/") &&
+    route === routeOf(new URL(location.href), root) &&
+    !location.hash.startsWith("#/")
+  )
+    return;
+  render();
+});
 window.addEventListener("hashchange", () => {
   if (location.hash.startsWith("#/")) render();
 });

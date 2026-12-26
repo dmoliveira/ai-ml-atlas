@@ -1,3 +1,4 @@
+import { projectTutorials, tutorialSummary } from "./tutorials.js";
 import { href, absolute } from "../urls.js";
 import {
   chapters,
@@ -149,6 +150,7 @@ export function projectMarkup(c) {
     "</p></section></div>" +
     '<aside class="stack">' +
     setup(c) +
+    projectTutorials(c) +
     '<section class="panel"><h2>Report your findings</h2><p>Submit a reproducible plot, one unexpected error and a limitation. Keep sensitive data out of public reports.</p><div class="stack-buttons">' +
     button("report", i("Download", 16) + " Report template", "btn outline") +
     ext(
@@ -403,6 +405,7 @@ function summaryList() {
   return (
     panels +
     codeSummary() +
+    tutorialSummary() +
     '<section class="panel coding-overview case-overview"><div><h2>' +
     i("ChartSpline", 21) +
     state.cases.length +
@@ -531,6 +534,8 @@ async function importData(file, redraw) {
         " passed coding exercises, " +
         data.diagnosed.length +
         " diagnoses, " +
+        data.tutorials.length +
+        " tutorial checks, " +
         data.cases.length +
         " completed case studies, " +
         data.capstones.length +

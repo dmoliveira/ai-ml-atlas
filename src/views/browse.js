@@ -1,3 +1,4 @@
+import { libraryLinks } from "./tutorials.js";
 import { caseCard } from "./cases.js";
 import {
   chapters,
@@ -183,6 +184,13 @@ export function homeMarkup() {
     '<div class="grid three">' +
     [2, 6, 12].map((id) => preview(chapter(id))).join("") +
     "</div></section>" +
+    '<section class="home-tutorials panel"><div class="section-head"><h2>' +
+    i("Braces", 22) +
+    " Python library tutorials</h2>" +
+    stepLink("tutorials", "All 10 tutorials") +
+    "</div><p>Trace a small example, check the output and try a change in a notebook.</p>" +
+    libraryLinks() +
+    "</section>" +
     '<section class="collection home-cases">' +
     heading("Python case studies", stepLink("case-studies", "All 16 cases")) +
     '<div class="grid three">' +
@@ -294,7 +302,9 @@ export function browseMarkup(type, year = 0) {
                 "btn outline",
               )
             : "") +
-        link("guide", i("Compass") + " Study guide", "btn outline") +
+        (type === "projects"
+          ? link("tutorials", i("Braces") + " Python tutorials", "btn outline")
+          : link("guide", i("Compass") + " Study guide", "btn outline")) +
         "</div>",
     ) +
     (staticPage
@@ -505,7 +515,7 @@ export function guideMarkup() {
       )
       .join("") +
     "</div>" +
-    '<section class="panel offline-kit"><h2>Take the course offline</h2><p>Unzip the folder and open index.html. Read or print every chapter, play the recordings and check your answers. The practice notebooks need a Python 3 kernel. Install project libraries before disconnecting. Offline reading does not update your progress.</p><div class="inline">' +
+    '<section class="panel offline-kit"><h2>Take the course offline</h2><p>Unzip the folder and open index.html. Read or print every chapter, play the recordings and check your answers. The practice notebooks need a Python 3 kernel. Install tutorial and project libraries before disconnecting. Offline reading does not update your progress.</p><div class="inline">' +
     file("./ai-ml-atlas-offline.zip", "Offline ZIP · 38.1 MB") +
     '<a class="more" href="./reader/">Read and print ' +
     i("ArrowRight", 16) +
