@@ -357,9 +357,9 @@ export function learningCard(item, right = "") {
       '<span class="badge-icon">' +
         i(itemIcon[item.type], 23) +
         "</span><span><small>" +
-        item.type +
-        " · " +
-        esc(chapter(item.id).title) +
+        (item.type === "Chapter"
+          ? "Chapter " + pad(item.id) + " · Year " + item.year
+          : item.type + " · " + esc(chapter(item.id).title)) +
         "</small><b>" +
         esc(item.title) +
         "</b></span>",

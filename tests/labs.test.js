@@ -133,7 +133,6 @@ test("Every lab has a numerical alternative with reproducible CSV rows", () => {
   });
 });
 
-
 test("each lab target is reachable and requires a change from the starting controls", () => {
   const solutions = [
     [40, 7],

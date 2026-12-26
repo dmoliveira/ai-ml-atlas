@@ -25,7 +25,7 @@ try {
     "project/12",
     "labs",
     "learning",
-    "guide",
+    "guide?semester=6",
     "community",
     "review",
   ];
@@ -38,7 +38,10 @@ try {
         await page.locator("#exercise-intro").waitFor();
         await page.locator(".solution-tip summary").click();
       }
+      if (path.startsWith("guide?"))
+        await page.locator("#semester-6 .brief-body").waitFor();
       if (path === "lab/2") {
+        await page.click(".lab-target summary");
         await page.click("#live-data summary");
         await page.locator(".data-grid table").waitFor();
       }

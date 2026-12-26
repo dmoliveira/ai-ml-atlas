@@ -1,6 +1,13 @@
 import "./styles.css";
 import "./reading.css";
-import { items, byKey, chapter, lessonById, findItems } from "./data.js";
+import {
+  items,
+  semesters,
+  byKey,
+  chapter,
+  lessonById,
+  findItems,
+} from "./data.js";
 import { state, toggle } from "./study.js";
 import {
   $,
@@ -24,6 +31,14 @@ let cleanup,
   route,
   serial = 0;
 const searchPages = [
+  ...semesters.map((s) => ({
+    type: "Semester challenge",
+    year: s.year,
+    title: s.title,
+    description: "Semester " + s.id + " · " + s.question,
+    more: [s.prepare, s.experiment, s.evidence, s.extend].join(" "),
+    key: "guide?semester=" + s.id,
+  })),
   {
     type: "Page",
     title: "Coding exercises",
@@ -168,7 +183,7 @@ export async function render(keepPosition = false) {
   else if (["curriculum", "labs", "projects"].includes(path))
     cleanup = browse(kind, params);
   else if (path === "community") community();
-  else if (path === "guide") guide();
+  else if (path === "guide") guide(params);
   else if (path === "learning") learning(params, () => render(true));
   else if (path === "review") review(params);
   else if (byKey.has(path) && kind === "chapter") showChapter(chapter(id));

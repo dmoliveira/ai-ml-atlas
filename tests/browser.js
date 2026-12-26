@@ -405,6 +405,28 @@ try {
   await click('#menu [href="#/guide"]');
   await entered(".guide > h1, .guide .page-head h1");
   assert.equal(await $(".semester").count(), 8);
+  await click("#semester-1 summary");
+  await entered("#semester-1 .brief-body");
+  await checkWidth("Expanded semester brief");
+  const brief = await getFile(
+    () => click("#semester-1 [download]"),
+    /^atlas-semester-01\.md$/,
+  );
+  assert.match(brief.toString(), /\#\# Peer review/);
+  assert.match(brief.toString(), /days 22–28/);
+  await click('[data-semester="1"]');
+  await entered("#semester-1 .semester-check");
+  await visit("guide?semester=8", "Study guide");
+  await entered("#semester-8 .brief-body");
+  assert.ok(await $('[data-semester="1"]').isChecked());
+  assert.deepEqual((await record()).capstones, [1]);
+  await click('#semester-8 .starting-projects a[href="#/project/15"]');
+  await entered('[data-step="15:0"]');
+  await visit("learning", "My learning");
+  assert.match(await $(".semester-progress").textContent(), /1 of 8/);
+  console.log(
+    "Semester briefs, report download, progress, project and deep links passed",
+  );
   await visit("lesson/attention");
   await act("chapter-menu");
   await entered("#chapter-nav");

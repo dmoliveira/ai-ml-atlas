@@ -1,5 +1,6 @@
 import {
   chapters,
+  semesters,
   chapter,
   lessons,
   years,
@@ -37,12 +38,7 @@ import {
   learningCard,
 } from "../ui.js";
 
-const yearNames = [
-  "Python, math, experiments and search",
-  "Models for structured data",
-  "Deep learning and sequences",
-  "Generative AI, decisions and deployment",
-];
+import { semesterCard, semesterProgress, setupSemesters } from "./semester.js";
 export function chapterCard(c) {
   const completed = count(c);
   return (
@@ -445,17 +441,7 @@ export function showChapter(c) {
       : "") +
     "</div>";
 }
-const research = [
-  "Build a station forecast with uncertainty bands. Compare three estimators and explain one outlier a classmate could reproduce.",
-  "Route a rover under noisy travel costs. Compare a fixed route with replanning after a delay, using identical route scenarios.",
-  "Design an evaluation suite for three classifiers. Vary one feature’s units, then compare calibration and ranking by slice.",
-  "Compress a sensor array before fitting boosted trees. Measure whether compression trades useful signal for faster inference.",
-  "Write an image model card. Measure a distribution shift, implement one mitigation and assess the cost of that mitigation.",
-  "Compare a recurrent and attention-based sequence model. Vary context length under a fixed training budget and report peak memory.",
-  "Create a retrieval evaluation set with hard distractors. Report evidence recall and abstention separately from generation quality.",
-  "Deploy a policy in simulation. Define stop conditions, test a changed environment and defend a rollout or rollback to a peer panel.",
-];
-export function guide() {
+export function guide(params) {
   $("#main").innerHTML =
     '<div class="frame guide">' +
     pageHead(
@@ -497,31 +483,14 @@ export function guide() {
       .join("") +
     "</div>" +
     '<section class="panel prose"><h2>How to spend a semester</h2><p>Use six weeks per chapter, one lesson per week. Try the numerical checks before opening the explanation. Use the lab to record two different settings, then run the notebook on the same week’s topic. Allow two extra weeks for the semester challenge and a peer review.</p>' +
-    "<p><strong>Assess a project out of 10.</strong> Award up to two points each for a testable question, a reproducible baseline, a controlled comparison, interpretation of a plot and an honest limitation with a follow-up test. A negative result can earn full marks.</p></section>" +
-    research
-      .map(
-        (question, j) =>
-          '<section class="semester panel">' +
-          eyebrow(
-            "Year " + (Math.floor(j / 2) + 1) + " · Semester " + (j + 1),
-          ) +
-          "<h2>" +
-          yearNames[Math.floor(j / 2)] +
-          '</h2><div class="pair">' +
-          chapters
-            .slice(j * 2, j * 2 + 2)
-            .map((c) =>
-              learningCard(byKey.get("chapter/" + c.id), i("ArrowRight")),
-            )
-            .join("") +
-          "</div><p><strong>Semester challenge</strong> &nbsp;" +
-          esc(question) +
-          "</p></section>",
-      )
-      .join("") +
+    "<p><strong>Assess a project out of 10.</strong> Award up to two points each for a testable question, a reproducible baseline, a controlled comparison, interpretation of a plot and an honest limitation with a follow-up test. A negative result can earn full marks.</p>" +
+    semesterProgress() +
+    "</section>" +
+    semesters.map(semesterCard).join("") +
     '<div class="next-row">' +
     stepLink("community", "Find a study partner") +
     "</div></div>";
+  setupSemesters(params);
 }
 export function community() {
   const discussions = repo + "/discussions";

@@ -39,6 +39,7 @@ import {
   tags,
   resume,
 } from "../ui.js";
+import { semesterProgress } from "./semester.js";
 import { targets } from "../labs/targets.js";
 import { fmt, simulate } from "../labs/models.js";
 
@@ -170,6 +171,10 @@ export function project(c) {
     ) +
     "</div></section>" +
     '<section class="panel">' +
+    stepLink(
+      "guide?semester=" + c.semester,
+      "Semester " + c.semester + " challenge",
+    ) +
     learningCard(byKey.get("chapter/" + c.id), i("ChevronRight", 17)) +
     learningCard(byKey.get("lab/" + c.id), i("ChevronRight", 17)) +
     "</section>" +
@@ -378,6 +383,10 @@ function summaryList() {
   return (
     panels +
     codeSummary() +
+    '<section class="panel coding-overview semester-overview">' +
+    semesterProgress() +
+    link("guide", "Study guide " + i("ArrowRight", 17), "btn outline") +
+    "</section>" +
     (state.recent.length
       ? '<section class="panel"><h2>Recently opened</h2>' +
         state.recent
@@ -487,7 +496,11 @@ async function importData(file, redraw) {
         data.done.length +
         " completed lessons, " +
         data.saved.length +
-        " bookmarks and " +
+        " bookmarks, " +
+        data.coding.length +
+        " passed coding exercises, " +
+        data.capstones.length +
+        " semester challenges and " +
         Object.keys(data.notes).length +
         ' notes. Restoring replaces the study record in this browser.</p><div class="inline confirm">' +
         button("close-dialog", "Cancel", "btn outline") +

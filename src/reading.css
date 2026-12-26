@@ -1700,3 +1700,83 @@ dialog textarea {
   width: max-content;
   margin-top: 6px;
 }
+
+.guide .semester-progress {
+  margin-top: 24px;
+  border-top: 1px solid var(--line);
+  padding-top: 20px;
+}
+.guide .semester-progress h2 {
+  font-size: 18px;
+  margin: 0 0 12px;
+}
+.semester .investigation {
+  font-size: 18px;
+  font-weight: 620;
+  color: var(--ink);
+}
+.brief {
+  margin-top: 18px;
+  border-top: 1px solid var(--line);
+}
+.brief summary {
+  padding-top: 18px;
+  cursor: pointer;
+  color: var(--accent2);
+  font-weight: 750;
+}
+.semester-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border-radius: 16px;
+  padding: 4px 11px;
+  background: var(--aqua);
+  color: var(--accent2);
+  font-size: 14px;
+  vertical-align: middle;
+  margin-left: 9px;
+}
+.brief-body {
+  max-width: 82ch;
+}
+.starting-projects {
+  display: grid;
+  gap: 9px;
+  margin-top: 18px;
+}
+.starting-projects .more {
+  width: fit-content;
+  max-width: 100%;
+  text-align: left;
+  align-items: flex-start;
+  white-space: normal;
+}
+.starting-projects .more .icon {
+  margin-top: 3px;
+}
+.brief h3 {
+  margin: 24px 0 6px;
+  font-size: 18px;
+}
+.brief .inline {
+  column-gap: 20px;
+}
+.brief .inline .more {
+  margin-top: 0;
+}
+.brief .task {
+  border-top: 1px solid var(--line);
+  margin-top: 22px;
+}
+@media (max-width: 520px) {
+  .semester-check {
+    display: flex;
+    width: fit-content;
+    margin: 9px 0 0;
+  }
+  .brief .inline .btn {
+    font-size: 14px;
+    padding-inline: 12px;
+  }
+}
