@@ -189,8 +189,21 @@ def audit():
             assert "discussion" in pages[p].ids
             for key in ("title", "goal", "prompt", "change", "reasoning", "result"):
                 assert q[key] in pages[p].data["main"], (p, key)
+        sessions = json.loads((ROOT / f'src/data/sessions/{c["id"]}.json').read_text())
         for l in c["lessons"]:
-            content = pages["lessons/" + l["slug"] + "/"].data["main"]
+            lesson = pages["lessons/" + l["slug"] + "/"]
+            content = lesson.data["main"]
+            if l["slug"] in sessions:
+                session = sessions[l["slug"]]
+                assert l["goal"] == session["goal"] and "session" not in l
+                reader = pages[f'reader/{c["id"]:02}.html']
+                for name in ("theory", "example", "experiment", "problem"):
+                    for value in session[name].values():
+                        if isinstance(value, str):
+                            assert " ".join(value.split()) in content, (l["slug"], name, value)
+                            assert " ".join(value.split()) in reader.data["main"], (l["slug"], name, value)
+                assert {"problem", "experiment"}.issubset(lesson.ids)
+                assert {"problem-" + l["slug"], "answer-" + l["slug"]}.issubset(reader.ids)
             for key in ("definition", "claim", "explanation"):
                 assert l["concept"][key] in content, (l["slug"], key)
             assert pages["lessons/" + l["slug"] + "/"].meta["description"] == l["concept"]["definition"]

@@ -45,6 +45,13 @@ try {
       () => document.querySelector("video").textTracks[0]?.cues?.length > 0,
     );
   }
+  await page.locator('#first-model [href="#answer-first-model"]').click();
+  assert.equal(
+    await page.locator("#key-first-model .experiment-data tbody tr").count(),
+    3,
+  );
+  await page.locator('#key-first-model [href="#problem-first-model"]').click();
+  assert.ok(page.url().endsWith("#problem-first-model"));
   await page.locator('[href="#key-first-model"]').click();
   assert.ok(page.url().endsWith("#key-first-model"));
   await page.locator("header .identity").click();

@@ -1,3 +1,4 @@
+import { withSession } from "../src/sessions.js";
 import { href, routeOf } from "../src/urls.js";
 // Run after npm run build. ATLAS_URL can point the same tests at the Pages site.
 import assert from "node:assert/strict";
@@ -165,6 +166,25 @@ try {
     "Narration, editable Python, cancellation, errors and all 96 examples passed",
   );
 
+  await act("open-experiment");
+  const e = (await withSession(lessons[0])).session.experiment;
+  assert.equal(await $("#python").inputValue(), e.code);
+  assert.match(page.url(), /\?experiment=1$/);
+  assert.equal(await run(), e.rows.map((r) => r.join(" | ")).join("\n"));
+  await click("#experiment-results summary");
+  assert.equal(await $("#experiment-results tbody tr").count(), e.rows.length);
+  const edited = e.code.replace("16, 8", "16, 22");
+  assert.match(await run(edited), /6 \| 22 \| 11.2 \| 6/);
+  await act("example");
+  assert.equal(await $("#python").inputValue(), lessons[0].code);
+  await act("experiment");
+  await page.reload();
+  await entered("#experiment");
+  assert.equal(await $("#python").inputValue(), edited);
+  page.once("dialog", (dlg) => dlg.accept());
+  await act("reset-code");
+  await act("example");
+  console.log("New experiment, reference table, edited draft and reset passed");
   const grade = await readFile("public/python/grader.py", "utf8");
   const tasks = lessons.map(({ exercise: t }) => [
     t.solution,
