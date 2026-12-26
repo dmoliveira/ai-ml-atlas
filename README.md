@@ -12,7 +12,7 @@
 <p align="center">
   <a href="https://github.com/dmoliveira/ai-ml-atlas/actions/workflows/pages.yml"><img alt="Course checks and deployment" src="https://github.com/dmoliveira/ai-ml-atlas/actions/workflows/pages.yml/badge.svg"></a>
   <a href="https://dmoliveira.github.io/ai-ml-atlas/curriculum/"><img alt="96 lessons" src="https://img.shields.io/badge/lessons-96-006e63"></a>
-  <a href="public/notebooks"><img alt="32 Python notebooks" src="https://img.shields.io/badge/Python-32_notebooks-296791?logo=python&amp;logoColor=white"></a>
+  <a href="public/notebooks"><img alt="48 Python notebooks" src="https://img.shields.io/badge/Python-48_notebooks-296791?logo=python&amp;logoColor=white"></a>
   <a href="LICENSE"><img alt="License MIT" src="https://img.shields.io/badge/license-MIT-356b49"></a>
 </p>
 
@@ -20,15 +20,26 @@ How many bikes will students borrow tomorrow? [Start with three numbers](https:/
 
 **Free, self-paced and open source.** Follow the [eight-semester study guide](https://dmoliveira.github.io/ai-ml-atlas/guide/) alongside a degree, or jump directly into a project. The lessons need no installation, account, GPU or API key.
 
-**[Read and print the chapters](https://dmoliveira.github.io/ai-ml-atlas/reader/)** · **[Download the offline course (37 MB ZIP)](https://dmoliveira.github.io/ai-ml-atlas/ai-ml-atlas-offline.zip)**
+**[Read and print the chapters](https://dmoliveira.github.io/ai-ml-atlas/reader/)** · **[Download the offline course (37.5 MB ZIP)](https://dmoliveira.github.io/ai-ml-atlas/ai-ml-atlas-offline.zip)**
 
-Unzip the entire folder and open `index.html`. The reading edition includes the 96 lessons, answer keys, worked lab calculations, 96 narrated introductions, 16 captioned videos, 32 notebooks, Python projects and eight semester worksheets. Reading and playback work offline without JavaScript. Install Jupyter and any project libraries before disconnecting if you plan to run code.
+Unzip the entire folder and open `index.html`. The reading edition includes the 96 lessons, answer keys, worked lab calculations, 96 narrated introductions, 16 captioned videos, 16 case studies, 48 notebooks, Python projects and eight semester worksheets. Reading and playback work offline without JavaScript. Install Jupyter and any project libraries before disconnecting if you plan to run code.
 
 ## 📖 Find a term and test your reasoning
 
 Look up [96 definitions in the glossary](https://dmoliveira.github.io/ai-ml-atlas/glossary/). Each entry leads to a worked example and a decision with two possible corrections. Try the [base rate problem](https://dmoliveira.github.io/ai-ml-atlas/lessons/conditional-probability/?practice=diagnosis), [attention weights](https://dmoliveira.github.io/ai-ml-atlas/lessons/attention/?practice=diagnosis) or [FAISS distance units](https://dmoliveira.github.io/ai-ml-atlas/lessons/flat-index/?practice=diagnosis). Use **Unsolved only** to return to open questions.
 
-Every lesson, chapter, project and lab has a direct URL that you can bookmark or share. You can read the lesson and check answers before JavaScript loads. Enable JavaScript to run Python, manipulate experiments and save progress.
+Every lesson, chapter, case study, project and lab has a direct URL that you can bookmark or share. You can read the lesson and check answers before JavaScript loads. Enable JavaScript to run Python, manipulate experiments and save progress.
+
+## 📊 Investigate a decision with Python
+
+Each of the [16 case studies](https://dmoliveira.github.io/ai-ml-atlas/case-studies/) gives you a small dataset, two versions of the code and a chart. Predict which quantities change. Run both versions, try a third input and check your reasoning against a worked answer. You can also run the [scripts](public/python/cases) or [self-checking notebooks](public/notebooks/cases) offline with the Python standard library.
+
+| Year | Question to investigate | What to change |
+| --- | --- | --- |
+| 1 | [Why did on-time deliveries fall when every route improved?](https://dmoliveira.github.io/ai-ml-atlas/case-studies/simpsons-paradox/) | Hold the mix of short and long routes fixed. |
+| 2 | [Can a better ROC AUC miss more faults?](https://dmoliveira.github.io/ai-ml-atlas/case-studies/roc-auc-at-a-fixed-budget/) | Give the operator a budget of one false alarm. |
+| 3 | [Will the transformer KV cache fit?](https://dmoliveira.github.io/ai-ml-atlas/case-studies/kv-cache-memory/) | Raise the batch size and context length together. |
+| 4 | [Does batching improve tail latency?](https://dmoliveira.github.io/ai-ml-atlas/case-studies/batching-tail-latency/) | Replay the same requests with a shorter arrival interval. |
 
 ## 🧑‍💻 Write your first model
 
@@ -73,7 +84,7 @@ Spend six weeks on each of two chapters. Use the next two weeks to test a predic
 3. **Revisit.** Solve a numerical problem to schedule a [review](https://dmoliveira.github.io/ai-ml-atlas/review/). A missed or revealed answer stays due. Correct reviews gradually extend the interval.
 4. **Build.** Run a [chapter project](https://dmoliveira.github.io/ai-ml-atlas/projects/), reproduce the reference plot and test a change. Each semester ends with an open challenge and a peer review.
 
-Use **⌘K / Ctrl+K** to search. Bookmark a chapter, lesson, experiment or project. [My learning](https://dmoliveira.github.io/ai-ml-atlas/learning/) keeps completed lessons, passed exercises, solved checks, review dates, notes, project milestones, completed semester challenges and the last eight saved runs per lab in your browser.
+Use **⌘K / Ctrl+K** to search. Bookmark a chapter, lesson, experiment, case study or project. [My learning](https://dmoliveira.github.io/ai-ml-atlas/learning/) keeps completed lessons, passed exercises, solved checks, review dates, notes, project milestones, completed case studies and semester challenges and the last eight saved runs per lab in your browser.
 
 > [!TIP]
 > Export your JSON record before switching devices, browsers or sites, or clearing local data. Import previews the counts before replacing the current record. Keep that file private. Python drafts live in the current tab and are excluded from backups. Download your code to keep it. Offline notebook results stay in the notebook. When editing the same note in two tabs, the last edit wins.
@@ -112,7 +123,7 @@ npm run dev
 
 The development server prints its local URL. `npm run build` creates the static `dist/` site and `npm run preview` serves it. GitHub Actions tests a production build and publishes that artifact to GitHub Pages on pushes to `main`.
 
-See the [contributor guide](CONTRIBUTING.md) for checks, authoring, audio and video generation. The [implementation guide](docs/implementation.md) groups the original commits by topic for review.
+See the [contributor guide](CONTRIBUTING.md) for checks, authoring, audio and video generation. The [implementation guide](docs/implementation.md) groups commits by topic. The [search review](docs/search-review.md) explains the page structure and the checks for publishing.
 
 ## 💬 Learn together
 

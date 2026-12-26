@@ -22,6 +22,13 @@ The prebuild steps compile the Python-authored course and copy the pinned Pyodid
 5. For a chapter project, edit the numbered [Python script](public/python). Each `# %% Heading` starts a notebook cell. State the dataset, seed, split and metric. Compare a baseline on the same examples and keep tuning out of the final test. Run the experiment and update [the observed results](curriculum/outcomes.py) and the relevant plot when needed.
 6. Run `npm run notebooks` and include changed project and practice notebooks. The notebook check executes each practice cell twice, once with a starter and once with a solution. If the opening two paragraphs change, rebuild the affected audio. If a lab changes, keep the chart, numerical table, captions, presets, motion and reference calculations consistent.
 
+## Extend concepts and cases
+
+- Add each definition, short topic title and two possible corrections to [the concept bank](curriculum/concepts). Check that the related lesson teaches a useful next step. The glossary, lesson, print chapter and notebook all use that entry.
+- Write a small, reproducible decision in [the case bank](curriculum/cases). Separate the question, assumptions, calculation, evidence, decision and limitations. Link two relevant lessons and an authoritative source. The code should leave a short list of unique labels and numeric results in `rows`. The helper adds the tab-separated print loop.
+- Define one controlled change in [bank.py](curriculum/cases/bank.py). Calculate both sets of answers independently and cover the new outcome in [the case tests](tests/cases.py). Run `npm run notebooks` and include the matching Python scripts and case notebooks. The case browser check runs both programs in WebAssembly and verifies that each draft survives switching.
+- Keep published URLs stable in [the chapter map](curriculum/addresses.py) and the case and lesson slugs. Add static content and structured data for every new public route. [The discovery checks](tests/discovery.py) inspect the produced HTML without scripts, compare it with the curriculum, and follow links from the homepage.
+
 ## Maintain the worksheets and reading edition
 
 - Edit [the investigation briefs](curriculum/capstones.py) and run `npm run briefs` to regenerate the Markdown worksheets. Each one pairs two chapters. Keep the examples compatible with the corresponding Python projects.
@@ -34,6 +41,7 @@ The prebuild steps compile the Python-authored course and copy the pinned Pyodid
 npm test
 npm run build
 npx playwright install chromium --only-shell
+npm run test:discovery
 npm run test:reader
 npm run test:browser
 npm run test:a11y
