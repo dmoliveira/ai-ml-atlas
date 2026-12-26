@@ -157,6 +157,21 @@ def audit():
         queue += list(graph[src] & public - reachable)
     assert reachable == public, sorted(public - reachable)
     units = json.loads((ROOT / "src/data/course.json").read_text())
+    tutorials = json.loads((ROOT / "src/data/tutorials.json").read_text())
+    for t in tutorials:
+        path = "tutorials/" + t["slug"] + "/"
+        page = pages[path]
+        content = page.data["main"]
+        assert path in graph["tutorials/"] and path in graph[""]
+        assert path in graph[units[t["chapter"]-1]["paths"]["project"]]
+        assert page.meta["description"] == t["summary"]
+        assert page.meta["og:image"] == SITE + "plots/tutorials/" + t["slug"] + ".png"
+        assert page.meta["og:image:alt"] == t["alt"]
+        for key in ("lead", "question", "change", "feedback", "challenge", "expected", "why"):
+            assert " ".join(t[key].split()) in content, (path, key)
+        for cell in t["steps"]:
+            for key, value in cell.items():
+                assert " ".join(value.split()) in content, (path, key)
     for c in units:
         for l in c["lessons"]:
             content = pages["lessons/" + l["slug"] + "/"].data["main"]

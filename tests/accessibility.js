@@ -19,6 +19,8 @@ try {
     "curriculum",
     "glossary",
     "case-studies",
+    "tutorials",
+    "tutorial/scipy-paired-bootstrap",
     "case/12",
     "lesson/rag?practice=diagnosis",
     "chapter/11",
@@ -39,6 +41,11 @@ try {
     for (const path of paths) {
       await page.goto(new URL(href(path), server.resolvedUrls.local[0]).href);
       await page.locator("html[data-ready] #main h1").waitFor();
+      if (path.startsWith("tutorial/")) {
+        await page.click('[data-choice="1"]');
+        await page.click("#try-a-change summary");
+        await page.click("#step-2 [data-act=wrap-cell]");
+      }
       if (path === "case/12") {
         await page.click(".case-answer summary");
         await page.click("[data-act=variant]");

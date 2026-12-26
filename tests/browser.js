@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { chromium, firefox, webkit } from "playwright";
 import { preview } from "vite";
-import { chapters, lessons, byKey } from "../src/data.js";
+import { chapters, lessons, byKey, tutorials } from "../src/data.js";
 import { key } from "../src/study.js";
 import { labs } from "../src/labs/catalog.js";
 
@@ -522,6 +522,63 @@ print("ALL CASES OK")`;
     "All 32 case runs, tab drafts, chart updates, downloads and case backups passed",
   );
 
+  await visit("tutorials", "Python library tutorials");
+  assert.equal(await $(".library-tile").count(), tutorials.length);
+  await click('.library-tile a[href="./tutorials/faiss-cosine-search/"]');
+  await entered("#step-1 [data-act=wrap-cell]");
+  assert.equal(await $(".tutorial-step[id^=step-]").count(), 3);
+  const wrap = $("#step-2 [data-act=wrap-cell]");
+  const cell = $("#step-2 .tutorial-code code");
+  const originalCell = await cell.textContent();
+  await wrap.click();
+  assert.equal(await wrap.getAttribute("aria-pressed"), "false");
+  assert.equal(await cell.textContent(), originalCell);
+  await wrap.click();
+  assert.equal(await wrap.getAttribute("aria-pressed"), "true");
+  await click('.tutorial-nav [href$="#knowledge-check"]');
+  await click('[data-choice="0"]');
+  await entered("#tutorial-feedback.retry");
+  assert.match(await $("#tutorial-feedback").textContent(), /inner product/);
+  assert.deepEqual((await record()).tutorials, []);
+  await click('[data-choice="1"]');
+  await entered("#tutorial-feedback.good");
+  assert.deepEqual((await record()).tutorials, ["faiss-cosine-search"]);
+  await click('.tutorial-nav [href$="#step-2"]');
+  assert.match(page.url(), /#step-2$/);
+  assert.equal(await $("#tutorial-score").textContent(), "Passed");
+  await page.reload();
+  await entered(".tutorial #step-1 [data-act=wrap-cell]");
+  assert.equal(await $("#tutorial-score").textContent(), "Passed");
+  await act("bookmark");
+  const book = JSON.parse(
+    await getFile(
+      () => click(".tutorial-hero [href$=ipynb][download]"),
+      /^faiss-cosine-search\.ipynb$/,
+    ),
+  );
+  assert(book.cells.some((c) => c.source.join("") === originalCell));
+  const snippet = await getFile(
+    () => click(".tutorial-hero [href$=py][download]"),
+    /^faiss-cosine-search\.py$/,
+  );
+  assert(snippet.toString().includes(originalCell));
+  await click('.crumbs [href="./tutorials/"]');
+  await $("#pending-tutorials").check();
+  assert.equal(await $(".library-tile:visible").count(), tutorials.length - 1);
+  await visit("learning", "My learning");
+  assert.match(await $(".tutorial-overview h2").textContent(), /1 of 10/);
+  const tutorialFile = await getFile(
+    () => act("export"),
+    /^ai-ml-atlas-.*json$/,
+  );
+  assert.deepEqual(JSON.parse(tutorialFile).tutorials, ["faiss-cosine-search"]);
+  assert.ok(
+    JSON.parse(tutorialFile).saved.includes("tutorial/faiss-cosine-search"),
+  );
+  console.log(
+    "Tutorial hints, section links, progress, bookmarks, filtering, notebook and script passed",
+  );
+
   for (const [width, height] of [
     [990, 840],
     [1120, 875],
@@ -639,9 +696,18 @@ print("ALL CASES OK")`;
         );
       }
     }
+    for (const t of tutorials) {
+      await inspect(t.key);
+      await $(".tutorial-figure img").evaluate((img) => img.decode());
+      assert.equal(await $(".tutorial-figure img").getAttribute("alt"), t.alt);
+      assert.equal(await $(".tutorial-step[id^=step-]").count(), 3);
+      assert.equal(await $(".tutorial .answer").count(), 3);
+      await click(".tutorial .case-answer summary");
+      await checkWidth("Tutorial " + t.slug);
+    }
     assert.deepEqual([...broken], []);
     console.log(
-      "All 160 chapter, lesson, lab, project and case pages and internal links passed at 320px",
+      "All 170 chapter, lesson, lab, project, case and tutorial pages and internal links passed at 320px",
     );
   }
   // A student can jump between a lesson, experiment and dashboard without

@@ -70,6 +70,8 @@ try {
     "curriculum",
     "glossary",
     "case-studies",
+    "tutorials",
+    "tutorial/scipy-paired-bootstrap",
     "case/12",
     "labs",
     "projects",
@@ -90,6 +92,11 @@ try {
       0,
       key,
     );
+    if (key.startsWith("tutorial/")) {
+      assert.equal(await read.locator(".tutorial-output").count(), 4);
+      await read.locator('.tutorial-nav [href$="#step-3"]').click();
+      assert.ok(read.url().endsWith("#step-3"));
+    }
     if (key === "case/12") {
       assert.equal(
         (await read.locator("#code pre").textContent()).trim(),
