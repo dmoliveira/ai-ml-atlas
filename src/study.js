@@ -20,6 +20,7 @@ export function fresh() {
     saved: [],
     solved: [],
     coding: [],
+    diagnosed: [],
     capstones: [],
     recent: [],
     notes: {},
@@ -72,9 +73,10 @@ export function parseRecord(input) {
     demand(Array.isArray(obj[k]) && obj[k].every(allowed));
     out[k] = [...new Set(obj[k])];
   }
-  // These two activities were added after the first v1 records.
+  // These activities were added after the first v1 records.
   for (const [field, allowed] of Object.entries({
     coding: validLesson,
+    diagnosed: validLesson,
     capstones: (n) => semesters.some((s) => s.id === n),
   })) {
     if (!Object.hasOwn(obj, field)) continue;
@@ -159,6 +161,7 @@ export function mergeEdits(before, local, latest) {
     "saved",
     "done",
     "coding",
+    "diagnosed",
     "solved",
     "capstones",
     "milestones",

@@ -1,3 +1,4 @@
+import { diagnosis, definition, setupDiagnosis } from "./concepts.js";
 import { editor, setupEditor } from "./editor.js";
 import { lessons, chapter, lessonById, byKey, pad, repo } from "../data.js";
 import { state, toggle, due, answer } from "../study.js";
@@ -309,7 +310,8 @@ export function explanation(l) {
     i("PenLine", 21) +
     " Worked example</h2><p>" +
     esc(l.worked) +
-    "</p></div>"
+    "</p></div>" +
+    definition(l)
   );
 }
 export function lesson(l, params) {
@@ -376,7 +378,9 @@ export function lesson(l, params) {
     i("ClipboardCheck", 23) +
     " Check your understanding</h2>" +
     quiz(l) +
-    '<div id="drill" class="question panel"></div></section>' +
+    '<div id="drill" class="question panel"></div>' +
+    diagnosis(l) +
+    "</section>" +
     '<section id="notes" class="lesson-section"><div class="section-head"><h2>' +
     i("NotebookPen", 22) +
     ' My notes</h2><span id="saved-note" class="muted">Saved in this browser</span></div>' +
@@ -410,6 +414,7 @@ export function lesson(l, params) {
     editorCleanup = setupEditor(l, params.get("exercise") === "1");
   setupQuiz(l);
   setupDrill(l);
+  setupDiagnosis(l, params);
   $$("[data-to]").forEach(
     (b) =>
       (b.onclick = () => {

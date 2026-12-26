@@ -24,4 +24,5 @@ SOURCES = {
 
 
 def lookup(number, slug):
-    return {**CHAPTERS[number - 1][slug], "source": SOURCES.get(slug)}
+    return {**CHAPTERS[number - 1][slug], "source": SOURCES.get(slug),
+            "reverse": bool(sum(ord(c) for c in slug) % 2)}

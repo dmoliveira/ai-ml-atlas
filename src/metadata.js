@@ -3,6 +3,10 @@ import { routes, personal, absolute } from "./urls.js";
 import { esc } from "./ui.js";
 
 const pages = {
+  glossary: [
+    "AI and machine learning glossary with examples",
+    "Look up 96 AI and machine learning terms, from baseline models to RAG. See a Python example and diagnose a common mistake for each concept.",
+  ],
   "": [
     "Free AI & machine learning course with Python",
     "Learn AI from your first Python model to transformers and vector search. Run code, explore visual labs and test your ideas in 16 CPU projects.",
@@ -149,7 +153,7 @@ function describe(key) {
     ];
   if (kind === "project") return [project + " · Python project", c.brief];
   const l = lessonById.get(slug);
-  return [l.title, l.lead];
+  return [l.concept.term + " · Python lesson", l.concept.definition];
 }
 function trail(key) {
   const item = byKey.get(key);

@@ -8,6 +8,7 @@ for (const name of [
   "projects",
   "guide",
   "community",
+  "glossary",
   "learning",
   "review",
 ])

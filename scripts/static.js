@@ -17,6 +17,7 @@ import {
   guideMarkup,
   communityMarkup,
 } from "../src/views/browse.js";
+import { diagnosis, glossaryMarkup } from "../src/views/concepts.js";
 import { projectMarkup } from "../src/views/studio.js";
 import { chapterNav, explanation } from "../src/views/lesson.js";
 import { walkthrough, calculationSteps } from "../src/views/lab.js";
@@ -56,6 +57,7 @@ function lessonText(l) {
       <details><summary>Check your reasoning</summary><p>${esc(l.choices[0])}. ${esc(l.reason)}</p></details>
       <h3>Numerical practice</h3><p>${esc(prompt)}</p>
       <details><summary>Show solution</summary><p>${esc(why)} Answer = ${esc(answer)}.</p></details>
+    ${diagnosis(l)}
     </section>
     <section class="related panel"><h2>Keep exploring</h2>
       ${l.no !== 6 ? related("lesson/" + next.slug) : ""}
@@ -102,6 +104,8 @@ export function content(key) {
       return browseMarkup(kind);
     case "guide":
       return guideMarkup();
+    case "glossary":
+      return glossaryMarkup();
     case "community":
       return communityMarkup();
     case "chapter":

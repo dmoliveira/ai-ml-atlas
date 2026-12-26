@@ -502,7 +502,12 @@ try {
       for (const l of c.lessons) {
         await inspect("lesson/" + l.slug);
         assert.equal(await $("#python").inputValue(), l.code);
-        assert.equal(await $(".answer").count(), 3);
+        assert.equal(await $("[data-choice]").count(), 3);
+        assert.equal(await $("[data-repair]").count(), 2);
+        assert.equal(
+          await $(".definition p").textContent(),
+          l.concept.definition,
+        );
         assert.equal(
           await $("#voice").getAttribute("src"),
           "./audio/" + l.slug + ".mp3",

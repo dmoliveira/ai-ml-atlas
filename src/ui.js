@@ -386,6 +386,7 @@ export function headerMarkup(route) {
         project: "projects",
         review: "learning",
         guide: "curriculum",
+        glossary: "curriculum",
       }[root] ?? root;
   const links = [
     ["", "Home"],
@@ -449,6 +450,7 @@ export function headerMarkup(route) {
     navLinks +
     link("learning", "My learning") +
     link("guide", "Study guide") +
+    link("glossary", "Glossary") +
     "</nav>" +
     '<div id="storage-warning" role="status" ' +
     (isTemporary() ? "" : "hidden") +
@@ -465,6 +467,7 @@ export function footerMarkup() {
     ext("https://github.com/dmoliveira", "Diego Marinho") +
     '.</p></div><nav aria-label="Footer">' +
     link("guide", "Study guide") +
+    link("glossary", "Glossary") +
     '<a href="./reader/">Read &amp; print</a>' +
     link("community", "Community") +
     '<a href="./sitemap.xml">Sitemap</a>' +

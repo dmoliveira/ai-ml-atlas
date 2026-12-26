@@ -42,10 +42,16 @@ export const items = chapters.flatMap((c) =>
       type: "Lesson",
       key: "lesson/" + l.slug,
       title: l.title,
-      description: c.title,
-      more: [l.lead, l.rule, l.why, l.exercise.goal, l.exercise.entry].join(
-        " ",
-      ),
+      description: c.title + " · " + l.concept.term,
+      more: [
+        l.concept.aliases,
+        l.concept.definition,
+        l.lead,
+        l.rule,
+        l.why,
+        l.exercise.goal,
+        l.exercise.entry,
+      ].join(" "),
     })),
     {
       type: "Lab",
@@ -64,24 +70,37 @@ export const items = chapters.flatMap((c) =>
   ].map((a) => ({ ...a, year: c.year, id: c.id })),
 );
 export const byKey = new Map(items.map((item) => [item.key, item]));
+export function normalize(text) {
+  return text
+    .toLowerCase()
+    .replace(/['’]/gu, "")
+    .replace(/[^\p{L}\p{N}*+]+/gu, " ")
+    .trim();
+}
+// Short abbreviations must stand alone. "RAG" should not match "average".
+export function matchesWord(text, word) {
+  return word.length <= 3
+    ? (" " + text + " ").includes(" " + word + " ")
+    : text.includes(word);
+}
 export function findItems(query, rows = items) {
-  const terms = query.toLowerCase().trim().split(/\s+/).filter(Boolean);
+  const terms = normalize(query).trim().split(/\s+/).filter(Boolean);
   if (!terms.length) return rows;
   return rows
     .map((item) => {
-      const title = item.title.toLowerCase(),
-        tags = item.description.toLowerCase();
-      const other = [item.type, item.key, "year " + item.year, item.more]
-        .join(" ")
-        .toLowerCase();
+      const title = normalize(item.title),
+        tags = normalize(item.description);
+      const other = normalize(
+        [item.type, item.key, "year " + item.year, item.more].join(" "),
+      );
       const scores = terms.map((t) =>
-        title.startsWith(t)
+        title.startsWith(t) && matchesWord(title, t)
           ? 10
-          : title.includes(t)
+          : matchesWord(title, t)
             ? 6
-            : tags.includes(t)
+            : matchesWord(tags, t)
               ? 3
-              : other.includes(t)
+              : matchesWord(other, t)
                 ? 1
                 : 0,
       );

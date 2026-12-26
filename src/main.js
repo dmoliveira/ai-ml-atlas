@@ -1,3 +1,4 @@
+import { glossary } from "./views/concepts.js";
 import { setHead } from "./metadata.js";
 import { readRoute, routeOf } from "./urls.js";
 import "./styles.css";
@@ -36,6 +37,12 @@ let cleanup,
   route,
   serial = 0;
 const searchPages = [
+  {
+    type: "Page",
+    title: "AI and machine learning glossary",
+    description: "96 definitions and diagnostic questions",
+    key: "glossary",
+  },
   ...semesters.map((s) => ({
     type: "Semester challenge",
     year: s.year,
@@ -173,6 +180,7 @@ export async function render(keepPosition = false) {
   if (path === "") cleanup = home();
   else if (["curriculum", "labs", "projects"].includes(path))
     cleanup = browse(kind, params);
+  else if (path === "glossary") glossary(params);
   else if (path === "community") community();
   else if (path === "guide") guide(params);
   else if (path === "learning") learning(params, () => render(true));

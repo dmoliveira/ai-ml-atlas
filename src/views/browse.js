@@ -307,7 +307,12 @@ export function browseMarkup(type, year = 0) {
       eyebrow(caption),
       title,
       description,
-      link("guide", i("Compass") + " Study guide", "btn outline"),
+      '<div class="inline catalog-actions">' +
+        (type === "curriculum"
+          ? link("glossary", i("BookText") + " Glossary", "btn outline")
+          : "") +
+        link("guide", i("Compass") + " Study guide", "btn outline") +
+        "</div>",
     ) +
     (staticPage
       ? browseRows(type, chapters, null)

@@ -123,6 +123,7 @@ test("Invalid versions, study IDs, timestamps, controls and unsafe field names f
     { done: ["alien"] },
     { saved: ["javascript:alert(1)"] },
     { solved: [first + ":no"] },
+    { diagnosed: ["unknown-topic"] },
     { notes: { [first]: "x".repeat(4001) } },
     { notes: { constructor: "unsafe" } },
     { notes: { ["__proto__"]: { x: 1 } } },
@@ -145,7 +146,7 @@ test("Invalid versions, study IDs, timestamps, controls and unsafe field names f
 test("Earlier study backups gain empty coding and semester records without losing progress", () => {
   const record = fresh();
   record.done.push(first);
-  const { coding, capstones, ...legacy } = record;
+  const { coding, capstones, diagnosed, ...legacy } = record;
   assert.deepEqual(parseRecord(JSON.stringify(legacy)), record);
 });
 
@@ -226,4 +227,57 @@ test("Two labs keep a bounded history with one entry for a repeated setting", ()
     [22, 21, 10, 9, 8, 6, 5, 4],
   );
   assert.deepEqual(parseRecord(JSON.stringify(result)), result);
+});
+
+test("A diagnosis survives an unrelated edit in another tab and a backup", () => {
+  const earlier = fresh(),
+    a = fresh(),
+    b = fresh();
+  a.diagnosed.push(first);
+  b.notes[first] = "Keep the evaluation independent.";
+  const next = mergeEdits(earlier, a, b);
+  assert.deepEqual(next.diagnosed, [first]);
+  assert.equal(next.notes[first], b.notes[first]);
+  assert.deepEqual(parseRecord(JSON.stringify(next)), next);
+});
+test("Short acronyms match terms and aliases without unrelated word fragments", () => {
+  for (const [q, slug] of [
+    ["RAG", "rag"],
+    ["LLM", "language-loss"],
+    ["KNN", "neighbors"],
+    ["BPE", "tokenization"],
+    ["A*", "a-star"],
+    ["PCA", "principal-components"],
+    ["MLP", "neuron"],
+    ["MLOps", "release"],
+    ["Q-learning", "q-learning"],
+    ["q learning", "q-learning"],
+  ]) {
+    assert.equal(findItems(q)[0].key, "lesson/" + slug, q);
+  }
+  assert.equal(findItems("RAG").length, 1);
+  assert.equal(findItems("LLM").length, 1);
+  assert(
+    findItems("Bayes' rule").some(
+      (item) => item.key === "lesson/conditional-probability",
+    ),
+  );
+});
+test("All 96 concepts have unique definitions and questions with a valid follow-up", () => {
+  for (const property of ["term", "definition", "claim", "explanation"]) {
+    assert.equal(
+      new Set(lessons.map((l) => l.concept[property])).size,
+      lessons.length,
+    );
+  }
+  for (const l of lessons) {
+    const t = l.concept;
+    assert(t.definition.length <= 165 && t.definition.length > 70, t.term);
+    assert.equal(new Set(t.repairs).size, 2);
+    assert(lessonById.has(t.related) && t.related !== l.slug);
+    assert(
+      findItems(t.term).some((row) => row.key === "lesson/" + l.slug),
+      t.term,
+    );
+  }
 });

@@ -227,7 +227,12 @@ export function project(c) {
 function stats() {
   const values = [
     ["BookOpenCheck", state.done.length, lessons.length, "Lessons complete"],
-    ["CircleCheck", state.solved.length, lessons.length * 2, "Checks solved"],
+    [
+      "CircleCheck",
+      state.solved.length + state.diagnosed.length,
+      lessons.length * 3,
+      "Checks solved",
+    ],
     [
       "FlaskConical",
       Object.values(state.runs).filter((v) => v.length).length,
@@ -513,6 +518,8 @@ async function importData(file, redraw) {
         " bookmarks, " +
         data.coding.length +
         " passed coding exercises, " +
+        data.diagnosed.length +
+        " diagnoses, " +
         data.capstones.length +
         " semester challenges and " +
         Object.keys(data.notes).length +

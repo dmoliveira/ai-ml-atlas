@@ -68,6 +68,7 @@ try {
   const samples = [
     "",
     "curriculum",
+    "glossary",
     "labs",
     "projects",
     "community",
@@ -148,6 +149,29 @@ try {
   await check(page, "lab/12");
   console.log(
     "Upgraded classroom links, page metadata, back, forward and reload passed",
+  );
+  await page.goto(new URL(href("glossary"), base).href);
+  await page.locator("#term-query").fill("RAG");
+  assert.equal(await page.locator(".term").count(), 1);
+  await page.locator("#term-rag .concept-path a").last().click();
+  await page.locator("#diagnosis").waitFor();
+  await page.click('[data-repair="1"]');
+  await page.locator("#repair-feedback.retry").waitFor();
+  await page.click('[data-repair="0"]');
+  await page.locator("#repair-feedback.good").waitFor();
+  await page.reload();
+  await page.locator("#repair-score").getByText("Solved").waitFor();
+  await page.locator(".definition a").click();
+  await page.locator("#term-rag").waitFor();
+  await page.click('[data-act="reset-glossary"]');
+  await page.check("#untried");
+  assert.equal(await page.locator(".term").count(), 95);
+  await page.selectOption("#term-year", "4");
+  assert.equal(await page.locator(".term").count(), 23);
+  await page.reload();
+  assert.equal(await page.locator(".term").count(), 23);
+  console.log(
+    "Glossary search, diagnosis, retry, follow-up, progress and filters passed",
   );
   assert.deepEqual(errors, []);
 } finally {

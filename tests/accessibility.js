@@ -17,6 +17,8 @@ try {
   const paths = [
     "",
     "curriculum",
+    "glossary",
+    "lesson/rag?practice=diagnosis",
     "chapter/11",
     "lesson/attention",
     "lesson/bellman?exercise=1",
@@ -35,6 +37,7 @@ try {
     for (const path of paths) {
       await page.goto(new URL(href(path), server.resolvedUrls.local[0]).href);
       await page.locator("html[data-ready] #main h1").waitFor();
+      if (path.includes("?practice")) await page.click('[data-repair="1"]');
       if (path.includes("?exercise")) {
         await page.locator("#exercise-intro").waitFor();
         await page.locator(".solution-tip summary").click();

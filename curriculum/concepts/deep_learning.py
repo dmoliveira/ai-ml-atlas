@@ -3,7 +3,7 @@ from . import topic
 
 NETWORKS = {
     "neuron": topic(
-        "Artificial neuron", "activation rectified linear unit ReLU linear layers",
+        "Artificial neuron", "activation rectified linear unit ReLU linear layers MLP multilayer perceptron",
         "A neuron combines weighted inputs with a bias and an activation function. ReLU passes positive values through and maps negative values to zero.",
         "Two dense layers compute 2x + 1 and then 3 times their input minus 4. A student expects the stack to bend around a nonlinear boundary.",
         "Insert a nonlinear activation between the two maps.", "Widen both layers and keep only affine operations.",
@@ -173,7 +173,7 @@ LANGUAGE = {
         "Each head holds 1,024² scores before the cut and 512² afterward, a fourfold reduction. Other activations can scale linearly. Implementations that avoid storing a full score matrix have a different memory profile.",
         "attention"),
     "language-loss": topic(
-        "Language model perplexity", "cross entropy negative log likelihood NLL PPL token probability",
+        "Language model perplexity", "cross entropy negative log likelihood NLL PPL token probability LLM large language models",
         "Perplexity is the exponential of mean token surprise measured in natural log units. Comparisons depend on tokenization and the evaluation protocol.",
         "Two documents contain 2 and 8 scored tokens. Their mean losses are 1 and 3 nats. A report averages these losses equally to compute corpus perplexity per token.",
         "Weight each loss by its scored token count, then exponentiate.", "Average the two document perplexities.",

@@ -1892,3 +1892,154 @@ dialog textarea {
     font-size: 14px;
   }
 }
+
+.definition {
+  margin: 22px 0 0;
+  background: var(--panel);
+  border-left: 4px solid var(--accent);
+  padding: 17px 20px;
+  border-radius: 0 12px 12px 0;
+}
+.definition > div,
+.definition a,
+.concept-path,
+.term-line,
+.term-line span,
+.term-remaining {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.definition > div,
+.definition a,
+.term-line a,
+.term-line span {
+  color: var(--accent);
+  font-weight: 700;
+}
+.definition a:hover,
+.term-line a:hover,
+.term h2 a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.lesson .definition p {
+  font-size: 16px;
+  line-height: 1.6;
+  margin-top: 6px;
+}
+#diagnosis h3 {
+  margin: 12px 0 0;
+}
+#diagnosis ol {
+  padding-left: 26px;
+}
+#diagnosis li {
+  margin-top: 10px;
+}
+.concept-path {
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 20px 0 0;
+}
+.concept-path a.more {
+  font-size: 14px;
+  text-align: left;
+}
+.concept-path svg,
+.definition svg {
+  flex-shrink: 0;
+}
+.catalog-actions {
+  flex-shrink: 0;
+  flex-wrap: wrap;
+}
+.glossary .term {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+.term h2 {
+  font-size: clamp(1.2rem, 2.2vw, 1.52rem);
+  overflow-wrap: anywhere;
+}
+.term p {
+  line-height: 1.65;
+  margin-bottom: 10px;
+}
+.term .concept-path {
+  margin-top: auto;
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+}
+.term-line {
+  font-size: 13px;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.term-filters {
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 15px;
+}
+.term-filters .filter-search {
+  flex: 1 0 280px;
+  min-width: 0;
+  max-width: 100%;
+}
+.term-filters input[type="search"] {
+  min-width: 0;
+  width: 100%;
+}
+.term-remaining {
+  font-weight: 650;
+  cursor: pointer;
+  color: var(--body);
+  font-size: 15px;
+}
+.term-remaining input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--primary);
+}
+.term-count {
+  font-size: 15px;
+  color: var(--muted);
+  margin-bottom: 20px;
+}
+@media (max-width: 850px) {
+  .catalog-actions {
+    flex-shrink: 1;
+  }
+  .glossary .grid.two {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 680px) {
+  .term-filters {
+    flex-direction: row;
+    align-items: center;
+  }
+  .term-filters .filter-search {
+    flex-basis: 100%;
+  }
+  .term-filters .select-control {
+    width: 100%;
+  }
+  .term-filters select {
+    flex: 1;
+  }
+  .definition {
+    padding: 14px;
+  }
+  .lesson .definition p {
+    font-size: 15px;
+  }
+  .catalog-actions .btn {
+    font-size: 14px;
+    padding-inline: 11px;
+  }
+}
