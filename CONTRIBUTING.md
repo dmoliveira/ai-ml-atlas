@@ -98,6 +98,8 @@ Describe the learning goal, your change, the commands you ran and any limits. In
 
 The [Pages workflow](.github/workflows/pages.yml) tests changes on pull requests. Only a successful build of the default branch can publish to the configured Pages environment.
 
+To compare the live release with a fresh build of the deployed commit, run `python3 tests/published.py`. The manual check needs curl. It requests each HTML URL, the sitemap and a missing path. Add `--assets` to include every download and build resource, about 95 MB in total. A local change, an older deployment or a cached response may cause a mismatch. Keep personal files out of the build directory.
+
 ## Public pages and study links
 
 Use stable lesson IDs. The identifiers in [the route map](src/urls.js) also identify study records and old classroom links. Keep them independent of headlines. [Public addresses](curriculum/addresses.py) set permanent paths for chapters, labs and projects. Set the explanatory title and project description in [titles.py](curriculum/concepts/titles.py).
