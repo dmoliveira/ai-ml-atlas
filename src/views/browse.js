@@ -1,3 +1,4 @@
+import { topicDirectory, topicLink, chapterDiscussion } from "./discussion.js";
 import { libraryLinks } from "./tutorials.js";
 import { caseCard } from "./cases.js";
 import {
@@ -419,7 +420,7 @@ export function chapterMarkup(c) {
     "<h1>" +
     esc(c.title) +
     "</h1><p>" +
-    esc(c.summary) +
+    esc(c.discussion.goal) +
     "</p>" +
     tags(c.libraries) +
     '<div class="inline">' +
@@ -444,12 +445,17 @@ export function chapterMarkup(c) {
     ["lab", "project", "case"]
       .map((k) => learningCard(byKey.get(k + "/" + c.id), i("ChevronRight")))
       .join("") +
-    "</section></div>" +
+    "</section>" +
+    chapterDiscussion(c) +
+    "</div>" +
     '<aside class="stack"><section class="panel"><h2>' +
     i("Route", 22) +
     ' Before you start</h2><p class="prose">' +
     pre +
-    "</p></section>" +
+    '</p><div class="peer-start">' +
+    eyebrow("Chapter discussion", "Users") +
+    topicLink(c) +
+    "</div></section>" +
     reading(c) +
     '<a class="btn outline" href="./reader/' +
     pad(c.id) +
@@ -599,6 +605,7 @@ export function communityMarkup() {
       "btn outline",
     ) +
     "</div></section>" +
+    topicDirectory() +
     '<section class="strip"><div><h2>Keep the course free</h2><p>Optional contributions help fund new lessons, accessible media and maintenance.</p></div>' +
     ext(donate, i("Heart", 18) + " Donate via Stripe", "btn primary") +
     "</section></div>"

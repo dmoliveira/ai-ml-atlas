@@ -247,6 +247,8 @@ export async function render(keepPosition = false) {
       '<section class="frame empty"><h1>Page not found</h1><p>This link does not match a chapter or activity.</p>' +
       link("curriculum", "Browse the curriculum", "btn primary") +
       "</section>";
+  if (kind === "chapter" && location.hash === "#discussion")
+    $("#discussion")?.scrollIntoView();
   document.documentElement.dataset.ready = path;
 }
 document.addEventListener("click", (e) => {
@@ -363,9 +365,9 @@ window.addEventListener("keydown", (e) => {
   }
 });
 window.addEventListener("popstate", () => {
-  // Native fragment scrolling should not clear an in-progress tutorial check.
+  // Native fragment scrolling should preserve open answers and in-progress checks.
   if (
-    route?.startsWith("tutorial/") &&
+    (route?.startsWith("tutorial/") || route?.startsWith("chapter/")) &&
     route === routeOf(new URL(location.href), root) &&
     !location.hash.startsWith("#/")
   )

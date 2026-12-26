@@ -2043,3 +2043,78 @@ dialog textarea {
     padding-inline: 11px;
   }
 }
+
+/* Questions for pairs, shared by the group directory and chapter pages. */
+.peer-directory h2,
+.peer-problem h2 {
+  margin: 12px 0;
+}
+.peer-directory > p {
+  max-width: 74ch;
+}
+.peer-directory nav {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 40px;
+}
+.peer-directory h3,
+.peer-problem h3 {
+  font-size: 19px;
+  margin: 24px 0 10px;
+}
+.peer-directory ol {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.peer-directory li {
+  display: flex;
+  gap: 13px;
+  align-items: baseline;
+  border-top: 1px solid var(--line);
+}
+.peer-directory li > span {
+  color: var(--muted);
+  font:
+    600 13px "JetBrains Mono",
+    monospace;
+}
+.topic-prompt {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--accent);
+  font-size: 15px;
+  line-height: 1.5;
+  font-weight: 650;
+  padding: 12px 0;
+}
+.topic-prompt:hover {
+  text-decoration: underline;
+}
+.peer-start {
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+.peer-start a {
+  padding-bottom: 0;
+}
+.peer-problem > p {
+  line-height: 1.75;
+  margin: 0 0 18px;
+}
+.peer-problem .inline {
+  gap: 12px 26px;
+  margin-top: 18px;
+}
+.peer-problem .more {
+  text-align: left;
+}
+@media (max-width: 760px) {
+  .peer-directory nav {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

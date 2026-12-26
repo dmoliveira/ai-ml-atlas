@@ -45,7 +45,7 @@ const pages = {
   ],
   community: [
     "Study groups and machine learning discussions",
-    "Get feedback on a Python experiment, ask a question about an AI lesson or start a study group with classmates on GitHub Discussions.",
+    "Work through 16 machine learning discussion questions with a study group. Compare solutions, share a Python experiment or get feedback on GitHub.",
   ],
   learning: [
     "My learning",
@@ -158,14 +158,7 @@ function describe(key) {
     return [t.title, t.summary];
   }
   const [name, lab, project] = titles[c.id - 1];
-  if (kind === "chapter")
-    return [
-      name,
-      c.summary +
-        " Practice with " +
-        c.libraries.slice(0, 2).join(" and ") +
-        ".",
-    ];
+  if (kind === "chapter") return [name, c.discussion.goal];
   if (kind === "lab") return [lab + " · Lab", c.preview.experiment];
   if (kind === "case")
     return [c.caseStudy.topic + " · Python case study", c.caseStudy.summary];

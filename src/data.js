@@ -43,6 +43,9 @@ export const items = chapters.flatMap((c) =>
       key: "chapter/" + c.id,
       title: c.title,
       description: c.summary,
+      more: [c.discussion.goal, c.discussion.title, c.discussion.prompt].join(
+        " ",
+      ),
     },
     ...c.lessons.map((l) => ({
       type: "Lesson",
