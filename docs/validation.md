@@ -1,5 +1,23 @@
 # Verification record
 
+## Coding, lab challenges and offline edition · 26 December 2026
+
+[The offline Pages build](https://github.com/dmoliveira/ai-ml-atlas/actions/runs/51894210282) for [91dfe87](https://github.com/dmoliveira/ai-ml-atlas/commit/91dfe877a524be0350ff548a6ed7fa32f5d8d1b9) passed on Linux with Node 24. A separate comparison fetched all 279 public files and matched the local production build byte for byte, including the ZIP. The same local tools listed below were used for the following checks.
+
+| Check | Observed result |
+| --- | --- |
+| `npm test` | 20 JavaScript tests passed. Ran 96 Python examples and 96 reference implementations against 297 cases. Unfinished and intentionally broken functions failed as expected. Recalculated all 384 numerical answers directly from the text of the questions. |
+| `python3 scripts/notebooks.py --check` and `python3 scripts/briefs.py --check` | All 32 notebooks and eight semester worksheets matched their source material. Each practice notebook ran with both starter functions and supplied solutions. |
+| `npm run build` | The production build included 250 declared course assets, excluding Python bytecode and local caches. Generated the reader and the 37 MB ZIP from the same course sources. |
+| `npm run test:reader` | Checked all 259 archive entries, 1,012 local links and each caption track. In an offline browser with JavaScript disabled, read the extracted edition through local file URLs, opened an answer key, played MP3 and H.264 media with captions, checked each chapter at 320 pixels and confirmed print styles keep the answers. |
+| `npm run test:browser` | Ran all solutions in WebAssembly, checked per-case feedback, reload, separate drafts, download contents, progress, worksheet links and the 144 course routes. Alternating changes in a lesson and lab preserved both a note and a saved run. The dashboard picked up later edits. |
+| `npm run test:a11y` | axe reported zero violations on 14 interactive views and two reader pages in each color scheme. These include a revealed coding solution, an expanded semester brief, lab calculations and a scrollable data table. |
+| Targeted checks | Tested one successful configuration in each of the 16 labs, including save, reset, reload and a different follow-up setting. Inspected the reading edition on a desktop and phone. Checked all README image badges. |
+
+One local WebKit preview initially appended a text suffix to a notebook. GitHub Pages served the correct notebook MIME type and file name. Setting explicit download names also preserved the extension in local preview. The tests now require the exact practice and project notebook filenames.
+
+These checks use local study records in disposable browser profiles. The progress record does not synchronize between devices. Use a JSON export to move it. A later edit to the same note replaces an earlier one. The offline reader and standalone notebooks do not write to the progress record.
+
 ## First public build · 26 December 2026
 
 [Pages run on GitHub](https://github.com/dmoliveira/ai-ml-atlas/actions/runs/51888922440) for [ed4942f](https://github.com/dmoliveira/ai-ml-atlas/commit/ed4942fde8c00e67c306cf001f9b04687a7ca35c) passed on the Linux runner with Node 24. The resulting [site](https://dmoliveira.github.io/ai-ml-atlas/) returned HTTP 200. All 235 published files matched the local production build byte for byte. One caption request returned a transient HTTP 503 before a successful retry.

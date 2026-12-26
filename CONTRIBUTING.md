@@ -22,12 +22,19 @@ The prebuild steps compile the Python-authored course and copy the pinned Pyodid
 5. For a chapter project, edit the numbered [Python script](public/python). Each `# %% Heading` starts a notebook cell. State the dataset, seed, split and metric. Compare a baseline on the same examples and keep tuning out of the final test. Run the experiment and update [the observed results](curriculum/outcomes.py) and the relevant plot when needed.
 6. Run `npm run notebooks` and include changed project and practice notebooks. The notebook check executes each practice cell twice, once with a starter and once with a solution. If the opening two paragraphs change, rebuild the affected audio. If a lab changes, keep the chart, numerical table, captions, presets, motion and reference calculations consistent.
 
+## Maintain the worksheets and reading edition
+
+- Edit [the investigation briefs](curriculum/capstones.py) and run `npm run briefs` to regenerate the Markdown worksheets. Each one pairs two chapters. Keep the examples compatible with the corresponding Python projects.
+- [The reader generator](scripts/reader.py) uses the lesson sources, lab calculations, transcript, plots and original recordings. The development server prepares a local copy under public. The production build writes the reader and archive directly into dist. Commit the source files only.
+- [The publication list](scripts/assets.py) explicitly selects every public file that goes in the course. Add shared resources under materials and interactive-only dependencies under browser_files. The archive test checks every local file link, anchor and caption track.
+
 ## Test before submitting
 
 ```bash
 npm test
 npm run build
 npx playwright install chromium --only-shell
+npm run test:reader
 npm run test:browser
 npm run test:a11y
 ```
@@ -46,7 +53,7 @@ python tests/projects.py
 
 ## Update a lab or recording
 
-- [catalog.js](src/labs/catalog.js) holds the controls, descriptions, four demonstration presets and narration. [models.js](src/labs/models.js) computes the values. [draw.js](src/labs/draw.js) projects the scene and [tables.js](src/labs/tables.js) supplies the accessible table and CSV.
+- [catalog.js](src/labs/catalog.js) holds the controls, descriptions, four demonstration presets and narration. [models.js](src/labs/models.js) computes the values. [draw.js](src/labs/draw.js) projects the scene and [tables.js](src/labs/tables.js) supplies the accessible table and CSV. Update [the lab targets](src/labs/targets.js) and [worked calculations](src/labs/calculations.js) alongside changes to the models.
 - Keep a numerical control for any point that can be moved by clicking a chart. Use a small case with a known answer in [the lab tests](tests/labs.test.js). Verify that keyboard interaction, saved runs, table rows and the settings link agree.
 - Rebuilding media is optional for normal development. Use FFmpeg with ffprobe, libmp3lame and libx264, the `cwebp` command, Chromium and a separate Python environment with `kokoro-onnx==0.6.1`. Supply the external files `kokoro-v1.0.int8.onnx` and `voices-v1.0.bin` from the [Kokoro ONNX releases](https://github.com/thewh1teagle/kokoro-onnx/releases) in a directory of your choice. Set `KOKORO_DIR` to that directory. The example below regenerates chapter two.
 
