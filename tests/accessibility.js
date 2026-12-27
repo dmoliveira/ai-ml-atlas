@@ -74,7 +74,12 @@ try {
           await step.locator(".step-solution summary").click();
         }
         await step.locator(".step-solution[open]").waitFor();
-        await page.click("#workshop-results summary");
+        if (theme === "light") await page.click('#workshop [data-setting="1"]');
+        await page.locator("#workshop-results[open]").waitFor();
+        assert.equal(
+          await page.locator("#workshop-score").textContent(),
+          "Solved",
+        );
         await page.click('#workshop [data-column="2"]');
         await page.click("#workshop-code summary");
       }

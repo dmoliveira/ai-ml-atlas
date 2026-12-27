@@ -39,6 +39,8 @@ test("All lessons and lab links resolve in the right year and chapter", () => {
   }
   assert.equal(findItems("attENtion")[0].key, "lesson/attention");
   assert.equal(findItems("how sharply")[0].key, "lesson/attention");
+  assert.equal(findItems("grouped convolution")[0].key, "lesson/convolution");
+  assert.equal(findItems("fit a noise predictor")[0].key, "lesson/reverse-noise");
   assert.equal(findItems("FAISS")[0].id, 13);
   assert.equal(findItems("gradient DESCENT 3D")[0].key, "lab/2");
   assert.equal(findItems("no-such-library").length, 0);

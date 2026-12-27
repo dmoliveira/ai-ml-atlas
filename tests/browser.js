@@ -243,7 +243,7 @@ print("ALL INVESTIGATIONS OK")`;
   );
 
   const grade = await readFile("public/python/grader.py", "utf8");
-  const tasks = lessons.map(({ exercise: t }) => [
+  const tasks = expanded.map(({ exercise: t }) => [
     t.solution,
     t.entry,
     t.cases,
@@ -938,8 +938,11 @@ print("ALL CASES OK")`;
         const w = expanded[l.idx].session.workshop;
         assert.equal(await $("#workshop h2").textContent(), w.title);
         assert.equal(await $("#workshop [data-setting]").count(), w.rows.length);
-        if (await $("#workshop-results:not([open])").count())
-          await click("#workshop-results summary");
+        if (await $("#workshop-results:not([open])").count()) {
+          await click('#workshop [data-setting="' + w.correct + '"]');
+          await entered("#workshop-results[open]");
+        }
+        assert.equal(await $("#workshop-score").textContent(), "Solved");
         await click('#workshop [data-column="2"]');
         assert.equal(
           await $("#workshop-plot figcaption").textContent(),
@@ -950,6 +953,11 @@ print("ALL CASES OK")`;
         await checkWidth("Expanded lesson " + l.slug);
       }
     }
+    const progress = await record();
+    assert.equal(
+      progress.solved.filter((id) => id.endsWith(":workshop")).length,
+      lessons.length,
+    );
     for (const t of tutorials) {
       await inspect(t.key);
       await $(".tutorial-figure img").evaluate((img) => img.decode());
