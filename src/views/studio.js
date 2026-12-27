@@ -233,7 +233,7 @@ function stats() {
     [
       "CircleCheck",
       state.solved.length + state.diagnosed.length,
-      lessons.length * 3,
+      lessons.length * 6,
       "Checks solved",
     ],
     [
@@ -534,6 +534,8 @@ async function importData(file, redraw) {
         " passed coding exercises, " +
         data.diagnosed.length +
         " diagnoses, " +
+        data.solved.filter((id) => id.includes(":step")).length +
+        " investigation steps, " +
         data.tutorials.length +
         " tutorial checks, " +
         data.cases.length +

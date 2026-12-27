@@ -117,6 +117,50 @@ Open a Markdown worksheet with any text editor.</p>
 <dl>{glossary}</dl></section>""", root)
 
 
+def table(data, caption):
+    headings = "".join(f'<th scope="col">{esc(col)}</th>' for col in data["columns"])
+    rows = "".join(
+        f'<tr><th scope="row">{esc(row[0])}</th>'
+        + "".join(f"<td>{esc(cell)}</td>" for cell in row[1:]) + "</tr>"
+        for row in data["rows"]
+    )
+    return (f'<table class="experiment-data"><caption>{esc(caption)}</caption>'
+            f'<thead><tr>{headings}</tr></thead><tbody>{rows}</tbody></table>')
+
+
+def investigation(item):
+    study = item["session"].get("investigation")
+    if not study:
+        return "", ""
+    trace = item["session"]["trace"]
+    slug = item["slug"]
+    intro = "".join(f"<p>{esc(text)}</p>" for text in study["introduction"])
+    steps = "".join(
+        f"<h4>{esc(q['title'])}</h4><p>{esc(q['context'])}</p>"
+        f"<p><b>{esc(q['prompt'])}</b></p><p><b>Hint</b> {esc(q['hint'])}</p>"
+        for q in study["checks"]
+    )
+    title, prompt, *solution = study["extension"]
+    problems = f"""<h3 id="investigation-{slug}">{esc(study['title'])}</h3>
+{intro}{table(study, "Observations")}
+{steps}
+<h4>{esc(title)}</h4><p>{esc(prompt)}</p>
+<p class="online">{a('#solution-'+slug,'Check the investigation')} ·
+{a(URL+'lessons/'+slug+'/#investigation','Try it online ↗')}</p>"""
+    reasoning = "".join(f"<h4>{esc(q['title'])}</h4>" +
+                        "".join(f"<p>{esc(text)}</p>" for text in q["solution"])
+                        for q in study["checks"])
+    extension = "".join(f"<p>{esc(text)}</p>" for text in solution)
+    parts = "".join(f"{pre(part['code'])}<p>{esc(part['text'])}</p>" for part in trace["parts"])
+    answers = f"""<h4 id="solution-{slug}">{esc(study['title'])}</h4>
+{reasoning}<h4>{esc(title)}</h4>{extension}
+<h4>Check the calculation in Python</h4>{pre(study['code'])}
+<p class="online">{a('#investigation-'+slug,'Back to the investigation')}</p>
+<h4>Trace the original program</h4>{parts}
+<h4>Expected output</h4>{pre(trace['output'])}<p>{esc(trace['change'])}</p>"""
+    return problems, answers
+
+
 def study_session(item):
     session = item["session"]
     theory, example = session["theory"], session["example"]
@@ -124,12 +168,6 @@ def study_session(item):
     slug = item["slug"]
     paragraphs = "".join(f"<p>{esc(text)}</p>" for text in theory["paragraphs"])
     solutions = "".join(f"<p>{esc(text)}</p>" for text in task["solution"])
-    headings = "".join(f'<th scope="col">{esc(col)}</th>' for col in activity["columns"])
-    rows = "".join(
-        f'<tr><th scope="row">{esc(row[0])}</th>'
-        + "".join(f"<td>{esc(cell)}</td>" for cell in row[1:]) + "</tr>"
-        for row in activity["rows"]
-    )
     study = f"""<h3>{esc(theory['title'])}</h3>{paragraphs}
 <h3>{esc(example['title'])}</h3><p>{esc(example['setup'])}</p>
 {ordered(map(esc, example["steps"]))}<p>{esc(example['insight'])}</p>"""
@@ -141,8 +179,7 @@ def study_session(item):
 <p><b>Hint</b> {esc(task['hint'])}</p>
 <p class="online">{a('#answer-'+slug, 'Compare your results and check the solution')}</p>"""
     answers = f"""<h4 id="answer-{slug}">{esc(activity['title'])}</h4>
-<table class="experiment-data"><caption>Reference run</caption>
-<thead><tr>{headings}</tr></thead><tbody>{rows}</tbody></table>
+{table(activity, "Reference run")}
 <p>{esc(activity['interpretation'])}</p>
 <p class="online">{a('#experiment-'+slug,'Back to this experiment')}</p>
 <h4>{esc(task['title'])}</h4>{solutions}
@@ -153,6 +190,7 @@ def study_session(item):
 def lesson(item, number, idx, references):
     slug = item["slug"]
     study, prompts, extra_answers = study_session(item)
+    investigation_text, investigation_answers = investigation(item)
     task = item["exercise"]
     concept = item["concept"]
     options = concept["repairs"][::-1] if concept["reverse"] else concept["repairs"]
@@ -172,6 +210,7 @@ def lesson(item, number, idx, references):
 <aside><strong>{esc(concept['term'])}</strong><p>{esc(concept['definition'])}</p>
 {a('index.html#glossary','Full glossary')}</aside>
 {study}
+{investigation_text}
 <h3>Predict the output</h3>{pre(item["code"])}
 <p>{esc(item['tryIt'])}</p>
 {prompts}
@@ -195,6 +234,7 @@ def lesson(item, number, idx, references):
 <p>Connect with {a(destination, label)}.</p>
 <strong>One working implementation</strong>{pre(task['solution'])}
 {extra_answers}
+{investigation_answers}
 <p class="online">{a('#'+slug,'Back to this lesson')}</p></article>"""
     return content, answers
 

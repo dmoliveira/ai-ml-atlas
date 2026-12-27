@@ -1,4 +1,5 @@
 import { experimentIntro, observations } from "./session.js";
+import { analysisIntro, traceChange, traceExample } from "./investigation.js";
 import { href } from "../urls.js";
 import { state } from "../study.js";
 import {
@@ -40,7 +41,7 @@ export function codeBox() {
 
 export function editor(l) {
   const t = l.exercise;
-  const experiment = l.session.experiment;
+  const { experiment, investigation } = l.session;
   return (
     '<section id="code" class="lesson-section"><h2>' +
     i("SquareTerminal", 23) +
@@ -48,10 +49,14 @@ export function editor(l) {
     '<div class="code-modes"><div class="tabs" role="group" aria-label="Python activity">' +
     button("example", "Example", "", "aria-pressed=true") +
     button("experiment", "Experiment", "", "aria-pressed=false") +
+    (investigation
+      ? button("analysis", "Investigation", "", "aria-pressed=false")
+      : "") +
     button("exercise", "Coding exercise", "", "aria-pressed=false") +
     '</div><span id="code-credit"></span></div>' +
     '<p id="example-intro">Predict the output, run the code, then change one thing.</p>' +
     `<div id="experiment" hidden>${experimentIntro(experiment)}</div>` +
+    `<div id="analysis" hidden>${analysisIntro(l)}</div>` +
     '<div id="exercise-intro" hidden><p>' +
     esc(t.goal) +
     "</p>" +
@@ -66,12 +71,12 @@ export function editor(l) {
     esc(t.hint) +
     "</p></details></div>" +
     codeBox() +
+    `<div id="example-trace">${traceExample(l)}</div>` +
     `<div id="experiment-results" hidden>${observations(experiment)}</div>` +
     '<div class="try"><b>' +
     i("Lightbulb", 19) +
-    ' Your turn</b><p id="example-change">' +
-    esc(l.tryIt) +
-    "</p>" +
+    " Your turn</b>" +
+    `<div id="example-change"><p>${esc(l.tryIt)}</p>${traceChange(l)}</div>` +
     `<p id="experiment-change" hidden>${esc(experiment.change)}</p>` +
     button(
       "start-exercise",
@@ -103,7 +108,10 @@ function draftsFor(l) {
       : l.code.replace(l.edit.before, () => l.edit.after),
   ];
   // Keep the two original draft keys stable for existing tabs.
-  if (l.exercise) originals.push(l.session.experiment.code);
+  if (l.exercise) {
+    originals.push(l.session.experiment.code);
+    if (l.session.investigation) originals.push(l.session.investigation.code);
+  }
   const key = (mode) => "atlas-draft-" + l.slug + "-" + mode;
   const values = originals.map((v, j) => {
     try {
@@ -139,11 +147,16 @@ export function setupEditor(l, params, onReport) {
     run = $("#run-code"),
     result = $("#output"),
     section = $("#code");
-  const openExercise = task && params.get("exercise") === "1";
-  const openExperiment =
-    task &&
-    (params.get("experiment") === "1" || location.hash === "#experiment");
-  let mode = openExercise ? 1 : openExperiment ? 2 : 0,
+  // The order matches the draft keys already in use for examples, exercises and experiments.
+  const actions = ["example", "exercise", "experiment"];
+  if (l.session?.investigation) actions.push("analysis");
+  const requested =
+    task && actions.find((action) => params.get(action) === "1");
+  let mode = requested
+      ? actions.indexOf(requested)
+      : task && location.hash === "#experiment"
+        ? 2
+        : 0,
     worker,
     timer;
   const credit = () => {
@@ -153,7 +166,11 @@ export function setupEditor(l, params, onReport) {
   };
   const testing = () => mode === 1 && !!task;
   const filename = () =>
-    l.slug + ["", task ? "-exercise" : "-changed", "-experiment"][mode] + ".py";
+    l.slug +
+    ["", task ? "-exercise" : "-changed", "-experiment", "-investigation"][
+      mode
+    ] +
+    ".py";
   function tests(rows) {
     const cases = task.cases,
       passed = rows?.filter((r) => r.passed).length;
@@ -240,19 +257,19 @@ export function setupEditor(l, params, onReport) {
       hydrate();
       return;
     }
-    for (const [index, action] of [
-      "example",
-      "exercise",
-      "experiment",
-    ].entries()) {
+    for (const [index, action] of actions.entries()) {
       $("[data-act=" + action + "]").setAttribute(
         "aria-pressed",
         String(index === mode),
       );
     }
     $("#exercise-intro").hidden = $("#exercise-checks").hidden = !testing();
-    $(".try").hidden = testing();
-    $("#example-intro").hidden = $("#example-change").hidden = mode !== 0;
+    $(".try").hidden = testing() || mode === 3;
+    $("#analysis").hidden = mode !== 3;
+    $("#example-trace").hidden =
+      $("#example-intro").hidden =
+      $("#example-change").hidden =
+        mode !== 0;
     $("#experiment").hidden =
       $("#experiment-results").hidden =
       $("#experiment-change").hidden =
@@ -261,7 +278,7 @@ export function setupEditor(l, params, onReport) {
     credit();
     if (writeURL) {
       const route = href(
-        "lesson/" + l.slug + ["", "?exercise=1", "?experiment=1"][mode],
+        "lesson/" + l.slug + (mode ? "?" + actions[mode] + "=1" : ""),
       );
       history.replaceState(null, "", route);
     }
@@ -399,34 +416,30 @@ export function setupEditor(l, params, onReport) {
     select(0);
     return stop;
   }
-  $("[data-act=exercise]").onclick = () => {
-    if (mode !== 1) select(1);
-  };
-  $("[data-act=example]").onclick = () => {
-    if (mode) select(0);
-  };
+  const tab = (action) => $("[data-act=" + action + "]");
   const show = () => {
     section.scrollIntoView({ block: "start" });
-    $("[data-act=" + (mode === 1 ? "exercise" : "experiment") + "]").focus({
-      preventScroll: true,
-    });
+    tab(actions[mode]).focus({ preventScroll: true });
   };
-  $("[data-act=experiment]").onclick = () => {
-    if (mode !== 2) select(2);
-  };
-  $("[data-act=open-experiment]").onclick = () => {
-    if (mode !== 2) select(2);
-    show();
-  };
-  $("[data-act=start-exercise]").onclick = () => {
-    select(1);
-    show();
-  };
+  for (const [index, action] of actions.entries()) {
+    tab(action).onclick = () => {
+      if (mode !== index) select(index);
+    };
+  }
+  for (const [action, index] of [
+    ["open-experiment", 2],
+    ["start-exercise", 1],
+    ["open-analysis", 3],
+  ]) {
+    const trigger = tab(action);
+    if (trigger)
+      trigger.onclick = () => {
+        if (mode !== index) select(index);
+        show();
+      };
+  }
   select(mode, false);
-  if (
-    (openExercise || openExperiment) &&
-    (!location.hash || location.hash === "#experiment")
-  )
+  if (mode && (!location.hash || location.hash === "#experiment"))
     requestAnimationFrame(() => {
       if (section.isConnected) show();
     });

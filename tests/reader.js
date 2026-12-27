@@ -22,6 +22,10 @@ try {
   assert.equal(await page.locator(".entry").count(), 16);
   await page.locator(".entry h2 a").first().click();
   await page.locator("#first-model").waitFor();
+  await page.locator('a[href="#solution-first-model"]').click();
+  assert.ok(page.url().endsWith("#solution-first-model"));
+  await page.locator('a[href="#investigation-first-model"]').click();
+  assert.ok(page.url().endsWith("#investigation-first-model"));
   assert.equal(await page.locator("audio").count(), 6);
   const play = async (el) => {
     await el.evaluate(async (e) => {
@@ -91,7 +95,7 @@ try {
     );
     await page.goto(path.href);
     assert.equal(await page.locator(".solutions article").count(), 6);
-    assert.equal(await page.locator(".experiment-data").count(), 6);
+    assert.equal(await page.locator(".solutions .experiment-data").count(), 6);
     assert.equal(await page.locator('h3[id^="problem-"]').count(), 6);
     assert.equal(await page.locator('a[href$="?experiment=1"]').count(), 6);
     assert.equal(await page.locator(".cases").count(), 6);

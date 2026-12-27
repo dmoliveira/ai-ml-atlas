@@ -64,7 +64,7 @@ export function parseRecord(input) {
     saved: (s) => byKey.has(s),
     solved: (s) =>
       typeof s === "string" &&
-      /^[a-z0-9-]+:(quiz|number)$/.test(s) &&
+      /^[a-z0-9-]+:(quiz|number|step[1-3])$/.test(s) &&
       validLesson(s.split(":")[0]),
     recent: validLesson,
     milestones: (s) =>

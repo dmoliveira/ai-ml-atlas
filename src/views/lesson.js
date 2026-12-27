@@ -1,4 +1,5 @@
 import { studyReading, transferProblem } from "./session.js";
+import { investigation, setupInvestigation } from "./investigation.js";
 import { href } from "../urls.js";
 import durations from "../data/durations.json" with { type: "json" };
 import { lessonTutorials } from "./tutorials.js";
@@ -315,13 +316,17 @@ export function lessonNavigation(l) {
   const sections = [
     ["read", "Read"],
     ["walkthrough", "Walkthrough"],
+    ...(l.session.investigation ? [["investigation", "Investigate"]] : []),
     ["code", "Code"],
+    ...(l.session.investigation ? [["experiment", "Experiment"]] : []),
     ["practice", "Practice"],
     ["problem", "Problem"],
   ];
   if (!staticPage) sections.push(["notes", "Notes"]);
-  const links = sections.map(
-    ([id, label]) => `<a href="${path}#${id}" data-to="${id}">${label}</a>`,
+  const links = sections.map(([id, label]) =>
+    id === "experiment" && !staticPage
+      ? link("lesson/" + l.slug + "?experiment=1", label)
+      : `<a href="${path}#${id}" data-to="${id}">${label}</a>`,
   );
   if (staticPage)
     links.push(`<a href="./reader/${pad(l.chapter)}.html#${l.slug}">Print</a>`);
@@ -399,6 +404,7 @@ export function lesson(l, params) {
     audioPlayer(l) +
     explanation(l) +
     "</section>" +
+    investigation(l) +
     editor(l) +
     '<section id="practice" class="lesson-section"><h2>' +
     i("ClipboardCheck", 23) +
@@ -441,6 +447,7 @@ export function lesson(l, params) {
     "</div></div></article></div></div>";
   const voice = setupVoice(l),
     editorCleanup = setupEditor(l, params);
+  setupInvestigation(l);
   setupQuiz(l);
   setupDrill(l);
   setupDiagnosis(l, params);

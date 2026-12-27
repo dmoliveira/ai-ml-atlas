@@ -1,5 +1,10 @@
 import { withSession } from "../src/sessions.js";
 import {
+  investigation,
+  traceExample,
+  traceChange,
+} from "../src/views/investigation.js";
+import {
   experimentIntro,
   observations,
   transferProblem,
@@ -61,9 +66,13 @@ function lessonText(l) {
       <div class="listen"><audio controls preload="none" aria-label="Listen to the introduction" src="./audio/${l.slug}.mp3"></audio></div>
       ${explanation(l)}
     </section>
+    ${investigation(l)}
     <section id="code" class="lesson-section">
       <h2>Try it in Python</h2>
-      ${code(l.code)}<p>${esc(l.tryIt)}</p>
+      ${code(l.code)}
+      ${traceExample(l)}
+      <p>${esc(l.tryIt)}</p>
+      ${traceChange(l)}
       <section id="experiment" class="study-program">
         ${experimentIntro(l.session.experiment)}
         ${code(l.session.experiment.code)}

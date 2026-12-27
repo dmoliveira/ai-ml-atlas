@@ -10,7 +10,7 @@ from curriculum import chapters
 from curriculum.tutorials.bank import TUTORIALS
 from scripts.tutorial_books import tutorial_book
 from scripts.casebooks import case_book, script
-from scripts.session_books import study_session
+from scripts.session_books import annotated_example, study_session
 from scripts.practice import practice_book, verify_practice
 
 site = "https://dmoliveira.github.io/ai-ml-atlas/"
@@ -62,7 +62,8 @@ def notebook(c, practice=False, case=False):
         concept = lesson["concept"]
         choices = concept["repairs"][::-1] if concept["reverse"] else concept["repairs"]
         prompt, result, reason = lesson["drills"][0]
-        add(f"**Change one thing**\n\n{lesson['tryIt']}\n\n**Check your reasoning**\n\n{prompt}\n\n"
+        walk = annotated_example(lesson) or f"**Change one thing**\n\n{lesson['tryIt']}"
+        add(f"{walk}\n\n**Check your reasoning**\n\n{prompt}\n\n"
             f"<details><summary>Worked answer</summary>\n\n{reason} Answer = {result:g}.\n\n</details>\n\n"
             f"**{concept['term']}**\n\n{concept['definition']}\n\n"
             f"**Spot the mistake**\n\n{concept['claim']}\n\n1. {choices[0]}\n2. {choices[1]}\n\n"

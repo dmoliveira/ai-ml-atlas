@@ -10,6 +10,24 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from curriculum import chapters
 
+def verify_investigation(lesson):
+    slug = lesson["slug"]
+    study = lesson["session"]["investigation"]
+    trace = lesson["session"]["trace"]
+    assert len(trace["parts"]) >= 2 and trace["change"], slug
+    assert all(part["text"] and part["code"] for part in trace["parts"]), slug
+    assert len(study["introduction"]) >= 2 and len(study["extension"]) >= 3, slug
+    assert len(study["rows"]) >= 2 and all(len(row) == len(study["columns"]) for row in study["rows"]), slug
+    assert len(study["checks"]) == 3, slug
+    scope = {}
+    with contextlib.redirect_stdout(io.StringIO()):
+        exec(compile(study["code"], f"{slug}-investigation.py", "exec"), scope)
+    assert len(scope["answers"]) == len(study["checks"]), slug
+    for check, computed in zip(study["checks"], scope["answers"]):
+        assert all(check[key] for key in ("context", "prompt", "hint", "solution")), slug
+        assert math.isclose(check["result"], computed, abs_tol=1e-8), (slug, check["result"], computed)
+
+
 def verify_session(lesson):
     slug = lesson["slug"]
     session = lesson["session"]
@@ -60,6 +78,9 @@ def verify():
                 exec(compile(lesson["code"], f"{slug}.py", "exec"), {})
             assert 0 < len(out.getvalue().strip()) < 2000, slug
             verify_session(lesson)
+            if "investigation" in lesson["session"]:
+                verify_investigation(lesson)
+                assert out.getvalue().strip() == lesson["session"]["trace"]["output"], slug
             if "--details" in sys.argv:
                 print(slug, out.getvalue().strip().replace("\n", " | "))
     print(f"Matched {len(slugs)} additional Python experiments with their reference tables.")

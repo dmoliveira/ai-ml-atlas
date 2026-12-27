@@ -1,7 +1,7 @@
 import { href } from "../urls.js";
 import { button, esc, i, staticPage } from "../ui.js";
 
-const paragraphs = (items) =>
+export const paragraphs = (items) =>
   items.map((text) => `<p>${esc(text)}</p>`).join("");
 
 export function studyReading(lesson) {
@@ -32,21 +32,25 @@ export function experimentIntro(e) {
   return `<h3>${esc(e.title)}</h3><p>${esc(e.predict)}</p>`;
 }
 
-export function observations(e) {
-  const head = e.columns
+export function dataTable(columns, rows, title) {
+  const head = columns
     .map((label) => `<th scope="col">${esc(label)}</th>`)
     .join("");
-  const body = e.rows
+  const body = rows
     .map(
       ([label, ...values]) =>
         `<tr><th scope="row">${esc(label)}</th>${values.map((v) => `<td>${esc(v)}</td>`).join("")}</tr>`,
     )
     .join("");
+  return `<div class="data-grid" tabindex="0" role="region" aria-label="${esc(title)}">
+      <table><caption>${esc(title)}</caption><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table>
+    </div>`;
+}
+
+export function observations(e) {
   return `<details class="study-answer">
     <summary>Check the original results</summary>
-    <div class="data-grid" tabindex="0" role="region" aria-label="Experiment results">
-      <table><caption>${esc(e.title)}</caption><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table>
-    </div>
+    ${dataTable(e.columns, e.rows, e.title)}
     <p>${esc(e.interpretation)}</p>
   </details>`;
 }

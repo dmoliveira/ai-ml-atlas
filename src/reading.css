@@ -78,7 +78,7 @@
 .jumps {
   display: flex;
   align-items: center;
-  gap: 28px;
+  gap: clamp(12px, 1.7vw, 24px);
   margin: 22px 0 26px;
   border-bottom: 1px solid var(--line);
 }
@@ -388,6 +388,7 @@
   min-width: 0;
 }
 #number,
+.investigation input,
 #note,
 dialog textarea {
   width: 100%;
@@ -1021,7 +1022,7 @@ dialog textarea {
   }
   .jumps {
     margin-block: 16px 20px;
-    gap: 24px;
+    gap: 15px;
   }
   .track > div {
     font-size: 13px;
@@ -1338,9 +1339,6 @@ dialog textarea {
     min-width: 16px;
     line-height: 15px;
     padding: 0 3px;
-  }
-  .jumps {
-    gap: 20px;
   }
   .jumps :is(button, a) {
     font-size: 14px;
@@ -2237,11 +2235,13 @@ dialog textarea {
   font-size: 15px;
   line-height: 1.55;
 }
-#experiment h3 {
+#experiment h3,
+#analysis h3 {
   font-size: 20px;
   margin: 22px 0 9px;
 }
-#experiment p {
+#experiment p,
+#analysis p {
   font-size: 16px;
 }
 .study-answer {
@@ -2257,21 +2257,21 @@ dialog textarea {
 .study-answer[open] summary {
   margin-bottom: 14px;
 }
-.study-answer .data-grid {
+:is(.investigation, .study-answer) .data-grid {
   max-height: none;
 }
-.study-answer .data-grid th,
-.study-answer .data-grid td {
+:is(.investigation, .study-answer) .data-grid th,
+:is(.investigation, .study-answer) .data-grid td {
   position: static;
   white-space: normal;
   overflow-wrap: anywhere;
   vertical-align: top;
 }
-.study-answer .data-grid tbody th {
+:is(.investigation, .study-answer) .data-grid tbody th {
   background: var(--panel);
   font-weight: 600;
 }
-.study-answer .data-grid table {
+:is(.investigation, .study-answer) .data-grid table {
   color: var(--ink);
   background: var(--panel);
   white-space: normal;
@@ -2297,11 +2297,11 @@ dialog textarea {
     font-size: 16px;
     line-height: 1.68;
   }
-  .study-answer .data-grid table {
+  :is(.investigation, .study-answer) .data-grid table {
     table-layout: fixed;
   }
-  .study-answer .data-grid th,
-  .study-answer .data-grid td {
+  :is(.investigation, .study-answer) .data-grid th,
+  :is(.investigation, .study-answer) .data-grid td {
     padding: 9px 6px;
     font-size: 13px;
   }
@@ -2340,5 +2340,149 @@ dialog textarea {
   .code-modes .tabs:has([data-act="experiment"]) button {
     font-size: 13px;
     padding-inline: 5px;
+  }
+}
+
+/* Guided investigations and the original Python example. */
+.investigation,
+.code-trace {
+  overflow-wrap: anywhere;
+}
+.investigation .q-meta {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.investigation .eyebrow {
+  color: var(--accent);
+}
+.investigation p + p,
+.investigation-end p {
+  margin-top: 14px;
+}
+.investigation .data-grid {
+  margin-block: 22px 12px;
+}
+.investigation .data-grid caption {
+  background: var(--panel);
+  color: var(--ink);
+}
+.investigation-step,
+.investigation-end {
+  border-top: 1px solid var(--line);
+  margin-top: 28px;
+  padding-top: 24px;
+}
+.investigation-step h3,
+.investigation-end h3 {
+  font-size: 21px;
+  margin-bottom: 12px;
+  text-wrap: balance;
+}
+.investigation-step h3 svg {
+  color: var(--accent);
+  margin-left: 10px;
+}
+.investigation-step .step-question {
+  color: var(--ink);
+  font-weight: 650;
+  line-height: 1.55;
+}
+.investigation-step form {
+  display: flex;
+  gap: 12px;
+  margin-top: 16px;
+  align-items: stretch;
+}
+.investigation-step input {
+  min-width: 0;
+  max-width: 240px;
+  font-size: 16px;
+  padding: 10px 13px;
+}
+.investigation-step button {
+  flex: none;
+}
+.investigation-step .step-status {
+  margin-top: 9px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--accent);
+}
+.investigation-step .step-status:is(.good, .retry) {
+  padding: 12px 15px;
+  border-radius: 11px;
+}
+.investigation-step .step-status.retry {
+  color: var(--bad);
+}
+.investigation-step .step-status:empty {
+  margin: 0;
+}
+.investigation-step .study-answer {
+  margin-top: 10px;
+  border-top: 0;
+}
+.investigation-step summary {
+  padding-top: 5px;
+}
+.investigation-end .more,
+#analysis .more {
+  margin-top: 14px;
+  text-align: left;
+  gap: 9px;
+}
+.code-trace strong {
+  display: block;
+  margin-top: 20px;
+}
+.lesson .code-trace pre {
+  background: var(--soft);
+  color: var(--ink);
+  margin-block: 14px 7px;
+  border-radius: 12px;
+  padding: 14px 17px;
+  font: 14px/1.65 var(--mono);
+  white-space: pre;
+  overflow-x: auto;
+}
+.lesson .code-trace p {
+  font-size: 16px;
+  line-height: 1.65;
+}
+@media (max-width: 1040px) {
+  .jumps:has([data-to="investigation"]) {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0 6px;
+    margin-top: 12px;
+    text-align: center;
+  }
+  .jumps:has([data-to="investigation"]) a {
+    padding-block: 10px;
+    font-size: 14px;
+  }
+}
+@media (max-width: 540px) {
+  .code-modes .tabs:has([data-act="analysis"]) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+    gap: 4px;
+  }
+  .investigation-step h3,
+  .investigation-end h3 {
+    font-size: 19px;
+  }
+  .jumps:has([data-to="investigation"]) {
+    grid-template-columns: repeat(4, auto);
+    gap: 0 5px;
+  }
+  .jumps:has([data-to="investigation"]) a {
+    font-size: 13px;
+  }
+}
+@media (max-width: 380px) {
+  .jumps:has([data-to="investigation"]) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }

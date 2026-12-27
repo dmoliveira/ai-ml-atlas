@@ -3,7 +3,7 @@ from contextlib import redirect_stdout
 from inspect import getsource
 from io import StringIO
 from public.python.grader import matches
-from scripts.session_books import question
+from scripts.session_books import guided_study, question
 
 
 def check(function, cases):
@@ -43,6 +43,7 @@ def practice_book(c, add):
         add("<details><summary>Compare with a working solution</summary>\n\n"
             f"{fence}python\n{t['solution']}{fence}\n\n</details>")
         add(question(lesson["session"]["problem"]))
+        guided_study(lesson, add, practice=True)
     add("## Reflect\n\nWhich input exposed a bug in your reasoning? Write a new test that "
         "distinguishes your first attempt from the corrected one. State one assumption your "
         "function makes about the input.")

@@ -218,6 +218,29 @@ print("ALL EXPERIMENTS OK")`;
   await act("reset-code");
   console.log("All 96 experiments matched their reference tables in Pyodide");
 
+  const investigations = expanded.filter((l) => l.session.investigation);
+  const studies = investigations.map(({ slug, session: { investigation } }) => [
+    slug,
+    investigation.code,
+    investigation.checks.map((q) => q.result),
+  ]);
+  const calculate = `import io, contextlib, math
+for slug, source, expected in ${JSON.stringify(studies)}:
+    scope = {}
+    with contextlib.redirect_stdout(io.StringIO()):
+        exec(compile(source, slug, "exec"), scope)
+    assert len(expected) == len(scope["answers"]), slug
+    for a, b in zip(expected, scope["answers"]):
+        assert math.isclose(a, b, abs_tol=1e-8), slug
+print("ALL INVESTIGATIONS OK")`;
+  assert.equal(await run(calculate), "ALL INVESTIGATIONS OK");
+  page.once("dialog", (dlg) => dlg.accept());
+  await act("reset-code");
+  console.log(
+    studies.length,
+    "investigations matched their answers in Pyodide",
+  );
+
   const grade = await readFile("public/python/grader.py", "utf8");
   const tasks = lessons.map(({ exercise: t }) => [
     t.solution,
@@ -316,6 +339,48 @@ print("ALL EXPERIMENTS OK")`;
   );
   console.log(
     "Quiz, numerical practice, notes, schedule, resume and reload passed",
+  );
+
+  const beforeInvestigation = await record();
+  await visit("lesson/first-model");
+  await click(".code-trace summary");
+  const { investigation, trace } = expanded[0].session;
+  assert.ok((await $(".code-trace").innerText()).includes(trace.output));
+  await click('.jumps [data-to="investigation"]');
+  assert.match(page.url(), /#investigation$/);
+  const steps = $("#investigation form");
+  await steps.first().locator("input").fill("9");
+  await steps.first().locator("button").click();
+  await entered(".step-status.retry");
+  assert.equal(await $("#step-count").textContent(), "0 of 3 solved");
+  for (const [n, form] of (await steps.all()).entries()) {
+    await form
+      .locator("input")
+      .fill(String(investigation.checks[n].result).replace(".", ","));
+    await form.locator("button").click();
+  }
+  assert.equal(await $("#step-count").textContent(), "3 of 3 solved");
+  assert.equal(await $(".step-solution[open]").count(), 3);
+  await act("open-analysis");
+  assert.match(page.url(), /\?analysis=1$/);
+  assert.equal(await $("#python").inputValue(), investigation.code);
+  assert.equal(await run(), "Step 1 10.5\nStep 2 2.0\nStep 3 8");
+  const modified = investigation.code.replace("4, 0, 1, 3", "0, 0, 1, 3");
+  assert.match(await run(modified), /Step 1 9\.5/);
+  await act("example");
+  assert.equal(await $("#python").inputValue(), lessons[0].code);
+  await act("analysis");
+  await page.reload();
+  await entered("#analysis");
+  assert.equal(await $("#python").inputValue(), modified);
+  assert.equal(await $("#step-count").textContent(), "3 of 3 solved");
+  assert.deepEqual((await record()).reviews, beforeInvestigation.reviews);
+  page.once("dialog", (dlg) => dlg.accept());
+  await act("reset-code");
+  await click("#analysis a");
+  assert.match(page.url(), /#investigation$/);
+  console.log(
+    "Investigation, trace, hints, feedback, draft and recorded steps passed",
   );
 
   await visit("lab/2?v=0.5,1", labs[1].name);
@@ -431,7 +496,7 @@ print("ALL EXPERIMENTS OK")`;
     await $(".stats progress").evaluateAll((els) =>
       els.map((el) => el.value).join(","),
     ),
-    "1,2,1,1",
+    "1,5,1,1",
   );
   const exportFile = await getFile(() => act("export"), /^ai-ml-atlas-.*json$/);
   assert.deepEqual(JSON.parse(exportFile), await record());
@@ -783,6 +848,18 @@ print("ALL CASES OK")`;
           await $(".study-reading ol li").count(),
           example.steps.length,
         );
+        const study = expanded[l.idx].session.investigation;
+        if (study) {
+          assert.equal(await $("#investigation h2").textContent(), study.title);
+          assert.equal(await $("#investigation form").count(), 3);
+          const data = await $("#investigation tbody tr").evaluateAll((trs) =>
+            trs.map((tr) => Array.from(tr.cells, (cell) => cell.textContent)),
+          );
+          assert.deepEqual(data, study.rows, l.slug);
+          await act("analysis");
+          assert.equal(await $("#python").inputValue(), study.code);
+          await checkWidth("Investigation " + l.slug);
+        }
         await act("experiment");
         assert.equal(await $("#python").inputValue(), experiment.code);
         await click("#experiment-results summary");

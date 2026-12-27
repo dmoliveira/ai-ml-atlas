@@ -25,6 +25,7 @@ try {
     "lesson/rag?practice=diagnosis",
     "chapter/11",
     "lesson/attention",
+    "lesson/first-model",
     "lesson/bellman?exercise=1",
     "learning?tab=code",
     "lab/2",
@@ -58,6 +59,12 @@ try {
           .locator("#case-plot .trial")
           .first()
           .waitFor({ timeout: 106000 });
+      }
+      if (path === "lesson/first-model") {
+        await page.click(".code-trace summary");
+        await page.locator("#investigation input").first().fill("10.5");
+        await page.locator("#investigation form button").first().click();
+        await page.locator(".step-solution[open]").waitFor();
       }
       if (path === "lesson/attention") {
         await page.click("[data-act=open-experiment]");

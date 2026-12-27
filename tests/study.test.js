@@ -114,6 +114,9 @@ test("Export and restore preserve notes, bookmarks, reviews, milestones and runs
   s.notes[first] = "User text </textarea> λ & π";
   s.milestones = ["1:0", "16:2"];
   answer(s, first, "number", true, 3, 1234);
+  answer(s, first, "step1", true);
+  answer(s, first, "step1", true);
+  assert.equal(s.solved.filter((id) => id.endsWith(":step1")).length, 1);
   for (const c of chapters) {
     s.runs[c.id] = c.lab.shots.map(([values], ts) => ({ values, ts }));
     assert.ok(!validControls(c.id, []));
@@ -125,6 +128,7 @@ test("Export and restore preserve notes, bookmarks, reviews, milestones and runs
 test("Invalid versions, study IDs, timestamps, controls and unsafe field names fail closed", () => {
   for (const fields of [
     { version: 3 },
+    { solved: [first + ":step4"] },
     { coding: ["unknown"] },
     { cases: ["1"] },
     { tutorials: ["unknown"] },
