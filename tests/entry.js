@@ -129,7 +129,7 @@ try {
   await read.locator(".initial-menu summary").click();
   await read.locator('#menu [href="./tutorials/"]').click();
   await check(read, "tutorials");
-  for (const width of [320, 412, 768, 1200]) {
+  for (const width of [320, 412, 768, 1041, 1200, 1210, 1440]) {
     const positions = [];
     for (const p of [read, page]) {
       await p.setViewportSize({ width, height: 860 });
@@ -140,6 +140,12 @@ try {
           .waitFor({ state: "attached" });
       await p.evaluate(() => document.fonts.ready);
       positions.push((await p.locator("#read .lead").boundingBox()).y);
+      assert.ok(
+        await p
+          .locator(".jumps")
+          .evaluate((nav) => nav.scrollWidth <= nav.clientWidth + 1),
+        "Lesson links overflow at " + width,
+      );
       assert.equal(
         await p.evaluate(() =>
           performance

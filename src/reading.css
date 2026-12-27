@@ -76,10 +76,11 @@
   gap: 12px;
 }
 .jumps {
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(9, max-content);
+  justify-content: space-between;
   align-items: center;
-  flex-wrap: wrap;
-  gap: 2px clamp(12px, 1.7vw, 24px);
+  gap: 0 6px;
   margin: 22px 0 26px;
   border-bottom: 1px solid var(--line);
 }
@@ -2449,9 +2450,7 @@ dialog textarea {
 }
 @media (max-width: 1040px) {
   .jumps {
-    display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 0 6px;
     margin-top: 12px;
     text-align: center;
   }

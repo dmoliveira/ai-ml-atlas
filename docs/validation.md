@@ -14,6 +14,8 @@ The [workshop changes](https://github.com/dmoliveira/ai-ml-atlas/compare/193daf8
 | `npm run test:browser` and `npm run test:a11y` | Checked all 170 chapter, lesson, lab, project, case and tutorial pages at phone width. The browser recorded all 96 workshop answers and ran the original 96 coding solutions in WebAssembly. The automated accessibility checks reported zero violations in the tested light and dark views. |
 | `npm run test:media` | Decoded all 96 narrated introductions and 16 captioned videos. |
 
+The first GitHub Actions run found a layout shift at 1,200 px. The static Print link fit on the first line, but the interactive Notes link wrapped. The lesson navigation now uses a fixed number of columns at each breakpoint. The entry test checks both versions for overflow and compares their introduction positions at seven widths from 320 to 1,440 px.
+
 The library run used Python 3.12.16 with NumPy 2.5.5, SciPy 1.18.1, pandas 3.1.2, Matplotlib 3.11.2, scikit-learn 1.10.0, NetworkX 3.7, XGBoost 3.5.0, PyTorch 2.16.0, Transformers 4.57.6 and FAISS CPU 1.16.1. The workshop notebooks include installation instructions for the relevant packages. Recheck version-sensitive measurements when upgrading.
 
 ## Guided investigations and code traces · 27 December 2026
