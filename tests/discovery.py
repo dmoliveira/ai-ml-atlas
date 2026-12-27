@@ -223,6 +223,16 @@ def audit():
             for value in texts:
                 text = " ".join(value.split())
                 assert text in content and text in reader.data["main"], (slug, text)
+            if "workshop" in session:
+                w = session["workshop"]
+                assert "workshop" in lesson.ids
+                assert {"workshop-" + slug, "workshop-answer-" + slug}.issubset(reader.ids)
+                assert l["workshop"] == f"{w['library']} · {w['title']}"
+                texts = [w["title"], w["library"], w["code"], w["prompt"], w["hint"],
+                         *w["introduction"], *w["explanation"], *w["extension"]]
+                for value in texts:
+                    text = " ".join(value.split())
+                    assert text in content and text in reader.data["main"], (slug, text)
             for key in ("definition", "claim", "explanation"):
                 assert l["concept"][key] in content, (l["slug"], key)
             assert pages["lessons/" + l["slug"] + "/"].meta["description"] == l["concept"]["definition"]

@@ -1,4 +1,5 @@
 import { studyReading, transferProblem } from "./session.js";
+import { workshop, setupWorkshop } from "./workshop.js";
 import { investigation, setupInvestigation } from "./investigation.js";
 import { href } from "../urls.js";
 import durations from "../data/durations.json" with { type: "json" };
@@ -321,6 +322,7 @@ export function lessonNavigation(l) {
     ["experiment", "Experiment"],
     ["practice", "Practice"],
     ["problem", "Problem"],
+    ...(l.session.workshop ? [["workshop", "Workshop"]] : []),
   ];
   if (!staticPage) sections.push(["notes", "Notes"]);
   const links = sections.map(([id, label]) =>
@@ -414,6 +416,7 @@ export function lesson(l, params) {
     diagnosis(l) +
     "</section>" +
     transferProblem(l) +
+    workshop(l) +
     '<section id="notes" class="lesson-section"><div class="section-head"><h2>' +
     i("NotebookPen", 22) +
     ' My notes</h2><span id="saved-note" class="muted">Saved in this browser</span></div>' +
@@ -448,6 +451,7 @@ export function lesson(l, params) {
   const voice = setupVoice(l),
     editorCleanup = setupEditor(l, params);
   setupInvestigation(l);
+  setupWorkshop(l);
   setupQuiz(l);
   setupDrill(l);
   setupDiagnosis(l, params);

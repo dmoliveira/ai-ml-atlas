@@ -12,6 +12,7 @@ from scripts.tutorial_books import tutorial_book
 from scripts.casebooks import case_book, script
 from scripts.session_books import annotated_example, study_session
 from scripts.practice import practice_book, verify_practice
+from scripts.workshop_books import workshop_book
 
 site = "https://dmoliveira.github.io/ai-ml-atlas/"
 base = [line.strip() for line in (root / "public/python/requirements.txt").read_text().splitlines()
@@ -115,6 +116,10 @@ if __name__ == "__main__":
     for c in chapters():
         name = f"{c['id']:02}.ipynb"
         write(root/"public/notebooks"/name, notebook(c))
+        if "workshop" in c["lessons"][0]["session"]:
+            book, add = new_book(f"workshops-{c['id']:02}")
+            workshop_book(c, add, site, base + extras.get(c["id"], "").split())
+            write(root/"public/notebooks/workshops"/name, book)
         write(root/"public/notebooks/practice"/name, notebook(c, practice=True))
         write(root/"public/notebooks/cases"/name, notebook(c, case=True))
         write_text(root/"public/python/cases"/f"{c['id']:02}.py", script(c))
@@ -122,4 +127,4 @@ if __name__ == "__main__":
         book, add = new_book(tutorial["slug"])
         tutorial_book(tutorial, add, site)
         write(root/"public/notebooks/tutorials"/(tutorial["slug"]+".ipynb"), book)
-    print("Verified project, practice, case and tutorial notebooks, their code cells and standalone cases.")
+    print("Verified project, practice, workshop, case and tutorial notebooks, their code cells and standalone cases.")

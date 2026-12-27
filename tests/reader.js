@@ -26,6 +26,10 @@ try {
   assert.ok(page.url().endsWith("#solution-first-model"));
   await page.locator('a[href="#investigation-first-model"]').click();
   assert.ok(page.url().endsWith("#investigation-first-model"));
+  await page.locator('a[href="#workshop-answer-first-model"]').click();
+  assert.ok(page.url().endsWith("#workshop-answer-first-model"));
+  await page.locator('a[href="#workshop-first-model"]').click();
+  assert.ok(page.url().endsWith("#workshop-first-model"));
   assert.equal(await page.locator("audio").count(), 6);
   const play = async (el) => {
     await el.evaluate(async (e) => {
@@ -99,6 +103,11 @@ try {
     assert.equal(await page.locator('h3[id^="problem-"]').count(), 6);
     assert.equal(await page.locator('h3[id^="investigation-"]').count(), 6);
     assert.equal(await page.locator('h4[id^="solution-"]').count(), 6);
+    if (i === 1) {
+      assert.equal(await page.locator(".workshop-data").count(), 6);
+      assert.equal(await page.locator('h3[id^="workshop-"]').count(), 6);
+      assert.equal(await page.locator('h4[id^="workshop-answer-"]').count(), 6);
+    }
     assert.equal(await page.locator('a[href$="?experiment=1"]').count(), 6);
     assert.equal(await page.locator(".cases").count(), 6);
     assert.equal(await page.locator(".check").count(), 6);

@@ -88,6 +88,10 @@
   color: var(--muted);
   padding: 6px 0 12px;
 }
+.jumps:has([data-to="workshop"]) {
+  flex-wrap: wrap;
+  row-gap: 2px;
+}
 .jumps :is(button, a):hover {
   color: var(--accent);
   box-shadow: 0 2px var(--accent);
@@ -2494,4 +2498,80 @@ dialog textarea {
   .jumps:has([data-to="investigation"]) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+}
+@media (max-width: 1040px) {
+  .jumps:has([data-to="workshop"]) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+#workshop {
+  overflow-wrap: anywhere;
+}
+#workshop .eyebrow,
+#workshop-plot .ref {
+  color: var(--accent);
+}
+#workshop > p + p,
+#workshop h3 + p {
+  margin-top: 14px;
+}
+#workshop h3 {
+  margin-top: 26px;
+}
+#workshop .answers {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr));
+}
+#workshop .answer {
+  justify-content: center;
+  text-align: center;
+}
+#workshop .answer.pass {
+  border-color: var(--accent);
+}
+#workshop .answer.miss {
+  border-color: var(--bad);
+}
+#workshop .answer:disabled:not(.pass, .miss) {
+  opacity: 0.8;
+}
+.workshop-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 16px 0;
+}
+.workshop-metrics button[aria-pressed="true"] {
+  color: var(--accent2);
+  background: var(--aqua);
+  border-color: var(--accent);
+}
+#workshop-plot {
+  margin: 18px 0;
+  padding: 18px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+#workshop-plot .case-key {
+  display: none;
+}
+#workshop-plot figcaption {
+  font-size: 17px;
+  font-weight: 700;
+}
+#workshop-results .data-grid {
+  margin-bottom: 17px;
+}
+.workshop-files {
+  margin: 16px 0;
+}
+#workshop-code pre {
+  overflow-x: auto;
+  border-radius: 12px;
+  padding: 16px;
+  background: var(--soft);
+  color: var(--ink);
+  font: 14px/1.7 var(--mono);
+  white-space: pre;
 }

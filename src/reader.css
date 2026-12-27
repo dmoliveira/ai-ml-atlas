@@ -297,13 +297,13 @@ aside p:last-child {
 header .pill {
   font-size: 0.95rem;
 }
-.experiment-data {
+:is(.experiment-data, .workshop-data) {
   table-layout: fixed;
   overflow-wrap: anywhere;
 }
 @media (max-width: 510px) {
-  .experiment-data th,
-  .experiment-data td {
+  :is(.experiment-data, .workshop-data) th,
+  :is(.experiment-data, .workshop-data) td {
     font-size: 0.82rem;
     padding-inline: 0.32rem;
   }

@@ -1,4 +1,5 @@
 import { withSession } from "../src/sessions.js";
+import { workshop } from "../src/views/workshop.js";
 import {
   investigation,
   traceExample,
@@ -93,6 +94,7 @@ function lessonText(l) {
     ${diagnosis(l)}
     </section>
     ${transferProblem(l)}
+    ${workshop(l)}
     <section class="related panel"><h2>Keep exploring</h2>
       ${l.no !== 6 ? related("lesson/" + next.slug) : ""}
       ${related("lab/" + c.id)}${related("project/" + c.id)}${related("case/" + c.id)}

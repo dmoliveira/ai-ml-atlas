@@ -466,6 +466,12 @@ export function chapterMarkup(c) {
     " Printable chapter</a>" +
     file("./notebooks/" + pad(c.id) + ".ipynb", "Chapter notebook") +
     file("./notebooks/practice/" + pad(c.id) + ".ipynb", "Coding practice") +
+    (c.lessons[0].workshop
+      ? file(
+          "./notebooks/workshops/" + pad(c.id) + ".ipynb",
+          "Python workshops",
+        )
+      : "") +
     "</aside></div>" +
     (c.id < chapters.length
       ? '<div class="next-row">' +

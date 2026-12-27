@@ -13,6 +13,7 @@ from .cases.bank import study
 from .discussion.bank import QUESTIONS
 from .sessions import sessions_for
 from .investigations import attach
+from .workshops import attach as attach_workshops
 
 
 def L(slug, title, lead, why, rule, worked, code, try_it, check, drills):
@@ -31,6 +32,7 @@ def chapters():
         observed, extension = OUTCOMES[number-1]
         sessions = sessions_for(file.stem, fields["lessons"])
         attach(file.stem, fields["lessons"], sessions)
+        attach_workshops(file.stem, sessions)
         for lesson in fields["lessons"]:
             lesson["session"] = sessions[lesson["slug"]]
             lesson["exercise"] = coding[lesson["slug"]]

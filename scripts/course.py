@@ -25,6 +25,9 @@ def compile_course():
         for lesson in chapter["lessons"]:
             session = lesson.pop("session")
             lesson["activity"] = session["experiment"]["title"]
+            if "workshop" in session:
+                w = session["workshop"]
+                lesson["workshop"] = f"{w['library']} · {w['title']}"
             sessions[lesson["slug"]] = session
         write(f"sessions/{chapter['id']}.json", sessions)
     write("course.json", items)

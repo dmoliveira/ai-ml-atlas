@@ -392,6 +392,60 @@ print("ALL INVESTIGATIONS OK")`;
     "Investigation, trace, hints, feedback, draft and recorded steps passed",
   );
 
+  const workshop = expanded[0].session.workshop;
+  await click('.jumps [data-to="workshop"]');
+  assert.match(page.url(), /#workshop$/);
+  const choices = $("#workshop [data-setting]");
+  await choices.first().click();
+  assert.ok(
+    (await $("#workshop-feedback").innerText()).includes(workshop.hint),
+  );
+  assert.ok(!(await record()).solved.includes("first-model:workshop"));
+  await choices.nth(workshop.correct).click();
+  await entered("#workshop-results[open]");
+  assert.equal(
+    await $("#workshop-plot figcaption").textContent(),
+    workshop.columns[1],
+  );
+  await click('#workshop [data-column="2"]');
+  assert.equal(
+    await $("#workshop-plot figcaption").textContent(),
+    workshop.columns[2],
+  );
+  assert.equal(
+    await $("#workshop-plot .measures dt").count(),
+    workshop.rows.length,
+  );
+  assert.equal(await $("#workshop-score").textContent(), "Solved");
+  assert.ok((await record()).solved.includes("first-model:workshop"));
+  await click("#workshop-code summary");
+  const workshopSource = await getFile(
+    () => act("save-workshop"),
+    /^first-model-workshop\.py$/,
+  );
+  assert.equal(workshopSource.toString(), workshop.code);
+  const workshopBook = await getFile(
+    () => click("#workshop-code a[download]"),
+    /^workshops-01\.ipynb$/,
+  );
+  assert.equal(
+    JSON.parse(workshopBook).cells.filter(
+      (cell) =>
+        cell.cell_type === "code" && !cell.source[0].startsWith("# %pip"),
+    ).length,
+    6,
+  );
+  await page.reload();
+  await entered("#workshop-results[open]");
+  assert.equal(await $("#workshop-score").textContent(), "Solved");
+  assert.equal(
+    await $("#workshop [data-setting]:disabled").count(),
+    workshop.rows.length,
+  );
+  console.log(
+    "Workshop prediction, chart, script, notebook and stored answer passed",
+  );
+
   await visit("lab/2?v=0.5,1", labs[1].name);
   assert.equal(await $("#out-0").textContent(), "0.5");
   assert.equal(await $(".readouts strong").first().textContent(), "1.125");
@@ -505,7 +559,7 @@ print("ALL INVESTIGATIONS OK")`;
     await $(".stats progress").evaluateAll((els) =>
       els.map((el) => el.value).join(","),
     ),
-    "1,5,1,1",
+    "1,6,1,1",
   );
   const exportFile = await getFile(() => act("export"), /^ai-ml-atlas-.*json$/);
   assert.deepEqual(JSON.parse(exportFile), await record());
@@ -881,6 +935,22 @@ print("ALL CASES OK")`;
         assert.ok(
           (await $("#problem").innerText()).includes(problem.solution[0]),
         );
+        const w = expanded[l.idx].session.workshop;
+        if (w) {
+          assert.equal(await $("#workshop h2").textContent(), w.title);
+          assert.equal(
+            await $("#workshop [data-setting]").count(),
+            w.rows.length,
+          );
+          await click("#workshop-results summary");
+          await click('#workshop [data-column="2"]');
+          assert.equal(
+            await $("#workshop-plot figcaption").textContent(),
+            w.columns[2],
+          );
+          await click("#workshop-code summary");
+          assert.equal(await $("#workshop-code code").textContent(), w.code);
+        }
         await checkWidth("Expanded lesson " + l.slug);
       }
     }

@@ -74,6 +74,9 @@ try {
           await step.locator(".step-solution summary").click();
         }
         await step.locator(".step-solution[open]").waitFor();
+        await page.click("#workshop-results summary");
+        await page.click('#workshop [data-column="2"]');
+        await page.click("#workshop-code summary");
       }
       if (path === "lesson/attention") {
         await page.click("[data-act=open-experiment]");

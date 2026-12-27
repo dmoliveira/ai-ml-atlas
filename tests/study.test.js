@@ -117,6 +117,8 @@ test("Export and restore preserve notes, bookmarks, reviews, milestones and runs
   answer(s, first, "step1", true);
   answer(s, first, "step1", true);
   assert.equal(s.solved.filter((id) => id.endsWith(":step1")).length, 1);
+  answer(s, first, "workshop", true);
+  assert.ok(s.solved.includes(first + ":workshop"));
   for (const c of chapters) {
     s.runs[c.id] = c.lab.shots.map(([values], ts) => ({ values, ts }));
     assert.ok(!validControls(c.id, []));

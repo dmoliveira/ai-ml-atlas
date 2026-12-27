@@ -23,7 +23,7 @@ def a(path, label, css=""):
     download = ""
     if not path.startswith("https:") and path.endswith((".ipynb", ".py", ".md")):
         name = path.split("/")[-1]
-        if "/cases/" in path or "/practice/" in path:
+        if any(folder in path for folder in ("/cases/", "/practice/", "/workshops/")):
             name = path.split("/")[-2] + "-" + name
         download = f' download="{esc(name)}"'
     return f'<a href="{esc(path)}" class="{css}"{download}>{esc(label)}</a>'
@@ -84,7 +84,8 @@ def index(units, root=False):
 <h2>{a(f'{reading}{n:02}.html', c['title'])}</h2><p>{esc(c['summary'])}</p>
 <p>{a(f'{reading}{n:02}.html#lab', 'Lab')} · {a(f'{reading}{n:02}.html#project','Project')} ·
 {a(f'{reading}{n:02}.html#case-study',c['caseStudy']['topic'])} ·
-{a(f'{media}notebooks/practice/{n:02}.ipynb','Practice notebook')}</p>
+{a(f'{media}notebooks/practice/{n:02}.ipynb','Practice notebook')}
+{' · ' + a(f'{media}notebooks/workshops/{n:02}.ipynb','Workshop notebook') if 'workshop' in c['lessons'][0]['session'] else ''}</p>
 </section>""")
     tutorial_links = ordered(a(reading+f"{t['chapter']:02}.html#"+t["slug"],t["title"]) for t in TUTORIALS)
     terms = sorted((l["concept"]["term"], l["concept"]["definition"], c["id"], l["slug"])
@@ -117,14 +118,14 @@ Open a Markdown worksheet with any text editor.</p>
 <dl>{glossary}</dl></section>""", root)
 
 
-def table(data, caption):
+def table(data, caption, css="experiment-data"):
     headings = "".join(f'<th scope="col">{esc(col)}</th>' for col in data["columns"])
     rows = "".join(
         f'<tr><th scope="row">{esc(row[0])}</th>'
-        + "".join(f"<td>{esc(cell)}</td>" for cell in row[1:]) + "</tr>"
+        + "".join(f"<td>{esc(str(cell))}</td>" for cell in row[1:]) + "</tr>"
         for row in data["rows"]
     )
-    return (f'<table class="experiment-data"><caption>{esc(caption)}</caption>'
+    return (f'<table class="{css}"><caption>{esc(caption)}</caption>'
             f'<thead><tr>{headings}</tr></thead><tbody>{rows}</tbody></table>')
 
 
@@ -159,6 +160,31 @@ def investigation(item):
     return problems, answers
 
 
+def library_exercise(item):
+    w = item["session"].get("workshop")
+    if not w:
+        return "", ""
+    slug = item["slug"]
+    intro = "".join(f"<p>{esc(text)}</p>" for text in w["introduction"])
+    options = ordered(esc(row[0]) for row in w["rows"])
+    choice = w["rows"][w["correct"]][0]
+    explanation = "".join(f"<p>{esc(text)}</p>" for text in w["explanation"])
+    prompt, *solution = w["extension"]
+    extra = "".join(f"<p>{esc(text)}</p>" for text in solution)
+    task = f"""<h3 id="workshop-{slug}">{esc(w['title'])}</h3>
+<p class="tag">{esc(w['library'])} workshop</p>{intro}
+<p><b>{esc(w['prompt'])}</b></p>{options}<p><b>Hint</b> {esc(w['hint'])}</p>
+{pre(w['code'])}
+<h4>Try a change</h4><p>{esc(prompt)}</p>
+<p class="online">{a('#workshop-answer-'+slug,'Compare results')} ·
+{a(URL+'lessons/'+slug+'/#workshop','Open the workshop ↗')}</p>"""
+    key = f"""<h4 id="workshop-answer-{slug}">{esc(w['title'])}</h4>
+{table(w, w['library'] + ' results', "workshop-data")}<p><strong>{esc(choice)}</strong></p>
+{explanation}<h4>Try a change</h4>{extra}
+<p class="online">{a('#workshop-'+slug,'Back to the workshop')}</p>"""
+    return task, key
+
+
 def study_session(item):
     session = item["session"]
     theory, example = session["theory"], session["example"]
@@ -189,6 +215,7 @@ def lesson(item, number, idx, references):
     slug = item["slug"]
     study, prompts, extra_answers = study_session(item)
     investigation_text, investigation_answers = investigation(item)
+    exercise_text, exercise_answers = library_exercise(item)
     task = item["exercise"]
     concept = item["concept"]
     options = concept["repairs"][::-1] if concept["reverse"] else concept["repairs"]
@@ -221,7 +248,8 @@ def lesson(item, number, idx, references):
 {ordered(esc(prompt) for prompt, _, _ in item["drills"])}
 <h3>Spot the mistake</h3><p>{esc(concept['claim'])}</p><p>Which correction would you make?</p>
 {ordered(esc(option) for option in options)}
-</div><div class="actions">{a('#key-'+slug,'Check answers')}
+</div>{exercise_text}
+<div class="actions">{a('#key-'+slug,'Check answers')}
 {a(URL+'lessons/'+slug+'/?exercise=1','Run tests online ↗')}{a('#contents','Chapter contents')}</div></article>"""
     drills = (f"{esc(reason)} <b>Answer = {answer:g}</b>" for _, answer, reason in item["drills"])
     answers = f"""<article id="key-{slug}">
@@ -233,6 +261,7 @@ def lesson(item, number, idx, references):
 <strong>One working implementation</strong>{pre(task['solution'])}
 {extra_answers}
 {investigation_answers}
+{exercise_answers}
 <p class="online">{a('#'+slug,'Back to this lesson')}</p></article>"""
     return content, answers
 
@@ -403,7 +432,7 @@ Keep the directories together. Print a chapter to get the exercises and its answ
 The interactive editor, tracking and live labs are online at {URL}
 
 The chapter examples, lesson experiments, guided investigations, case studies and practice notebooks run with the Python standard library in a Jupyter kernel.
-For library tutorials and larger projects install the dependencies before going offline. Read Python code
+For library workshops, tutorials and larger projects install the dependencies before going offline. Read Python code
 before running it. Scripts write their figures into runs/ in the working directory.
 
 Course by Diego Marinho. See LICENSE. Artwork created with GPT Image.
