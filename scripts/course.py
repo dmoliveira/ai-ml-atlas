@@ -24,6 +24,9 @@ def compile_course():
         sessions = {}
         for lesson in chapter["lessons"]:
             session = lesson.pop("session")
+            # Search and the study dashboard need only the exercise goal and function name.
+            exercise = lesson["exercise"]
+            session["coding"] = {key: exercise.pop(key) for key in ("hint", "cases", "starter", "solution")}
             lesson["activity"] = session["experiment"]["title"]
             w = session["workshop"]
             lesson["workshop"] = f"{w['library']} · {w['title']}"

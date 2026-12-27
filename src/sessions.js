@@ -7,5 +7,9 @@ export async function withSession(lesson) {
   );
   const session = sessions[lesson.slug];
   if (!session) throw Error("Missing lesson material for " + lesson.slug);
-  return { ...lesson, session };
+  return {
+    ...lesson,
+    exercise: { ...lesson.exercise, ...session.coding },
+    session,
+  };
 }
