@@ -1,5 +1,19 @@
 # Verification record
 
+## Guided investigations and code traces · 27 December 2026
+
+The [lesson changes](https://github.com/dmoliveira/ai-ml-atlas/compare/8548be2...668b8a5) give each lesson a new scenario, a table, three linked questions, a worked extension and a Python calculation. The annotated trace explains the original example and the result of changing its inputs.
+
+| Check | Observed result |
+| --- | --- |
+| `npm test` | Passed 28 JavaScript tests. The [Python checks](../tests/exercises.py) matched all 96 original program outputs and all 288 investigation answers. They also checked the 96 experiments, 384 numerical drills and 297 coding test cases. |
+| `npm run notebooks` and `python3 scripts/notebooks.py --check` | Matched the project and practice books to the curriculum. Ran the first 18 code cells of each project notebook in order in a shared namespace. Checked the three answers from each investigation and confirmed its Python source also appears in the corresponding practice book. |
+| `npm run build` and `npm run test:discovery` | Checked 196 discoverable pages, two private views and 14,043 internal references. Compared the investigation prompts, hints, solutions, code and trace annotations in the static pages and printable chapters. Verified mobile entry, navigation and metadata. |
+| `npm run test:reader` and `npm run test:media` | Verified 321 archive entries and 2,300 local links. Followed investigation and solution links offline. Decoded all 96 narrated introductions and 16 captioned videos. |
+| Chromium 161 at 320 px | Entered the 288 answers rounded to three decimal places in an isolated browser profile. Every form accepted its answer and opened the reasoning. The learning dashboard showed 288 of 576 checks solved. Reloading restored the saved answers and the investigation did not change the review schedule for numerical drills. |
+
+The [Pages workflow](../.github/workflows/pages.yml) repeats the site, browser and accessibility checks before deployment. Run `python3 tests/published.py --assets` against the deployed commit to compare every public file with a clean local build.
+
 ## The 96 expanded lessons · 26 December 2026
 
 Local checks covered [the lesson material and browser changes](https://github.com/dmoliveira/ai-ml-atlas/compare/bc2a771...a88d019). Each chapter now has six worked walkthroughs, six Python experiments and six problems with hints and solutions. The complete reading is in the first HTML response. The interactive course loads the six sessions of a chapter together, about 9–11 KB compressed per chapter in this build.
