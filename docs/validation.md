@@ -1,5 +1,21 @@
 # Verification record
 
+## Python library workshops · 27 December 2026
+
+The [workshop changes](https://github.com/dmoliveira/ai-ml-atlas/compare/193daf8...6eba646) connect each lesson’s calculation to a library program. Each comparison has a prediction, a hint, two measurements per setting and a worked change to try. Students can download the program or run all six exercises in the [chapter notebook](../public/notebooks/workshops).
+
+| Check | Observed result |
+| --- | --- |
+| `python tests/workshops.py --execute` | All 96 programs ran separately on CPU. Both measurements matched the displayed results to four decimal places for 290 settings. The unknown-category exercise produced the expected scikit-learn warning. Matplotlib used the headless Agg backend. |
+| Notebook execution | Ran all 96 exercise cells again from the 16 generated notebooks, in chapter order with one namespace per notebook. Every row matched the source. Verified that the first cell lists the required libraries for each chapter. |
+| `npm test` and `npm run build` | Passed 28 JavaScript tests and the Python checks for the course, including all 74 notebooks. The shared course bundle is 438.27 kB before compression and 140.51 kB compressed. Each lesson loads its chapter’s additional material. |
+| `npm run test:discovery` and `npm run test:reader` | Verified 196 discoverable pages, two personal views and 14,652 internal references. Matched every workshop prompt, solution and program to the initial HTML and printable chapter. The 41.7 MB archive contains 337 files with 2,524 local links. |
+| Chromium, Firefox and WebKit at 320 px | Tested an incorrect prediction, its hint, the correct answer, both chart views, the table and the program in each lesson. Exported the 96 saved predictions and restored them in a fresh profile. The dashboard showed 96 of 672 checks solved. |
+| `npm run test:browser` and `npm run test:a11y` | Checked all 170 chapter, lesson, lab, project, case and tutorial pages at phone width. The browser recorded all 96 workshop answers and ran the original 96 coding solutions in WebAssembly. The automated accessibility checks reported zero violations in the tested light and dark views. |
+| `npm run test:media` | Decoded all 96 narrated introductions and 16 captioned videos. |
+
+The library run used Python 3.12.16 with NumPy 2.5.5, SciPy 1.18.1, pandas 3.1.2, Matplotlib 3.11.2, scikit-learn 1.10.0, NetworkX 3.7, XGBoost 3.5.0, PyTorch 2.16.0, Transformers 4.57.6 and FAISS CPU 1.16.1. The workshop notebooks include installation instructions for the relevant packages. Recheck version-sensitive measurements when upgrading.
+
 ## Guided investigations and code traces · 27 December 2026
 
 The [lesson changes](https://github.com/dmoliveira/ai-ml-atlas/compare/8548be2...668b8a5) give each lesson a new scenario, a table, three linked questions, a worked extension and a Python calculation. The annotated trace explains the original example and the result of changing its inputs.

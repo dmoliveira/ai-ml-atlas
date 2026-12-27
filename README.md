@@ -12,7 +12,7 @@
 <p align="center">
   <a href="https://github.com/dmoliveira/ai-ml-atlas/actions/workflows/pages.yml"><img alt="Course checks and deployment" src="https://github.com/dmoliveira/ai-ml-atlas/actions/workflows/pages.yml/badge.svg"></a>
   <a href="https://dmoliveira.github.io/ai-ml-atlas/curriculum/"><img alt="96 lessons" src="https://img.shields.io/badge/lessons-96-006e63"></a>
-  <a href="public/notebooks"><img alt="58 Python notebooks" src="https://img.shields.io/badge/Python-58_notebooks-296791?logo=python&amp;logoColor=white"></a>
+  <a href="public/notebooks"><img alt="74 Python notebooks" src="https://img.shields.io/badge/Python-74_notebooks-296791?logo=python&amp;logoColor=white"></a>
   <a href="LICENSE"><img alt="License MIT" src="https://img.shields.io/badge/license-MIT-356b49"></a>
 </p>
 
@@ -20,17 +20,28 @@ How many bikes will students borrow tomorrow? [Start with three numbers](https:/
 
 In each of the **96 lessons**, trace a Python program line by line, run an experiment and solve a coding problem. A **guided investigation** gives you a small dataset and three connected questions. Try an answer, get a hint and compare your reasoning with the worked solution. Run the calculation in the browser, then change one input to see which results move.
 
-**Free, self-paced and open source.** Follow the [eight-semester study guide](https://dmoliveira.github.io/ai-ml-atlas/guide/) alongside a degree, or jump directly into a project. The lessons need no installation, account, GPU or API key.
+**Free, self-paced and open source.** Follow the [eight-semester study guide](https://dmoliveira.github.io/ai-ml-atlas/guide/) alongside a degree, or jump directly into a project. Read the lessons, run the browser exercises and save progress without an account. Run the library code in Jupyter or Colab on a CPU.
 
-**[Read and print the chapters](https://dmoliveira.github.io/ai-ml-atlas/reader/)** · **[Download the offline course (41.0 MB ZIP)](https://dmoliveira.github.io/ai-ml-atlas/ai-ml-atlas-offline.zip)**
+**[Read and print the chapters](https://dmoliveira.github.io/ai-ml-atlas/reader/)** · **[Download the offline course (41.7 MB ZIP)](https://dmoliveira.github.io/ai-ml-atlas/ai-ml-atlas-offline.zip)**
 
-Unzip the entire folder and open `index.html`. The reading edition includes the 96 lessons, answer keys, worked lab calculations, 96 narrated introductions, 16 captioned videos, 16 case studies, 16 pair exercises, ten library tutorials, 58 notebooks, Python projects and eight semester worksheets. Reading and playback work offline without JavaScript. Install Jupyter and any project libraries before disconnecting if you plan to run code.
+Unzip the entire folder and open `index.html`. The reading edition includes the 96 lessons, answer keys, worked lab calculations, 96 narrated introductions, 16 captioned videos, 16 case studies, 16 pair exercises, ten library tutorials, 96 workshops, 74 notebooks, Python projects and eight semester worksheets. Reading and playback work offline without JavaScript. Install Jupyter and the libraries for the notebooks you want to run before disconnecting.
 
 ## 📖 Find a term and test your reasoning
 
 Look up [96 definitions in the glossary](https://dmoliveira.github.io/ai-ml-atlas/glossary/). Each entry leads to a worked example and a decision with two possible corrections. Try the [base rate problem](https://dmoliveira.github.io/ai-ml-atlas/lessons/conditional-probability/?practice=diagnosis), [attention weights](https://dmoliveira.github.io/ai-ml-atlas/lessons/attention/?practice=diagnosis) or [FAISS distance units](https://dmoliveira.github.io/ai-ml-atlas/lessons/flat-index/?practice=diagnosis). Use **Unsolved only** to return to open questions.
 
 Every lesson, chapter, case study, library tutorial, project and lab has a direct URL that you can bookmark or share. You can read the lesson and check answers before JavaScript loads. Enable JavaScript to run Python, manipulate experiments and save progress.
+
+## 🛠️ Try a Python workshop
+
+Two bike forecasts have the same mean signed error of half a bike. Which one has the smaller mean absolute error? Predict the result, switch between the two charts and check the calculation in pandas. [Compare the forecasts](https://dmoliveira.github.io/ai-ml-atlas/lessons/first-model/#workshop)
+
+Every lesson includes a **workshop** with a hint, a worked comparison, a runnable Python program and a second problem. Your browser saves each correct prediction. The [16 workshop notebooks](public/notebooks/workshops) contain six independent exercises per chapter with a setup cell and reference results.
+
+- Check when a penalty makes XGBoost abandon a split. [Regularize a tree](https://dmoliveira.github.io/ai-ml-atlas/lessons/xgb-leaves/#workshop)
+- Recover an attention weight by differentiating the output with respect to a value. [Inspect the gradient in PyTorch](https://dmoliveira.github.io/ai-ml-atlas/lessons/attention/#workshop)
+- Count the exact neighbors missed by a one-list search. [Measure recall with FAISS](https://dmoliveira.github.io/ai-ml-atlas/lessons/approximate-search/#workshop)
+- Find out why a seven-point accuracy gain can produce different paired test results. [Compare classifiers with SciPy](https://dmoliveira.github.io/ai-ml-atlas/lessons/reproduction/#workshop)
 
 ## 🧰 Learn a Python library by debugging a result
 
@@ -136,7 +147,7 @@ python public/python/01.py
 Open `runs/01.png` and compare it with the [reference run](public/plots/01.png). On Windows PowerShell, activate with `.venv\Scripts\Activate.ps1`.
 
 - The base environment includes NumPy, pandas, SciPy, Matplotlib, scikit-learn and NetworkX.
-- For all 16 projects and ten tutorials, install `python -m pip install -r public/python/requirements-all.txt` to add XGBoost, PyTorch, Hugging Face Transformers and FAISS CPU. The scripts generate their data or use bundled samples. They train without downloading pretrained weights.
+- For the full collection of workshops, projects and tutorials, install `python -m pip install -r public/python/requirements-all.txt` to add XGBoost, PyTorch, Hugging Face Transformers and FAISS CPU. The scripts generate their data or use bundled samples. They train without downloading pretrained weights.
 - Inspect the [observed results](curriculum/outcomes.py), [dataset credits](public/plots/CREDITS.md) and [validation record](docs/validation.md).
 
 ## 🛠️ Run the website

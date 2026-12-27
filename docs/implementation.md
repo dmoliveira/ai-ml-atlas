@@ -46,4 +46,12 @@ Start with the [discovery audit](search-review.md). These ranges separate URL an
 | [Chapters 2–16](https://github.com/dmoliveira/ai-ml-atlas/compare/caa4ec9...716d78f) | Each commit adds six scenarios, 18 numerical checks, six calculations and six annotations of the original programs. To review an advanced lesson, compare [the attention exercise](../curriculum/investigations/12_transformers.py) with [its Python editor](https://dmoliveira.github.io/ai-ml-atlas/lessons/attention/?analysis=1). |
 | [Results, progress and coverage](https://github.com/dmoliveira/ai-ml-atlas/compare/716d78f...80025d2) | Use [the lesson checks](../tests/exercises.py) for the calculations and exact output. The [browser tests](../tests/browser.js) exercise hints, retries, links from output steps to questions, saved answers and separate drafts. |
 
+## Python workshops in all 96 lessons
+
+| Review scope | Where to start |
+| --- | --- |
+| [First six workshops and browser controls](https://github.com/dmoliveira/ai-ml-atlas/compare/193daf8...0f044e6) | Trace [the bike forecast](../curriculum/workshops/01_python.py) through [the prediction and charts](../src/views/workshop.js), [the notebook generator](../scripts/workshop_books.py) and [the printed answer key](../scripts/reader.py). |
+| [Workshops for chapters 2–16](https://github.com/dmoliveira/ai-ml-atlas/compare/0f044e6...0380af6) | Each chapter adds six comparisons and a [workshop notebook](../public/notebooks/workshops). Try [the XGBoost penalty](../curriculum/workshops/07_ensembles.py), [attention gradients](../curriculum/workshops/12_transformers.py) or [the FAISS index](../curriculum/workshops/13_retrieval.py). |
+| [Search, progress and mobile reading](https://github.com/dmoliveira/ai-ml-atlas/compare/0380af6...6eba646) | Check [the course compiler](../scripts/course.py) and [the lesson loader](../src/sessions.js). They keep the searchable titles in the shared index and load the worked code by chapter. [Browser checks](../tests/browser.js) record all 96 predictions. [Python checks](../tests/workshops.py) compare both measurements for every setting. |
+
 For the commands and expected outcomes, see [the contributor guide](../CONTRIBUTING.md) and [verification record](validation.md).

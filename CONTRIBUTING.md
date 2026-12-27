@@ -16,15 +16,16 @@ The prebuild steps compile the Python-authored course and copy the pinned Pyodid
 ## Improve a lesson
 
 1. Find its module in [curriculum](curriculum). Keep its slug stable because bookmarks, notes, links and reviews use it. Write a concrete example, a rule with its assumptions and a change the student can test.
-2. Keep each lesson’s code self-contained. Use the Python standard library, bound loops and print the result. The browser starts each run in a fresh worker and stops long-running code. Large libraries belong in the chapter project.
+2. Keep each lesson’s code self-contained. Use the Python standard library, bound loops and print the result. The browser starts each run in a fresh worker and stops long-running code. Use external libraries in the workshop and chapter project.
 3. In `L(...)`, supply one concept question, a correct choice, two plausible distractors and an explanation. The client reorders the choices. Write four numerical problems with units, a numeric answer and a worked reason. Independently check the arithmetic and the displayed rounding. Use percentage points consistently. Add an independent check to [the numerical tests](tests/drills.py) using the values the learner sees.
 4. Add a matching task by slug in [curriculum/coding](curriculum/coding). Include the required signature, a precise goal, a hint, a working implementation and at least three calls with answers. Cover a normal input and a boundary condition. The [checker](public/python/grader.py) and the generated practice book use the same numeric tolerance. Keep functions deterministic and testable with the standard library.
 5. Match the lesson slug in [curriculum/sessions](curriculum/sessions). State what the learner can do, explain why the method works and give a worked example with the assumptions, intermediate steps and interpretation. Write an independent problem with a hint and a complete solution. Use the [first prediction](curriculum/sessions/01_python.py) as a model.
 6. For the experiment, ask the reader to predict the result and specify a change to try after the first run. Print one row per line with `sep=" | "`. Use the same precision in the reference rows and explain the pattern. [The lesson checks](tests/exercises.py) compare every line. [The browser tests](tests/browser.js) repeat that comparison in Pyodide.
 7. Add an entry under the same slug in [curriculum/investigations](curriculum/investigations). Introduce a new scenario, give a small table of observations and ask three connected numerical questions. Include units, a hint and the reasoning behind each answer. Finish with a change to the scenario and a worked response. The standalone Python calculation must assign the three values to `answers` in question order. The helper prints them for the reader.
 8. Annotate the original example in `trace`. Give its exact output, explain the change suggested in the lesson and label consecutive code blocks by their last line number, counting blank lines. [The Python checks](tests/exercises.py) compare all three computed answers and the original output. Rebuild the project and practice notebooks with `npm run notebooks`.
-9. For a chapter project, edit the numbered [Python script](public/python). Each `# %% Heading` starts a notebook cell. State the dataset, seed, split and metric. Compare a baseline on the same examples and keep tuning out of the final test. Run the experiment and update [the observed results](curriculum/outcomes.py) and the relevant plot when needed.
-8. Run `npm run notebooks` and include changed project and practice notebooks. The notebook check executes each practice cell twice, once with a starter and once with a solution. If the `lead` or `why` fields change, rebuild the affected audio. If a lab changes, keep the chart, numerical table, captions, presets, motion and reference calculations consistent.
+9. In [curriculum/workshops](curriculum/workshops), show how a library implements the lesson’s idea. Give three to six named settings, two numeric measurements, one prediction with a unique answer, a hint and a worked extension. Write a self-contained CPU program that assigns `rows` a list of triples in the same order as the reference table. The helper prints both values rounded to four decimal places. Check the measurements with `npm run test:workshops` in the full Python environment.
+10. For a chapter project, edit the numbered [Python script](public/python). Each `# %% Heading` starts a notebook cell. State the dataset, seed, split and metric. Compare a baseline on the same examples and keep tuning out of the final test. Run the experiment and update [the observed results](curriculum/outcomes.py) and the relevant plot when needed.
+11. Run `npm run notebooks` and include changed notebooks. The notebook check executes each practice cell twice, once with a starter and once with a solution. If the `lead` or `why` fields change, rebuild the affected audio. If a lab changes, keep the chart, numerical table, captions, presets, motion and reference calculations consistent.
 
 ## Extend concepts and cases
 
@@ -38,7 +39,7 @@ The prebuild steps compile the Python-authored course and copy the pinned Pyodid
 - Pick one behavior a student can reproduce on a CPU. Put three percent cells in [the tutorial scripts](public/python/tutorials). Keep inputs small enough to trace by hand. Use a fixed seed where needed and state the package constraints.
 - Add to [the tutorial bank](curriculum/tutorials). Include the starting problem, each step’s purpose and observed output, a wrong-answer hint, one controlled change, a worked solution and a link to the primary documentation. Choose two lessons that lead naturally into the experiment.
 - Draw the result in [tutorial_figures.py](scripts/tutorial_figures.py). Describe the comparison in words in [the figure metadata](curriculum/tutorials/bank.py). The same figure appears in the article, reading edition and link preview. Run `python scripts/tutorial_figures.py` in the project environment and inspect small and large renderings.
-- Run `npm run notebooks` to update the four notebook series. The normal checks compare notebook cells with their sources. Run `npm run test:tutorials` with the full Python environment active to execute the three examples and the follow-up cell for each library and compare stdout with the displayed answers.
+- Run `npm run notebooks` to update the five notebook series. The normal checks compare notebook cells with their sources. Run `npm run test:tutorials` with the full Python environment active to execute the three examples and the follow-up cell for each library and compare stdout with the displayed answers.
 
 ## Add a chapter discussion
 
@@ -64,7 +65,7 @@ npm run test:a11y
 
 The browser tests serve the production site below a project subdirectory. Finish the build before starting a test. On Linux, add `--with-deps` if Chromium needs operating-system packages. For an optional cross-engine check, install Firefox or WebKit through Playwright and set `BROWSER=firefox` or `BROWSER=webkit` for the browser command. For a deployment, set `ATLAS_URL` to the site URL ending in a slash. Add `FULL_COURSE=1` to walk every unit remotely.
 
-For project changes, use a clean environment. The project test executes every notebook code cell in a separate process per notebook, writes into a temporary folder and checks the resulting plot. Run only code you have reviewed.
+For workshops, tutorials and projects, use a clean environment. The workshop check runs each program in a fresh namespace and compares both columns with the published measurements. The project test executes every notebook code cell in a separate process per notebook, writes into a temporary folder and checks the resulting plot. Run only code you have reviewed.
 
 ```bash
 python3.12 -m venv .venv
@@ -73,6 +74,7 @@ python -m pip install -r public/python/requirements-all.txt
 python tests/projects.py 7 12 13
 python tests/projects.py
 python tests/tutorials.py --execute
+python tests/workshops.py --execute
 ```
 
 ## Update a lab or recording
@@ -102,7 +104,7 @@ Describe the learning goal, your change, the commands you ran and any limits. In
 
 The [Pages workflow](.github/workflows/pages.yml) tests changes on pull requests. Only a successful build of the default branch can publish to the configured Pages environment.
 
-To compare the live release with a fresh build of the deployed commit, run `python3 tests/published.py`. The manual check needs curl. It requests each HTML URL, the sitemap and a missing path. Add `--assets` to include every download and build resource, about 95 MB in total. A local change, an older deployment or a cached response may cause a mismatch. Keep personal files out of the build directory.
+To compare the live release with a fresh build of the deployed commit, run `python3 tests/published.py`. The manual check needs curl. It requests each HTML URL, the sitemap and a missing path. Use `--assets` to check the offline archive, notebooks, media and other build resources. A local change, an older deployment or a cached response may cause a mismatch. Keep personal files out of the build directory.
 
 ## Public pages and study links
 
