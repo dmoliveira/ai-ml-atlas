@@ -25,11 +25,11 @@ const pages = {
   ],
   "": [
     "Free AI & machine learning course with Python",
-    "Learn AI from your first Python model to transformers and vector search. Run code, explore visual labs and test your ideas in 16 CPU projects.",
+    "Learn AI and machine learning with 96 Python workshops, 16 interactive labs and 16 projects. Practice scikit-learn, PyTorch, Transformers and FAISS.",
   ],
   curriculum: [
     "Machine learning curriculum from beginner to advanced",
-    "Explore 96 Python lessons in four years of AI and machine learning, from data preparation and linear algebra to deep learning and ML systems.",
+    "Study 96 Python lessons from linear algebra to deep learning and ML systems. Each includes a worked example, coding task and library workshop.",
   ],
   guide: [
     "How to study AI and machine learning in eight semesters",

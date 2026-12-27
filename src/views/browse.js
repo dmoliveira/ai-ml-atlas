@@ -189,7 +189,7 @@ export function homeMarkup() {
     i("Braces", 22) +
     " Python library tutorials</h2>" +
     stepLink("tutorials", "All 10 tutorials") +
-    "</div><p>Trace a small example, check the output and try a change in a notebook.</p>" +
+    '</div><p>Trace an example in three steps. Each lesson also has a workshop where you compare results and run the code. <a class="text-link" href="./lessons/attention/#workshop">Try attention in PyTorch.</a></p>' +
     libraryLinks() +
     "</section>" +
     '<section class="collection home-cases">' +
