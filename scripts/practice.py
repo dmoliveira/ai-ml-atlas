@@ -25,11 +25,14 @@ def check(function, cases):
 
 def practice_book(c, add):
     add(f"# {c['id']:02} · {c['title']} · Coding practice\n\n"
-        "Six exercises for a Python 3 kernel. Run the first code cell once. Replace each "
+        "Six coding exercises and six guided investigations for a Python 3 kernel. "
+        "For the coding exercises, run the first code cell once. Replace each "
         "starter function’s pass statement and rerun the cell to test your work. Save a copy "
         "before editing. These checks work offline. They do not update your browser record.\n\n"
         "An initially failing case is expected. Returning None can already satisfy a few "
-        "boundary cases. Try one extra edge case of your own before opening a solution.")
+        "boundary cases. Try one extra edge case of your own before opening a solution.\n\n"
+        "For each investigation, use the table to work out three answers. Open the hints as needed. "
+        "Copy the calculation into a new code cell to check your work.")
     add("import math\n\n" + getsource(matches) + "\n" + getsource(check), True)
     for j, lesson in enumerate(c["lessons"], 1):
         t = lesson["exercise"]

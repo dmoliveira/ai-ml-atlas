@@ -1,6 +1,5 @@
 """Guided investigations and annotated Python examples for each lesson."""
 from importlib import import_module
-from pathlib import Path
 
 
 def checkpoint(title, context, prompt, result, hint, *solution):
@@ -23,8 +22,6 @@ def investigation(title, introduction, columns, rows, checks, extension, code, w
 
 
 def attach(chapter, lessons, sessions):
-    if not Path(__file__).with_name(chapter + ".py").exists():
-        return
     studies = import_module(f"{__name__}.{chapter}").STUDIES
     if studies.keys() != sessions.keys():
         raise ValueError(f"Mismatched investigation identifiers in {chapter}")

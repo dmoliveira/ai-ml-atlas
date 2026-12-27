@@ -51,8 +51,8 @@ def notebook(c, practice=False, case=False):
     i = c["id"]
     add(f"# {i:02} · {c['title']}\n\n{c['summary']}\n\n[Chapter]({site}{c['paths']['chapter']}) · "
         f"[Live lab]({site}{c['paths']['lab']}) · [Project]({site}{c['paths']['project']})\n\n"
-        "Each lesson includes a short example and a second experiment using standard Python. "
-        "Predict each result before running it. "
+        "Trace the first example, predict the experiment’s outcome and work through the three questions in each investigation. "
+        "Run the standard Python cells to check your results. "
         "Use the cells in order for the project. Save a copy for your work.")
     for j, lesson in enumerate(c["lessons"], 1):
         add(f"## {j}. {lesson['title']}\n\n**{lesson['session']['goal']}**\n\n"
@@ -62,7 +62,7 @@ def notebook(c, practice=False, case=False):
         concept = lesson["concept"]
         choices = concept["repairs"][::-1] if concept["reverse"] else concept["repairs"]
         prompt, result, reason = lesson["drills"][0]
-        walk = annotated_example(lesson) or f"**Change one thing**\n\n{lesson['tryIt']}"
+        walk = annotated_example(lesson)
         add(f"{walk}\n\n**Check your reasoning**\n\n{prompt}\n\n"
             f"<details><summary>Worked answer</summary>\n\n{reason} Answer = {result:g}.\n\n</details>\n\n"
             f"**{concept['term']}**\n\n{concept['definition']}\n\n"

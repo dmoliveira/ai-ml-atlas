@@ -211,19 +211,18 @@ def audit():
                         assert text in content, (slug, part, field, line)
                         assert text in reader.data["main"], (slug, part, field, line)
             assert session["goal"] in content and session["goal"] in reader.data["main"]
-            if "investigation" in session:
-                study = session["investigation"]
-                trace = session["trace"]
-                assert "investigation" in lesson.ids
-                assert {"investigation-" + slug, "solution-" + slug}.issubset(reader.ids)
-                texts = [study["title"], *study["introduction"], *study["extension"],
-                         study["code"], trace["output"], trace["change"]]
-                texts.extend(part["text"] for part in trace["parts"])
-                for step in study["checks"]:
-                    texts.extend([step["title"], step["context"], step["prompt"], step["hint"], *step["solution"]])
-                for value in texts:
-                    text = " ".join(value.split())
-                    assert text in content and text in reader.data["main"], (slug, text)
+            study = session["investigation"]
+            trace = session["trace"]
+            assert "investigation" in lesson.ids
+            assert {"investigation-" + slug, "solution-" + slug}.issubset(reader.ids)
+            texts = [study["title"], *study["introduction"], *study["extension"],
+                     study["code"], trace["output"], trace["change"]]
+            texts.extend(part["text"] for part in trace["parts"])
+            for step in study["checks"]:
+                texts.extend([step["title"], step["context"], step["prompt"], step["hint"], *step["solution"]])
+            for value in texts:
+                text = " ".join(value.split())
+                assert text in content and text in reader.data["main"], (slug, text)
             for key in ("definition", "claim", "explanation"):
                 assert l["concept"][key] in content, (l["slug"], key)
             assert pages["lessons/" + l["slug"] + "/"].meta["description"] == l["concept"]["definition"]

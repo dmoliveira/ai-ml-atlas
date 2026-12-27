@@ -41,7 +41,7 @@ export function codeBox() {
 
 export function editor(l) {
   const t = l.exercise;
-  const { experiment, investigation } = l.session;
+  const { experiment } = l.session;
   return (
     '<section id="code" class="lesson-section"><h2>' +
     i("SquareTerminal", 23) +
@@ -49,9 +49,7 @@ export function editor(l) {
     '<div class="code-modes"><div class="tabs" role="group" aria-label="Python activity">' +
     button("example", "Example", "", "aria-pressed=true") +
     button("experiment", "Experiment", "", "aria-pressed=false") +
-    (investigation
-      ? button("analysis", "Investigation", "", "aria-pressed=false")
-      : "") +
+    button("analysis", "Investigation", "", "aria-pressed=false") +
     button("exercise", "Coding exercise", "", "aria-pressed=false") +
     '</div><span id="code-credit"></span></div>' +
     '<p id="example-intro">Predict the output, run the code, then change one thing.</p>' +
@@ -109,8 +107,7 @@ function draftsFor(l) {
   ];
   // Keep the two original draft keys stable for existing tabs.
   if (l.exercise) {
-    originals.push(l.session.experiment.code);
-    if (l.session.investigation) originals.push(l.session.investigation.code);
+    originals.push(l.session.experiment.code, l.session.investigation.code);
   }
   const key = (mode) => "atlas-draft-" + l.slug + "-" + mode;
   const values = originals.map((v, j) => {
@@ -148,8 +145,7 @@ export function setupEditor(l, params, onReport) {
     result = $("#output"),
     section = $("#code");
   // The order matches the draft keys already in use for examples, exercises and experiments.
-  const actions = ["example", "exercise", "experiment"];
-  if (l.session?.investigation) actions.push("analysis");
+  const actions = ["example", "exercise", "experiment", "analysis"];
   const requested =
     task && actions.find((action) => params.get(action) === "1");
   let mode = requested

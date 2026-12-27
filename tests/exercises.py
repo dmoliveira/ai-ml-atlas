@@ -78,11 +78,11 @@ def verify():
                 exec(compile(lesson["code"], f"{slug}.py", "exec"), {})
             assert 0 < len(out.getvalue().strip()) < 2000, slug
             verify_session(lesson)
-            if "investigation" in lesson["session"]:
-                verify_investigation(lesson)
-                assert out.getvalue().strip() == lesson["session"]["trace"]["output"], slug
+            verify_investigation(lesson)
+            assert out.getvalue().strip() == lesson["session"]["trace"]["output"], slug
             if "--details" in sys.argv:
                 print(slug, out.getvalue().strip().replace("\n", " | "))
+    print(f"Matched {len(slugs)} original program traces and {len(slugs)} investigations with all three answers.")
     print(f"Matched {len(slugs)} additional Python experiments with their reference tables.")
     print(f"Passed {len(slugs)} Python examples, {len(slugs)} concept checks, {len(drills)} drill records")
 

@@ -102,7 +102,7 @@ The larger experiments need their {a(media+'python/requirements-all.txt','Python
 The online course adds live controls, a Python editor, bookmarks and progress tracking.
 The reader does not change your online record.</p></aside>
 <nav aria-label="Guide"><a href="#chapters">16 chapters</a><a href="#tutorials">Python tutorials</a><a href="#semesters">8 semester challenges</a><a href="#glossary">Glossary</a>
-<a href="{URL}{PACK}">Download offline ZIP · 39.2 MB ↗</a>
+<a href="{URL}{PACK}">Download offline ZIP · 41.0 MB ↗</a>
 <a href="{URL}guide/">Interactive study guide ↗</a></nav>
 <div id="chapters" class="chapters">{''.join(cards)}</div>
 <section id="tutorials" class="unit"><h2>Python library tutorials</h2>
@@ -129,9 +129,7 @@ def table(data, caption):
 
 
 def investigation(item):
-    study = item["session"].get("investigation")
-    if not study:
-        return "", ""
+    study = item["session"]["investigation"]
     trace = item["session"]["trace"]
     slug = item["slug"]
     intro = "".join(f"<p>{esc(text)}</p>" for text in study["introduction"])
@@ -404,7 +402,7 @@ Extract the entire archive and open index.html in a browser. No server is requir
 Keep the directories together. Print a chapter to get the exercises and its answer key.
 The interactive editor, tracking and live labs are online at {URL}
 
-The chapter examples, lesson experiments, case studies and practice notebooks run with the Python standard library in a Jupyter kernel.
+The chapter examples, lesson experiments, guided investigations, case studies and practice notebooks run with the Python standard library in a Jupyter kernel.
 For library tutorials and larger projects install the dependencies before going offline. Read Python code
 before running it. Scripts write their figures into runs/ in the working directory.
 

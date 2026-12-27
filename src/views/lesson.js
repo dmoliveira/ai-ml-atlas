@@ -316,9 +316,9 @@ export function lessonNavigation(l) {
   const sections = [
     ["read", "Read"],
     ["walkthrough", "Walkthrough"],
-    ...(l.session.investigation ? [["investigation", "Investigate"]] : []),
+    ["investigation", "Investigate"],
     ["code", "Code"],
-    ...(l.session.investigation ? [["experiment", "Experiment"]] : []),
+    ["experiment", "Experiment"],
     ["practice", "Practice"],
     ["problem", "Problem"],
   ];

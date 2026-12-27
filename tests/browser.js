@@ -48,11 +48,12 @@ try {
       path === "unknown" ? base + "#/unknown" : new URL(href(path), base).href;
     await page.goto(target, { waitUntil: "domcontentloaded" });
     await page.locator("html[data-ready]").waitFor({ state: "attached" });
-    if (heading)
-      await page
-        .getByRole("heading", { level: 1, name: heading, exact: true })
-        .waitFor();
-    else await entered("#main h1");
+    const title = $("#main h1");
+    await title.waitFor();
+    if (heading) {
+      const actual = await title.innerText();
+      assert.equal(actual.replace(/\s+/g, " ").trim(), heading, path);
+    }
     await checkWidth(path);
   }
   async function getFile(trigger, name) {
@@ -218,12 +219,12 @@ print("ALL EXPERIMENTS OK")`;
   await act("reset-code");
   console.log("All 96 experiments matched their reference tables in Pyodide");
 
-  const investigations = expanded.filter((l) => l.session.investigation);
-  const studies = investigations.map(({ slug, session: { investigation } }) => [
+  const studies = expanded.map(({ slug, session: { investigation } }) => [
     slug,
     investigation.code,
     investigation.checks.map((q) => q.result),
   ]);
+  assert.equal(studies.length, 96);
   const calculate = `import io, contextlib, math
 for slug, source, expected in ${JSON.stringify(studies)}:
     scope = {}
@@ -377,7 +378,15 @@ print("ALL INVESTIGATIONS OK")`;
   assert.deepEqual((await record()).reviews, beforeInvestigation.reviews);
   page.once("dialog", (dlg) => dlg.accept());
   await act("reset-code");
-  await click("#analysis a");
+  assert.equal(await steps.locator("input[readonly]").count(), 3);
+  assert.equal(await steps.first().locator("input").inputValue(), "10.5");
+  assert.deepEqual(
+    await $("#analysis ol a").allTextContents(),
+    investigation.checks.map((q) => q.title),
+  );
+  await click('#analysis [data-to="step2-heading"]');
+  assert.match(page.url(), /[?]analysis=1#step2-heading$/);
+  await click('#analysis [data-to="investigation"]');
   assert.match(page.url(), /#investigation$/);
   console.log(
     "Investigation, trace, hints, feedback, draft and recorded steps passed",
@@ -849,17 +858,15 @@ print("ALL CASES OK")`;
           example.steps.length,
         );
         const study = expanded[l.idx].session.investigation;
-        if (study) {
-          assert.equal(await $("#investigation h2").textContent(), study.title);
-          assert.equal(await $("#investigation form").count(), 3);
-          const data = await $("#investigation tbody tr").evaluateAll((trs) =>
-            trs.map((tr) => Array.from(tr.cells, (cell) => cell.textContent)),
-          );
-          assert.deepEqual(data, study.rows, l.slug);
-          await act("analysis");
-          assert.equal(await $("#python").inputValue(), study.code);
-          await checkWidth("Investigation " + l.slug);
-        }
+        assert.equal(await $("#investigation h2").textContent(), study.title);
+        assert.equal(await $("#investigation form").count(), 3);
+        const data = await $("#investigation tbody tr").evaluateAll((trs) =>
+          trs.map((tr) => Array.from(tr.cells, (cell) => cell.textContent)),
+        );
+        assert.deepEqual(data, study.rows, l.slug);
+        await act("analysis");
+        assert.equal(await $("#python").inputValue(), study.code);
+        await checkWidth("Investigation " + l.slug);
         await act("experiment");
         assert.equal(await $("#python").inputValue(), experiment.code);
         await click("#experiment-results summary");

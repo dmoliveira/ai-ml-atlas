@@ -97,6 +97,8 @@ try {
     assert.equal(await page.locator(".solutions article").count(), 6);
     assert.equal(await page.locator(".solutions .experiment-data").count(), 6);
     assert.equal(await page.locator('h3[id^="problem-"]').count(), 6);
+    assert.equal(await page.locator('h3[id^="investigation-"]').count(), 6);
+    assert.equal(await page.locator('h4[id^="solution-"]').count(), 6);
     assert.equal(await page.locator('a[href$="?experiment=1"]').count(), 6);
     assert.equal(await page.locator(".cases").count(), 6);
     assert.equal(await page.locator(".check").count(), 6);

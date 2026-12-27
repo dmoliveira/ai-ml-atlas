@@ -1,4 +1,4 @@
-"""Render the extra reading, executable experiment and practice problem in Jupyter."""
+"""Render the lesson, code trace, experiments and guided investigation in Jupyter."""
 
 
 def question(problem):
@@ -17,9 +17,7 @@ def table(data):
 
 
 def annotated_example(lesson):
-    trace = lesson["session"].get("trace")
-    if not trace:
-        return ""
+    trace = lesson["session"]["trace"]
     parts = "\n\n".join(f"```python\n{part['code'].rstrip()}\n```\n\n{part['text']}"
                         for part in trace["parts"])
     return (f"<details><summary>Trace the original program</summary>\n\n{parts}\n\n"
@@ -29,9 +27,7 @@ def annotated_example(lesson):
 
 
 def guided_study(lesson, add, practice=False):
-    study = lesson["session"].get("investigation")
-    if not study:
-        return
+    study = lesson["session"]["investigation"]
     opening = "\n\n".join(study["introduction"])
     checks = "\n\n".join(f"{q['context']}\n\n{question(q)}" for q in study["checks"])
     title, prompt, *solution = study["extension"]

@@ -2244,6 +2244,15 @@ dialog textarea {
 #analysis p {
   font-size: 16px;
 }
+#analysis ol {
+  margin: 12px 0 0;
+  padding-left: 24px;
+  font-size: 16px;
+  line-height: 1.65;
+}
+#analysis li + li {
+  margin-top: 5px;
+}
 .study-answer {
   margin: 18px 0 0;
   border-top: 1px solid var(--line);
