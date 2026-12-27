@@ -942,7 +942,8 @@ print("ALL CASES OK")`;
             await $("#workshop [data-setting]").count(),
             w.rows.length,
           );
-          await click("#workshop-results summary");
+          if (await $("#workshop-results:not([open])").count())
+            await click("#workshop-results summary");
           await click('#workshop [data-column="2"]');
           assert.equal(
             await $("#workshop-plot figcaption").textContent(),
