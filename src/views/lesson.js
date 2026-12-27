@@ -322,7 +322,7 @@ export function lessonNavigation(l) {
     ["experiment", "Experiment"],
     ["practice", "Practice"],
     ["problem", "Problem"],
-    ...(l.session.workshop ? [["workshop", "Workshop"]] : []),
+    ["workshop", "Workshop"],
   ];
   if (!staticPage) sections.push(["notes", "Notes"]);
   const links = sections.map(([id, label]) =>

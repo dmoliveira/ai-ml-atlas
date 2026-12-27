@@ -936,22 +936,17 @@ print("ALL CASES OK")`;
           (await $("#problem").innerText()).includes(problem.solution[0]),
         );
         const w = expanded[l.idx].session.workshop;
-        if (w) {
-          assert.equal(await $("#workshop h2").textContent(), w.title);
-          assert.equal(
-            await $("#workshop [data-setting]").count(),
-            w.rows.length,
-          );
-          if (await $("#workshop-results:not([open])").count())
-            await click("#workshop-results summary");
-          await click('#workshop [data-column="2"]');
-          assert.equal(
-            await $("#workshop-plot figcaption").textContent(),
-            w.columns[2],
-          );
-          await click("#workshop-code summary");
-          assert.equal(await $("#workshop-code code").textContent(), w.code);
-        }
+        assert.equal(await $("#workshop h2").textContent(), w.title);
+        assert.equal(await $("#workshop [data-setting]").count(), w.rows.length);
+        if (await $("#workshop-results:not([open])").count())
+          await click("#workshop-results summary");
+        await click('#workshop [data-column="2"]');
+        assert.equal(
+          await $("#workshop-plot figcaption").textContent(),
+          w.columns[2],
+        );
+        await click("#workshop-code summary");
+        assert.equal(await $("#workshop-code code").textContent(), w.code);
         await checkWidth("Expanded lesson " + l.slug);
       }
     }

@@ -116,10 +116,9 @@ if __name__ == "__main__":
     for c in chapters():
         name = f"{c['id']:02}.ipynb"
         write(root/"public/notebooks"/name, notebook(c))
-        if "workshop" in c["lessons"][0]["session"]:
-            book, add = new_book(f"workshops-{c['id']:02}")
-            workshop_book(c, add, site, base + extras.get(c["id"], "").split())
-            write(root/"public/notebooks/workshops"/name, book)
+        book, add = new_book(f"workshops-{c['id']:02}")
+        workshop_book(c, add, site, base + extras.get(c["id"], "").split())
+        write(root/"public/notebooks/workshops"/name, book)
         write(root/"public/notebooks/practice"/name, notebook(c, practice=True))
         write(root/"public/notebooks/cases"/name, notebook(c, case=True))
         write_text(root/"public/python/cases"/f"{c['id']:02}.py", script(c))

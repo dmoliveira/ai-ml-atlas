@@ -1,6 +1,5 @@
 """Applied exercises with reference measurements from real Python libraries."""
 from importlib import import_module
-from pathlib import Path
 
 
 def workshop(library, title, introduction, columns, rows, question, extension, code):
@@ -16,8 +15,6 @@ def workshop(library, title, introduction, columns, rows, question, extension, c
 
 
 def attach(chapter, sessions):
-    if not Path(__file__).with_name(chapter + ".py").exists():
-        return
     workshops = import_module(f"{__name__}.{chapter}").WORKSHOPS
     if workshops.keys() != sessions.keys():
         raise ValueError(f"Mismatched workshop identifiers in {chapter}")

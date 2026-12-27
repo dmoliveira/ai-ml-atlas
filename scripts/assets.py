@@ -29,8 +29,7 @@ def materials(units):
         yield f"art/{n}.webp"
         yield f"notebooks/{n:02}.ipynb"
         yield f"notebooks/practice/{n:02}.ipynb"
-        if "workshop" in c["lessons"][0]["session"]:
-            yield f"notebooks/workshops/{n:02}.ipynb"
+        yield f"notebooks/workshops/{n:02}.ipynb"
         yield f"notebooks/cases/{n:02}.ipynb"
         yield f"python/cases/{n:02}.py"
         yield f"python/{n:02}.py"

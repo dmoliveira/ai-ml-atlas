@@ -45,8 +45,6 @@ def main():
         if chapter["id"] not in args.chapters:
             continue
         for lesson in chapter["lessons"]:
-            if "workshop" not in lesson["session"]:
-                continue
             verify(lesson, args.execute)
             n += 1
         if args.execute:

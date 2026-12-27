@@ -44,7 +44,6 @@ function prediction(item) {
 
 export function workshop(lesson) {
   const w = lesson.session.workshop;
-  if (!w) return "";
   const path = "notebooks/workshops/" + pad(lesson.chapter) + ".ipynb";
   const colab =
     "https://colab.research.google.com/github/dmoliveira/ai-ml-atlas/blob/main/public/" +
@@ -81,7 +80,7 @@ export function workshop(lesson) {
     </details>
     <details class="study-answer" id="workshop-code">
       <summary>Run the Python example</summary>
-      <p>Use the workshop notebook for the library setup and all six exercises in this chapter.</p>
+      <p>The notebook includes the library setup and all six exercises. Run exercise ${lesson.no} to reproduce this comparison.</p>
       <div class="inline workshop-files">
         ${ext(colab, "Open in Colab " + i("ArrowUpRight", 16), "btn primary small")}
         ${file("./" + path, "Download notebook", "workshops-" + pad(lesson.chapter) + ".ipynb")}
@@ -98,7 +97,6 @@ export function workshop(lesson) {
 
 export function setupWorkshop(lesson) {
   const w = lesson.session.workshop;
-  if (!w) return;
   const choices = $$("#workshop [data-setting]");
   const feedback = $("#workshop-feedback");
   const solved = () => {
@@ -126,6 +124,7 @@ export function setupWorkshop(lesson) {
         answer(state, lesson.slug, "workshop", true);
         persist();
         solved();
+        $("#workshop-results summary").focus({ preventScroll: true });
       };
     }
   }

@@ -466,12 +466,7 @@ export function chapterMarkup(c) {
     " Printable chapter</a>" +
     file("./notebooks/" + pad(c.id) + ".ipynb", "Chapter notebook") +
     file("./notebooks/practice/" + pad(c.id) + ".ipynb", "Coding practice") +
-    (c.lessons[0].workshop
-      ? file(
-          "./notebooks/workshops/" + pad(c.id) + ".ipynb",
-          "Python workshops",
-        )
-      : "") +
+    file("./notebooks/workshops/" + pad(c.id) + ".ipynb", "Python workshops") +
     "</aside></div>" +
     (c.id < chapters.length
       ? '<div class="next-row">' +
@@ -529,14 +524,14 @@ export function guideMarkup() {
       )
       .join("") +
     "</div>" +
-    '<section class="panel offline-kit"><h2>Take the course offline</h2><p>Unzip the folder and open index.html. Read or print every chapter, play the recordings and check your answers. The practice notebooks need a Python 3 kernel. Install tutorial and project libraries before disconnecting. Offline reading does not update your progress.</p><div class="inline">' +
-    file("./ai-ml-atlas-offline.zip", "Offline ZIP · 41.0 MB") +
+    '<section class="panel offline-kit"><h2>Take the course offline</h2><p>Unzip the folder and open index.html. Read or print every chapter, play the recordings and check your answers. The practice notebooks need a Python 3 kernel. Install the libraries for workshops, tutorials and projects before disconnecting. Offline reading does not update your progress.</p><div class="inline">' +
+    file("./ai-ml-atlas-offline.zip", "Offline ZIP · 41.7 MB") +
     '<a class="more" href="./reader/">Read and print ' +
     i("ArrowRight", 16) +
     "</a></div></section>" +
     '<section class="panel prose"><h2>How to spend a semester</h2><p>Use six weeks per chapter, one lesson per week. Reserve two more weeks for the semester challenge and a peer review.</p>' +
     "<p><strong>Early in the week</strong> read the lesson and reconstruct the walkthrough on paper. Trace the Python example one block at a time. Use the investigation table to answer three questions, then run the calculation and compare your results.</p>" +
-    "<p><strong>Later in the week</strong> predict the experiment’s results, then change an input and record what happens. Solve the new problem before opening its hint or solution. Write the function, add an edge case and complete a numerical check to schedule a review. Compare two settings in the chapter lab. Try a related change in the notebook.</p>" +
+    "<p><strong>Later in the week</strong> predict the experiment’s results, then change an input and record what happens. Solve the new problem before opening its hint or solution. Write the function, add an edge case and complete a numerical check to schedule a review. Compare two settings in the chapter lab. In the workshop, choose a setting, switch between the two measures and run the code in the notebook.</p>" +
     "<p><strong>Assess a project out of 10.</strong> Award up to two points each for a testable question, a reproducible baseline, a controlled comparison, interpretation of a plot and an honest limitation with a follow-up test. A negative result can earn full marks.</p>" +
     semesterProgress() +
     "</section>" +

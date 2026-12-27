@@ -84,8 +84,8 @@ def index(units, root=False):
 <h2>{a(f'{reading}{n:02}.html', c['title'])}</h2><p>{esc(c['summary'])}</p>
 <p>{a(f'{reading}{n:02}.html#lab', 'Lab')} · {a(f'{reading}{n:02}.html#project','Project')} ·
 {a(f'{reading}{n:02}.html#case-study',c['caseStudy']['topic'])} ·
-{a(f'{media}notebooks/practice/{n:02}.ipynb','Practice notebook')}
-{' · ' + a(f'{media}notebooks/workshops/{n:02}.ipynb','Workshop notebook') if 'workshop' in c['lessons'][0]['session'] else ''}</p>
+{a(f'{media}notebooks/practice/{n:02}.ipynb','Practice notebook')} ·
+{a(f'{media}notebooks/workshops/{n:02}.ipynb','Workshop notebook')}</p>
 </section>""")
     tutorial_links = ordered(a(reading+f"{t['chapter']:02}.html#"+t["slug"],t["title"]) for t in TUTORIALS)
     terms = sorted((l["concept"]["term"], l["concept"]["definition"], c["id"], l["slug"])
@@ -96,14 +96,14 @@ def index(units, root=False):
 <img class="banner" src="{media}art/atlas.webp" alt="A small field robot reads above an alpine lake">
 <p class="tag">Reading and print edition</p><h1>AI &amp; Machine Learning</h1>
 <p class="intro">Each lesson takes you from a worked calculation to a Python experiment and a new problem.
-Predict the results, try the problem on paper and compare your reasoning with the answer key at the end of the chapter.</p>
+Predict the results, then try the library workshop in your chapter notebook. Compare your reasoning with the answer key at the end of the chapter.</p>
 <aside><strong>Studying offline</strong>
 <p>Read, print and play the local recordings in a browser. Run the examples, experiments and coding exercises in Jupyter with a Python 3 kernel.
-The larger experiments need their {a(media+'python/requirements-all.txt','Python packages')} installed in advance.
+The workshops, tutorials and projects need their {a(media+'python/requirements-all.txt','Python packages')} installed in advance.
 The online course adds live controls, a Python editor, bookmarks and progress tracking.
 The reader does not change your online record.</p></aside>
 <nav aria-label="Guide"><a href="#chapters">16 chapters</a><a href="#tutorials">Python tutorials</a><a href="#semesters">8 semester challenges</a><a href="#glossary">Glossary</a>
-<a href="{URL}{PACK}">Download offline ZIP · 41.0 MB ↗</a>
+<a href="{URL}{PACK}">Download offline ZIP · 41.7 MB ↗</a>
 <a href="{URL}guide/">Interactive study guide ↗</a></nav>
 <div id="chapters" class="chapters">{''.join(cards)}</div>
 <section id="tutorials" class="unit"><h2>Python library tutorials</h2>
@@ -161,9 +161,7 @@ def investigation(item):
 
 
 def library_exercise(item):
-    w = item["session"].get("workshop")
-    if not w:
-        return "", ""
+    w = item["session"]["workshop"]
     slug = item["slug"]
     intro = "".join(f"<p>{esc(text)}</p>" for text in w["introduction"])
     options = ordered(esc(row[0]) for row in w["rows"])

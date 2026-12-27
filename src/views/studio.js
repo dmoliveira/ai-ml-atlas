@@ -233,7 +233,7 @@ function stats() {
     [
       "CircleCheck",
       state.solved.length + state.diagnosed.length,
-      lessons.length * 6 + lessons.filter((l) => l.workshop).length,
+      lessons.length * 7,
       "Checks solved",
     ],
     [
