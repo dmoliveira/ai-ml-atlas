@@ -1,6 +1,6 @@
 # Reviewing the course implementation
 
-The [commit history](https://github.com/dmoliveira/ai-ml-atlas/commits/main/) records the initial build in small changes. The links below group related commits by topic. Source links open the current implementation.
+The [commit history](https://github.com/dmoliveira/ai-ml-atlas/commits/main/) records the course in small changes. The links below group related commits by topic. Source links open the current implementation.
 
 | Review scope | Where to start |
 | --- | --- |
@@ -37,5 +37,13 @@ Start with the [discovery audit](search-review.md). These ranges separate URL an
 | [Lesson format, editor and reading editions](https://github.com/dmoliveira/ai-ml-atlas/compare/bc2a771...7e55d8e) | Follow the first prediction from [the source](../curriculum/sessions/01_python.py) through [the lesson view](../src/views/session.js), [the notebook cells](../scripts/session_books.py) and [the answer key](../scripts/reader.py). |
 | [Chapters 2–16](https://github.com/dmoliveira/ai-ml-atlas/compare/7e55d8e...c746037) | Review one chapter per commit. Each adds six walkthroughs, experiments and problems with the corresponding notebook changes. |
 | [Navigation, checks and refinements](https://github.com/dmoliveira/ai-ml-atlas/compare/c746037...b9f4786) | Open [the attention experiment](https://dmoliveira.github.io/ai-ml-atlas/lessons/attention/?experiment=1). Change the temperature, open the problem and return to the editor. [The browser checks](../tests/browser.js) verify that the draft survives. |
+
+## Guided investigations and program traces
+
+| Review scope | Where to start |
+| --- | --- |
+| [First six investigations and lesson interface](https://github.com/dmoliveira/ai-ml-atlas/compare/8548be2...caa4ec9) | Trace demand at a bike station from the [Python source](../curriculum/investigations/01_python.py) through [the browser checks](../src/views/investigation.js), [the practice notebook](../public/notebooks/practice/01.ipynb) and [the printable answers](../scripts/reader.py). |
+| [Chapters 2–16](https://github.com/dmoliveira/ai-ml-atlas/compare/caa4ec9...716d78f) | Each commit adds six scenarios, 18 numerical checks, six calculations and six annotations of the original programs. To review an advanced lesson, compare [the attention exercise](../curriculum/investigations/12_transformers.py) with [its Python editor](https://dmoliveira.github.io/ai-ml-atlas/lessons/attention/?analysis=1). |
+| [Results, progress and coverage](https://github.com/dmoliveira/ai-ml-atlas/compare/716d78f...80025d2) | Use [the lesson checks](../tests/exercises.py) for the calculations and exact output. The [browser tests](../tests/browser.js) exercise hints, retries, links from output steps to questions, saved answers and separate drafts. |
 
 For the commands and expected outcomes, see [the contributor guide](../CONTRIBUTING.md) and [verification record](validation.md).

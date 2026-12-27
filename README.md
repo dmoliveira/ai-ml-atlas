@@ -18,11 +18,11 @@
 
 How many bikes will students borrow tomorrow? [Start with three numbers](https://dmoliveira.github.io/ai-ml-atlas/lessons/first-model/) and run your first forecast in a browser. By the end of the course you can train a small transformer, benchmark a vector index and decide whether a model should ship.
 
-Each of the **96 lessons** includes a short Python example, a step-by-step walkthrough, a second experiment with reference results and a problem with a hint and worked solution. Use the editor to change the inputs and check your predictions.
+In each of the **96 lessons**, trace a Python program line by line, run an experiment and solve a coding problem. A **guided investigation** gives you a small dataset and three connected questions. Try an answer, get a hint and compare your reasoning with the worked solution. Run the calculation in the browser, then change one input to see which results move.
 
 **Free, self-paced and open source.** Follow the [eight-semester study guide](https://dmoliveira.github.io/ai-ml-atlas/guide/) alongside a degree, or jump directly into a project. The lessons need no installation, account, GPU or API key.
 
-**[Read and print the chapters](https://dmoliveira.github.io/ai-ml-atlas/reader/)** · **[Download the offline course (39.2 MB ZIP)](https://dmoliveira.github.io/ai-ml-atlas/ai-ml-atlas-offline.zip)**
+**[Read and print the chapters](https://dmoliveira.github.io/ai-ml-atlas/reader/)** · **[Download the offline course (41.0 MB ZIP)](https://dmoliveira.github.io/ai-ml-atlas/ai-ml-atlas-offline.zip)**
 
 Unzip the entire folder and open `index.html`. The reading edition includes the 96 lessons, answer keys, worked lab calculations, 96 narrated introductions, 16 captioned videos, 16 case studies, 16 pair exercises, ten library tutorials, 58 notebooks, Python projects and eight semester worksheets. Reading and playback work offline without JavaScript. Install Jupyter and any project libraries before disconnecting if you plan to run code.
 
@@ -64,15 +64,17 @@ Each of the [16 case studies](https://dmoliveira.github.io/ai-ml-atlas/case-stud
 
 The [96 coding exercises](https://dmoliveira.github.io/ai-ml-atlas/learning/?tab=code) include 297 visible test cases and a worked solution for each function. Add your own edge cases. Passing the examples is a starting point for reasoning about correctness.
 
-For offline study, download a [practice notebook](public/notebooks/practice) for any chapter. Each has six coding exercises with the same checks and six additional problems with worked solutions. Use a Python 3 kernel. [Try the first one in Colab](https://colab.research.google.com/github/dmoliveira/ai-ml-atlas/blob/main/public/notebooks/practice/01.ipynb).
+For offline study, download a [practice notebook](public/notebooks/practice) for any chapter. Each has six coding exercises, six problems with worked solutions and six guided investigations with 18 numerical checks. Use a Python 3 kernel. [Try the first one in Colab](https://colab.research.google.com/github/dmoliveira/ai-ml-atlas/blob/main/public/notebooks/practice/01.ipynb).
 
 ## 🧭 Follow a lesson from calculation to code
 
-| Topic | Work through the steps | Run the experiment | Solve a problem |
-| --- | --- | --- | --- |
-| First prediction | [Why the mean minimizes squared error](https://dmoliveira.github.io/ai-ml-atlas/lessons/first-model/#walkthrough) | [Average or yesterday’s count?](https://dmoliveira.github.io/ai-ml-atlas/lessons/first-model/?experiment=1) | [Price the cost of running out of bikes](https://dmoliveira.github.io/ai-ml-atlas/lessons/first-model/#problem) |
-| Attention | [Compute a vector from three tokens](https://dmoliveira.github.io/ai-ml-atlas/lessons/attention/#walkthrough) | [Change the temperature](https://dmoliveira.github.io/ai-ml-atlas/lessons/attention/?experiment=1) | [Find a key–value alignment bug](https://dmoliveira.github.io/ai-ml-atlas/lessons/attention/#problem) |
-| Model audits | [Compare two equally accurate fault detectors](https://dmoliveira.github.io/ai-ml-atlas/lessons/slice-audit/#walkthrough) | [Vary the number of known faults](https://dmoliveira.github.io/ai-ml-atlas/lessons/slice-audit/?experiment=1) | [Decide how many more examples you need](https://dmoliveira.github.io/ai-ml-atlas/lessons/slice-audit/#problem) |
+| Topic | Work through the steps | Investigate the data | Run the experiment | Solve a problem |
+| --- | --- | --- | --- | --- |
+| First prediction | [Why the mean minimizes squared error](https://dmoliveira.github.io/ai-ml-atlas/lessons/first-model/#walkthrough) | [Estimate demand from missed rentals](https://dmoliveira.github.io/ai-ml-atlas/lessons/first-model/#investigation) | [Average or yesterday’s count?](https://dmoliveira.github.io/ai-ml-atlas/lessons/first-model/?experiment=1) | [Price the cost of running out of bikes](https://dmoliveira.github.io/ai-ml-atlas/lessons/first-model/#problem) |
+| Attention | [Compute a vector from three tokens](https://dmoliveira.github.io/ai-ml-atlas/lessons/attention/#walkthrough) | [Measure the effect of a score change](https://dmoliveira.github.io/ai-ml-atlas/lessons/attention/#investigation) | [Change the temperature](https://dmoliveira.github.io/ai-ml-atlas/lessons/attention/?experiment=1) | [Find a key–value alignment bug](https://dmoliveira.github.io/ai-ml-atlas/lessons/attention/#problem) |
+| Model audits | [Compare two equally accurate fault detectors](https://dmoliveira.github.io/ai-ml-atlas/lessons/slice-audit/#walkthrough) | [Recover missed faults from a sample](https://dmoliveira.github.io/ai-ml-atlas/lessons/slice-audit/#investigation) | [Vary the number of known faults](https://dmoliveira.github.io/ai-ml-atlas/lessons/slice-audit/?experiment=1) | [Decide how many more examples you need](https://dmoliveira.github.io/ai-ml-atlas/lessons/slice-audit/#problem) |
+
+Open **Investigate** in any lesson to work through the questions. Your browser saves each of the **288 answers** you get right. The **Investigation** editor links its output back to the corresponding questions. [Check the bike calculation in Python](https://dmoliveira.github.io/ai-ml-atlas/lessons/first-model/?analysis=1).
 
 ## 🔬 Try an experiment
 
@@ -116,9 +118,9 @@ Use **⌘K / Ctrl+K** to search. Bookmark a chapter, lesson, experiment, case st
 
 ## 🐍 Run a Python project
 
-The lesson editor loads a self-hosted [Pyodide](https://github.com/pyodide/pyodide/tree/314.0.8) runtime on first use. Each run starts a fresh worker for the examples, experiments and coding tests. Only execute code you trust.
+The lesson editor loads a self-hosted [Pyodide](https://github.com/pyodide/pyodide/tree/314.0.8) runtime on first use. Each run starts a fresh worker for the examples, experiments, investigations and coding tests. Only execute code you trust.
 
-For larger experiments, open a notebook directly in Colab or use Python 3.12 locally. The [16 project notebooks](public/notebooks) start with six examples and six experiments using standard Python. Each ends with a CPU project. Install any missing dependencies using the commented setup cell.
+For larger experiments, open a notebook directly in Colab or use Python 3.12 locally. The [16 project notebooks](public/notebooks) start with six examples, six experiments and six investigations using standard Python. Each ends with a CPU project. Install any missing dependencies using the commented setup cell.
 
 [![Open the bike forecast in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/dmoliveira/ai-ml-atlas/blob/main/public/notebooks/01.ipynb) &nbsp; [Bike forecast](public/python/01.py) · [PyTorch vision](public/python/10.py) · [Diffusion](public/python/14.py) · [Release audit](public/python/16.py)
 
