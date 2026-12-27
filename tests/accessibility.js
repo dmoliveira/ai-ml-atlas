@@ -62,9 +62,18 @@ try {
       }
       if (path === "lesson/first-model") {
         await page.click(".code-trace summary");
-        await page.locator("#investigation input").first().fill("10.5");
-        await page.locator("#investigation form button").first().click();
-        await page.locator(".step-solution[open]").waitFor();
+        const step = page.locator(".investigation-step").first();
+        const input = step.locator("input");
+        if (theme === "light") {
+          await input.fill("10.5");
+          await step.locator("button").click();
+        } else {
+          // The second pass reopens the same solved lesson in the same profile.
+          assert.equal(await input.inputValue(), "10.5");
+          assert.equal(await input.isEditable(), false);
+          await step.locator(".step-solution summary").click();
+        }
+        await step.locator(".step-solution[open]").waitFor();
       }
       if (path === "lesson/attention") {
         await page.click("[data-act=open-experiment]");
